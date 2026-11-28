@@ -1,0 +1,57 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-lateral-raise",
+  "title": "Dumbbell lateral raise",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "side",
+      "label": "Side",
+      "description": "Rig sample: side position.",
+      "joints": {
+        "torso": 8,
+        "near_abduct": 4,
+        "near_elbow": 14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Rig sample: raise position.",
+      "joints": {
+        "torso": 8,
+        "near_abduct": 86,
+        "near_elbow": 14
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #362 (not final poses)",
+    "checks": [
+      "Proves the setup: out-of-plane arm paths, load and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

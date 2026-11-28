@@ -35,6 +35,7 @@ first, then becomes available to guides.
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
 | `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
+| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating | `front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1` or `barbell-v1` | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
 | `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
@@ -177,6 +178,33 @@ moves on a fixed path from the lower chest to over the shoulders; the arms follo
 | `tuck` | how far the elbows point out from the body: 20 close to the ribs, 80 flared wide | 20 to 80 | 50 |
 
 Contacts: back and hips on the bench, both feet on the floor, both hands on the bar.
+
+### `standing-front-v1`
+
+Standing, facing the camera, seen through the `front-three-quarter` camera (#362). For
+arms that move out of the side view's plane: lateral raises, upright rows, rotations
+and cross-body curls. The figure's right side (the near side, `near_` joints) is at -x,
+on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean forward from straight up | -10 to 45 | 0 |
+| `knee` | a soft bend; the shin tips forward by half of it | 0 to 30 | 0 |
+| `near_flex`, `far_flex` | upper arm from hanging (0) forward: 90 straight ahead, 180 overhead | -40 to 180 | 0 |
+| `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead | 0 to 180 | 0 |
+| `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
+| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. The forearm bends forward from a hanging arm, turned by flex, abduct and rotate | 0 to 150 | 0 |
+| `near_palm`, `far_palm` | dumbbell handle: 0 front to back (neutral), 1 across (palms forward, up or toward the face) | 0 to 1 | 0 |
+
+The arm is turned in that order: flex (forward about the shoulder line), then abduct
+(out about the line through the chest), then rotate. Loads, exactly one:
+`dumbbell-v1` (the near hand; the far arm hangs relaxed), `dumbbell-pair-v1`, or
+`barbell-v1` (the bar runs between the hands; keep both arms the same so it stays
+level). The body (pelvis, waist, chest, head) is drawn in the frontal plane; arms
+behind the body are drawn before it. Samples: `dumbbell-lateral-raise`,
+`lateral-to-front-raise` (with a middle pose that keeps the arms at shoulder height),
+`barbell-upright-row`, `cuban-rotation`, `arnold-press`, `cross-body-hammer-curl`,
+`no-money-curl`.
 
 ### `seated-bench-v1`
 
