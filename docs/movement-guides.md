@@ -171,6 +171,48 @@ moves on a fixed path from the lower chest to over the shoulders; the arms follo
 
 Contacts: back and hips on the bench, both feet on the floor, both hands on the bar.
 
+### `seated-bench-v1`
+
+Seated on a bench facing right, seen from the side (#320). Hips on the seat at (0, 52),
+feet planted at (40, 4, ±10); the upper body and arms work as on `grounded-side-v1`
+(arm angles from the line of the torso). Guides are framed to fit their loop.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean from straight up; positive forward, negative back against a pad | -60 to 45 | 0 |
+| `shoulder` | upper arm from the line of the torso; positive forward | -90 to 180 | 0 |
+| `elbow` | bend; 0 is a straight arm | 0 to 160 | 0 |
+| `supination` | one dumbbell: 0 palm in (handle front to back), 1 palm up | 0 to 1 | 0 |
+
+`equipment` names exactly one support and one load:
+
+| support | what it is | what the checks hold |
+| --- | --- | --- |
+| `flat-bench-v1` | a flat bench running back from the hips, no backrest | hips on the bench, feet on the floor |
+| `incline-bench-v1` | a seat and a back pad at the torso angle of the **first pose** (for example `torso` -45 for a 45-degree bench) | `back on the pad`: changing the torso later lifts the back off the pad and is reported |
+| `preacher-bench-v1` | a sloped pad under the upper arms as they are in the **first pose** | each elbow and upper arm `on the preacher pad`: moving the upper arms off it is reported |
+
+Loads: `dumbbell-v1` (near hand; the free arm hangs relaxed), `dumbbell-pair-v1`,
+`barbell-v1` (straight-bar grips as on `grounded-side-v1`) or `ez-bar-v1`. A
+concentration curl braces the elbow at the inner thigh; in the side view that is the
+elbow touching the thigh (axis to axis about 12) with the upper arm still. Samples:
+`seated-dumbbell-curl`, `concentration-curl`, `incline-dumbbell-curl`,
+`incline-hammer-curl`, `ez-bar-preacher-curl`.
+
+### EZ bar and dumbbell grips (#320)
+
+`ez-bar-v1` (on `grounded-side-v1` and `seated-bench-v1`) is drawn with its bends and
+the usual plates. `"grip": { "width": "standard" }` puts the hands on the outer angled
+parts (15 either side), `"close"` on the inner bends (9); both sit on the bar line and
+each hand has a contact on the bar. `palms` is `up` or `down`, described not drawn.
+Samples: `ez-bar-curl`, `close-grip-ez-bar-curl`.
+
+Paired dumbbells on `grounded-side-v1` and `seated-bench-v1` take
+`"grip": { "palms": "neutral" }` (handles front to back, square to the forearm: a
+hammer grip) or `"across"` (the usual palms-up handle). One dumbbell uses `supination`
+instead. A waiter curl is the standing two-hand upright hold (`dumbbell-goblet-v1`)
+curled from the thighs: sample `waiter-curl`.
+
 ### `seated-side-v1`
 
 Seated on a machine seat facing right, hips at (0, 52, 0) on the seat; the legs

@@ -1,0 +1,59 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "ez-bar-curl",
+  "title": "EZ-bar curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "ez-bar-v1"
+  ],
+  "grip": {
+    "width": "standard",
+    "palms": "up"
+  },
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Rig sample: setup position.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Rig sample: top position.",
+      "joints": {
+        "shoulder": 8,
+        "elbow": 132
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #320 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, grip and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
