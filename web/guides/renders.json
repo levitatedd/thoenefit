@@ -30,6 +30,16 @@
     "seated-cable-row": "fa18b742d981f4529aabe559c3dc19c5e6d2fdfd6cd9a0fdf17c87431c1a791a",
     "reverse-grip-barbell-curl": "bcf6503c928fc12c2b5270debbd4e2f8d73074aec63187f8317a7b4096192a31",
     "wide-grip-barbell-curl": "2283755742388b654e07f89f74d1a8f9ec6ff9f669422202454f181572bb6c78",
-    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810"
+    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810",
+    "one-arm-dumbbell-floor-press": "16c556b8b02bcd37b8ec918b6bb7f323e634fce822d562e4dcc5e44b2fabc4da",
+    "incline-dumbbell-press": "16dfcc6aae6d54422947f7e60656faf7aab360c9ed9f76257251425c0af7eab9",
+    "incline-barbell-press": "6a89c33249b24d4579781d307343391d821c55a46d081f2d87c8d2d774f18576",
+    "reverse-grip-bench-press": "6bdfef9eb307ffe394375cdd08a98f0ad84d971471d60336d4a4c5eca78c0c34",
+    "dumbbell-squeeze-press": "6520b087026ce330721f921e1a64a492f045c3291f40807cf5bf4eef01fe72ca",
+    "alternating-dumbbell-bench-press": "a67800ca5b55b81b365f676f791b842b3eee22a2e76ecfef3842d2b5bdd4a315",
+    "single-arm-dumbbell-press": "f318af2a9d46ce36f4f8ff70cab50b91fe1879454cc9084bdbc343f99b77019d",
+    "dumbbell-floor-press": "a0c23703fb2c01ec45b6c0471ebc3d649975be79d8d4a5e6568b3145b76afa81",
+    "single-arm-dumbbell-floor-press": "16c556b8b02bcd37b8ec918b6bb7f323e634fce822d562e4dcc5e44b2fabc4da",
+    "tate-press": "649b861182b30db460aa7f7095bc401228a88237db218fd2e3fc9f8bbfd19351"
   }
 }

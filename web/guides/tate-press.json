@@ -1,0 +1,69 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "tate-press",
+  "title": "Tate press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Lie on the bench with feet planted, palms facing your feet and elbows pointing out.",
+      "joints": {
+        "near_shoulder": 52,
+        "near_elbow": 52,
+        "near_tuck": 0,
+        "far_shoulder": 52,
+        "far_elbow": 52,
+        "far_tuck": 0
+      },
+      "arrow": "down",
+      "hold_ms": 600
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "description": "Bend your elbows out to bring the dumbbells toward your chest, then extend without rolling your shoulders.",
+      "joints": {
+        "near_shoulder": 52,
+        "near_elbow": 152,
+        "near_tuck": 0,
+        "far_shoulder": 52,
+        "far_elbow": 152,
+        "far_tuck": 0
+      },
+      "arrow": "up",
+      "hold_ms": 850
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for tate-press.",
+      "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
+      "Checked palms toward the feet and flared elbows; held upper-arm angles fixed while the elbows bend toward the chest."
+    ],
+    "references": [
+      "https://catalystathletics.com/exercise/909/Tate-Press/"
+    ],
+    "limitations": [
+      "The simplified side projection does not articulate individual fingers.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

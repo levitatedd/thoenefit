@@ -1,0 +1,68 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "incline-dumbbell-press",
+  "title": "Incline dumbbell press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "incline-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Keep your feet planted and your back on a bench set around 30 degrees, with dumbbells over your upper chest.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 10,
+        "far_shoulder": 6,
+        "far_elbow": 6,
+        "far_tuck": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Lower beside your chest with wrists above elbows, then press up without lifting your shoulders.",
+      "joints": {
+        "near_shoulder": 78,
+        "near_elbow": 78,
+        "near_tuck": 40,
+        "far_shoulder": 78,
+        "far_elbow": 78,
+        "far_tuck": 40
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for incline-dumbbell-press.",
+      "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
+      "Used the catalog and fixed rig's 30-degree incline; ACE/NASM examples use steeper inclines, so their angles were not copied."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/",
+      "https://www.nasm.org/resource-center/exercise-library/incline-barbell-bench-press"
+    ],
+    "limitations": [
+      "The rig uses a fixed 30-degree bench.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
