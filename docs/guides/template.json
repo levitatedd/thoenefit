@@ -51,7 +51,8 @@
           "dumbbell-v1",
           "dumbbell-pair-v1",
           "barbell-v1",
-          "barbell-back-v1"
+          "barbell-back-v1",
+          "ez-bar-v1"
         ],
         "joints": {
           "shin": [
@@ -93,7 +94,10 @@
           "docs/guides/samples/deadlift.json",
           "docs/guides/samples/back-squat.json",
           "docs/guides/samples/overhead-press.json",
-          "docs/guides/samples/dumbbell-rdl.json"
+          "docs/guides/samples/dumbbell-rdl.json",
+          "docs/guides/samples/ez-bar-curl.json",
+          "docs/guides/samples/close-grip-ez-bar-curl.json",
+          "docs/guides/samples/waiter-curl.json"
         ]
       },
       "supine-bench-v1": {
@@ -235,6 +239,50 @@
           "docs/guides/samples/lat-pulldown.json",
           "docs/guides/samples/seated-cable-row.json"
         ]
+      },
+      "seated-bench-v1": {
+        "camera": "side",
+        "equipment": [
+          "flat-bench-v1",
+          "incline-bench-v1",
+          "preacher-bench-v1",
+          "dumbbell-v1",
+          "dumbbell-pair-v1",
+          "barbell-v1",
+          "ez-bar-v1"
+        ],
+        "joints": {
+          "torso": [
+            -60,
+            45
+          ],
+          "shoulder": [
+            -90,
+            180
+          ],
+          "elbow": [
+            0,
+            160
+          ],
+          "supination": [
+            0,
+            1
+          ]
+        },
+        "defaults": {
+          "torso": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "supination": 0
+        },
+        "use": "Seated on a bench: flat-bench-v1 (no back), incline-bench-v1 (back pad at the first pose's torso angle) or preacher-bench-v1 (pad under the upper arms of the first pose). Load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1.",
+        "samples": [
+          "docs/guides/samples/seated-dumbbell-curl.json",
+          "docs/guides/samples/concentration-curl.json",
+          "docs/guides/samples/incline-dumbbell-curl.json",
+          "docs/guides/samples/incline-hammer-curl.json",
+          "docs/guides/samples/ez-bar-preacher-curl.json"
+        ]
       }
     },
     "check": [
@@ -278,11 +326,39 @@
           "supine-bench-v1": [
             "across",
             "neutral"
+          ],
+          "grounded-side-v1": [
+            "across",
+            "neutral"
+          ],
+          "seated-bench-v1": [
+            "across",
+            "neutral"
           ]
         },
         "example": {
           "palms": "neutral"
         }
+      },
+      "seated-bench-v1": {
+        "width": [
+          "shoulder",
+          "wide"
+        ],
+        "palms": [
+          "up",
+          "down"
+        ]
+      },
+      "ez_bar": {
+        "width": [
+          "standard",
+          "close"
+        ],
+        "palms": [
+          "up",
+          "down"
+        ]
       }
     }
   },
