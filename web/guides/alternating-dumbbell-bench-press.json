@@ -1,0 +1,96 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "alternating-dumbbell-bench-press",
+  "title": "Alternating dumbbell bench press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Hold both dumbbells over your chest with feet planted and your back against the bench.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 8,
+        "far_shoulder": 6,
+        "far_elbow": 6,
+        "far_tuck": 8
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "near",
+      "label": "Near down",
+      "description": "Lower this dumbbell beside your chest while the other stays overhead, then press it back up.",
+      "joints": {
+        "near_shoulder": 78,
+        "near_elbow": 78,
+        "near_tuck": 40,
+        "far_shoulder": 6,
+        "far_elbow": 6,
+        "far_tuck": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top2",
+      "label": "Top again",
+      "description": "Finish this press before lowering the other dumbbell, keeping your torso still.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 8,
+        "far_shoulder": 6,
+        "far_elbow": 6,
+        "far_tuck": 8
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "far",
+      "label": "Far down",
+      "description": "Lower the other dumbbell while this arm stays overhead, then press back up.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 8,
+        "far_shoulder": 78,
+        "far_elbow": 78,
+        "far_tuck": 40
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for alternating-dumbbell-bench-press.",
+      "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
+      "Checked a complete press on one side before the other lowers; the resting arm remains fixed throughout each turn."
+    ],
+    "references": [
+      "https://trainerpl.us/chest-press",
+      "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/"
+    ],
+    "limitations": [
+      "The chest-press reference supplies alternating-arm mechanics; the catalog specifies the flat-bench setup.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
