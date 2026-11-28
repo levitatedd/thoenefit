@@ -1,0 +1,82 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "barbell-pause-curl",
+  "title": "Barbell pause curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "barbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 550
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Stand with a shoulder-width palms-up grip, elbows beside your ribs and the bar near your thighs.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 4
+      },
+      "arrow": null,
+      "hold_ms": 500
+    },
+    {
+      "id": "pause",
+      "label": "Pause",
+      "description": "Pause halfway for two seconds without swinging or letting your elbows drift.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 90
+      },
+      "arrow": "up",
+      "hold_ms": 2000
+    },
+    {
+      "id": "top",
+      "label": "Finish",
+      "description": "Finish curling toward your shoulders while keeping your upper arms still.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 132
+      },
+      "arrow": "up",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly back toward your thighs without swinging.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 66
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for barbell-pause-curl.",
+      "Used strict elbow-only curl mechanics from ACE and the catalog-specific two-second pause at elbow 90.",
+      "Kept the shoulders and torso fixed during the pause and the remainder of the rep."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/"
+    ],
+    "limitations": [
+      "ACE supplies the basic curl mechanics; the two-second halfway pause comes from the catalog cue.",
+      "The loop shows working repetitions rather than getting into or out of the setup."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

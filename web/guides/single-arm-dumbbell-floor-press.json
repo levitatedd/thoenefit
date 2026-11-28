@@ -1,0 +1,100 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "single-arm-dumbbell-floor-press",
+  "title": "Single-arm dumbbell floor press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "floor-v1",
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Hold one dumbbell above your shoulder with your back on the floor.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 10,
+        "far_shoulder": 100,
+        "far_elbow": 10,
+        "far_tuck": 20
+      },
+      "arrow": "down",
+      "hold_ms": 600
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly without rolling your torso or letting your wrist bend back.",
+      "joints": {
+        "near_shoulder": 56,
+        "near_elbow": 56,
+        "near_tuck": 25,
+        "far_shoulder": 100,
+        "far_elbow": 10,
+        "far_tuck": 20
+      },
+      "arrow": "down",
+      "hold_ms": 600
+    },
+    {
+      "id": "floor",
+      "label": "Floor",
+      "description": "Let your upper arm touch the floor gently, then press up; count reps per side.",
+      "joints": {
+        "near_shoulder": 106,
+        "near_elbow": 106,
+        "near_tuck": 40,
+        "far_shoulder": 100,
+        "far_elbow": 10,
+        "far_tuck": 20
+      },
+      "arrow": "up",
+      "hold_ms": 850
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press back over your shoulder while keeping your torso still.",
+      "joints": {
+        "near_shoulder": 56,
+        "near_elbow": 56,
+        "near_tuck": 25,
+        "far_shoulder": 100,
+        "far_elbow": 10,
+        "far_tuck": 20
+      },
+      "arrow": "up",
+      "hold_ms": 600
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for single-arm-dumbbell-floor-press.",
+      "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
+      "Checked the bottom against floor contact, with the forearm upright; the free arm stays still."
+    ],
+    "references": [
+      "https://www.muscleandfitness.com/workouts/full-body-exercises/unilateral-dumbbell-floor-press-how-to-benefits/",
+      "https://www.muscleandstrength.com/exercises/dumbbell-floor-press.html"
+    ],
+    "limitations": [
+      "The fixed floor rig uses bent knees; this is explicit in the one-arm cue and compatible with the single-arm cue.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

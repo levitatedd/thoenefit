@@ -184,9 +184,18 @@ await page.click('.plan-row:nth-child(3) h3 a');
 await page.waitForSelector('.facts');
 check(`tapping an exercise name on Today opens its history (${first[2]})`, (await page.textContent('h1')) === first[2] && (await page.locator('.section h2:has-text("History")').count()) === 1);
 check('the way back is labelled Today', (await page.textContent('.back')).trim() === 'Today');
-// #256: the YouTube link is gone; an exercise without a movement guide shows just its written cues.
+// #256: generated plans change, and more exercises gain guides over time. Check
+// this exercise against the real index rather than assuming it has no guide yet.
 await page.waitForLoadState('networkidle');
-check(`no video link, and ${first[2]} (no guide yet) shows just its written cues`, (await page.locator('a[href*="youtube"]').count()) === 0 && (await page.locator('.guide').count()) === 0 && (await page.locator('.section:has(h2:has-text("Form cues")) .cues').count()) === 1);
+const firstHasGuide = await page.evaluate(async (name) => {
+  const boot = await (await fetch('api.php?a=bootstrap')).json();
+  const exercise = boot.exercises.find((e) => e.name === name);
+  if (!exercise) throw new Error(`Unknown exercise: ${name}`);
+  const index = await (await fetch('guides/index.json')).json();
+  return Object.hasOwn(index.guides, exercise.slug);
+}, first[2]);
+if (firstHasGuide) await page.waitForSelector('.guide .guide-figure');
+check(`no video link, and ${first[2]} shows written cues${firstHasGuide ? ' and its indexed guide' : ' without a guide'}`, (await page.locator('a[href*="youtube"]').count()) === 0 && (await page.locator('.guide').count()) === Number(firstHasGuide) && (await page.locator('.section:has(h2:has-text("Form cues")) .cues').count()) === 1);
 await shot('03a-history-from-today');
 await page.click('.back');
 await page.waitForSelector('.plan-row');
