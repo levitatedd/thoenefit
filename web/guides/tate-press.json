@@ -20,10 +20,10 @@
       "description": "Lie on the bench with feet planted, palms facing your feet and elbows pointing out.",
       "joints": {
         "near_shoulder": 52,
-        "near_elbow": 52,
+        "near_elbow": 6,
         "near_tuck": 0,
         "far_shoulder": 52,
-        "far_elbow": 52,
+        "far_elbow": 6,
         "far_tuck": 0
       },
       "arrow": "down",
@@ -52,7 +52,8 @@
     "checks": [
       "Compared with the exact Catalog.php cue for tate-press.",
       "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
-      "Checked palms toward the feet and flared elbows; held upper-arm angles fixed while the elbows bend toward the chest."
+      "Checked palms toward the feet and flared elbows; held upper-arm angles fixed while the elbows bend toward the chest.",
+      "The top leaves only 6 degrees of elbow bend, avoiding the rig sample's incomplete extension while keeping the upper arms fixed."
     ],
     "references": [
       "https://catalystathletics.com/exercise/909/Tate-Press/"
