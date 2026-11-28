@@ -30,6 +30,15 @@
     "seated-cable-row": "fa18b742d981f4529aabe559c3dc19c5e6d2fdfd6cd9a0fdf17c87431c1a791a",
     "reverse-grip-barbell-curl": "bcf6503c928fc12c2b5270debbd4e2f8d73074aec63187f8317a7b4096192a31",
     "wide-grip-barbell-curl": "2283755742388b654e07f89f74d1a8f9ec6ff9f669422202454f181572bb6c78",
-    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810"
+    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810",
+    "standing-dumbbell-press": "91b09692652298c53ffb35f59814c49e5543592b552f470c6eca284af32fa2c5",
+    "seated-dumbbell-press": "7a70dd72b6a9704004c768471fdd2c474a603da0f9813210b604b79a17f48a30",
+    "seated-barbell-shoulder-press": "6b9f0cfa2261a4b2b7e80d5c27a3ee9a7860bd17d6afa58fc64aefa43c91a7a6",
+    "kettlebell-press": "6def418a0c17136fefdde1648afb177511a83c0471add985a038ff4c4d391e78",
+    "dumbbell-front-raise": "2d1167d39bf7d7fb09b4102fcd824b4e0eb9b86e1028ab15faf423169471679a",
+    "barbell-front-raise": "7889bc34ef94db1464e3d5a73e715766a9a3cde5d2605fa1068f275e9372f959",
+    "biceps-curl-to-shoulder-press": "62552f692ad34a0c52c92e797ebb1acf304fee506be4b82a506d92307ba154b5",
+    "dumbbell-squat-to-shoulder-press": "3c6d3c6daf9edfe05062b8f35ea70f2de8da6fc3aa7f0d718dbc7140875a23b5",
+    "around-the-world": "39bb3f2ad708a19d2b8857df51613e07b489fd672650231aa8cf423a49b32ee7"
   }
 }

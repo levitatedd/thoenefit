@@ -17,6 +17,15 @@
     "seated-cable-row": "seated-cable-row.json",
     "reverse-grip-barbell-curl": "reverse-grip-barbell-curl.json",
     "wide-grip-barbell-curl": "wide-grip-barbell-curl.json",
-    "close-grip-bench-press": "close-grip-bench-press.json"
+    "close-grip-bench-press": "close-grip-bench-press.json",
+    "standing-dumbbell-press": "standing-dumbbell-press.json",
+    "seated-dumbbell-press": "seated-dumbbell-press.json",
+    "seated-barbell-shoulder-press": "seated-barbell-shoulder-press.json",
+    "kettlebell-press": "kettlebell-press.json",
+    "dumbbell-front-raise": "dumbbell-front-raise.json",
+    "barbell-front-raise": "barbell-front-raise.json",
+    "biceps-curl-to-shoulder-press": "biceps-curl-to-shoulder-press.json",
+    "dumbbell-squat-to-shoulder-press": "dumbbell-squat-to-shoulder-press.json",
+    "around-the-world": "around-the-world.json"
   }
 }
