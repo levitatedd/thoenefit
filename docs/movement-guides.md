@@ -126,10 +126,31 @@ With one dumbbell (`dumbbell-v1`) the near arm works and the far arm hangs relax
 the side, still through the loop (#315); the guide is framed to fit, so a press
 overhead isn't cut off. Sample: `single-arm-dumbbell-press`.
 
+#### Rows, shrugs and machines on the standing rig (#319)
+
+- `torso` goes to 90 (back parallel to the floor) and `shoulder` to -180 to 180, so a
+  row can pull the elbows back past the torso.
+- `shrug` (0 to 6) lifts both shoulders along the spine; the arms and load rise with them.
+- `stagger` (0 to 30) puts the far foot forward; the near leg sets the hips and the far
+  leg is solved to its foot. With one dumbbell or kettlebell, `thigh-brace-v1` braces
+  the free hand on top of the front thigh (`free hand on the thigh` contact).
+- `incline-bench-v1` on this rig is a chest pad along the first pose's torso (chest-
+  supported rows): `chest on the pad` and `stomach on the pad` contacts report the
+  torso leaving it.
+- `smith-v1` (with `barbell-v1`) stands Smith rails at the first pose's bar. The rails
+  only let the bar move straight up and down: the arm joints set its height and the
+  arms are solved to hold it on the rails, so the path is vertical at every frame.
+
+Samples: `barbell-row`, `reverse-grip-barbell-row`, `pendlay-row` (bar on the floor at
+the start), `dumbbell-bent-over-row`, `one-arm-unsupported-dumbbell-row`,
+`kettlebell-row`, `chest-supported-row`, `barbell-shrug`, `dumbbell-shrug`,
+`smith-machine-bent-over-row`, `smith-machine-behind-the-back-shrug`.
+
 `kettlebell-v1` (#316) is one kettlebell for the rack and press: the handle in the near
 hand and the bell resting on the back of the forearm just below the wrist (9 behind,
-5 down), drawn as a bell with its handle; the free arm hangs relaxed. It is not for
-swings or hanging holds, where the bell hangs below the hand. Sample: `kettlebell-press`.
+5 down), drawn as a bell with its handle; the free arm hangs relaxed. With the forearm
+pointing down (rows, carries, swings) the bell hangs 12 beyond the hand along the arm
+instead (#319), moving smoothly between the two. Sample: `kettlebell-press`.
 Other samples on this rig for #316: `barbell-front-raise`, `dumbbell-front-raise`,
 `biceps-curl-to-shoulder-press`, `dumbbell-squat-to-shoulder-press`.
 
@@ -281,6 +302,8 @@ posed on its own with a `near_` or `far_` joint. viewBox `18 70 240 166`, origin
 | `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench). Below 0 brings the arm in across the chest (squeeze press); past 95 the upper arm reaches the floor in a floor press | -25 to 110 | 0 |
 | `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical; past it the forearm points in toward the chest (Tate press) | 0 to 160 | 0 |
 | `near_tuck`, `far_tuck` | upper arm swung from square to the body towards the hips | 0 to 70 | 0 |
+| `near_over`, `far_over` | the whole arm turned back over the head, about the line across the shoulders: 0 pointing up, about 100 behind the head (pullovers, #319) | 0 to 160 | 0 |
+| `near_fold`, `far_fold` | the forearm bent back toward the head from the upper arm (PJR pullover) | 0 to 150 | 0 |
 | `near_sweep`, `far_sweep` | the whole arm turned about the line out of the chest, toward the hips (positive) or the head (negative). With `shoulder` about 85 and straight arms, the arms sweep from beside the hips to over the head (around the world, #316) | -90 to 90 | 0 |
 
 Contacts: back and hips on the support, near and far foot on the floor.
@@ -301,6 +324,11 @@ values mean the same thing on every support. Flat-bench guides draw exactly as b
 On the floor, elbows and hands can rest on it but not sink into it: the checks report
 `the near elbow goes N units into the floor`. A floor-press bottom with the upper arms
 on the floor is about `shoulder` 106, `elbow` 106, `tuck` 40.
+
+Pullovers (#319) hold one dumbbell in both hands (`dumbbell-goblet-v1`, handle along the
+forearms) or an EZ bar (`ez-bar-v1`, with `grip.width` `standard` or `close`, hands on its
+bends). Bring the hands together with `shoulder` just below 0. Samples:
+`dumbbell-pullover`, `ez-bar-pullover`, `ez-bar-pjr-pullover`.
 
 `dumbbell-v1` instead of `dumbbell-pair-v1` puts one dumbbell in the near hand; the far
 arm is still posed (for example resting on the floor beside the body). Use one or the

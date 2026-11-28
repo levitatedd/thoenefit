@@ -441,6 +441,50 @@ console.log('Standing front rig: arms out of the side plane (#362)');
   check('the front rig holds exactly one load', problems({ ...lr, equipment: ['dumbbell-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
 }
 
+console.log('Rows, pullovers and shrugs (#319)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const holdAll = (g) => frames(g).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 0.05));
+  const row = sample('barbell-row');
+  check('barbell row: hinged near parallel, the bar hangs then comes up toward the lower ribs', row.poses.every((p) => p.joints.torso >= 75) && at(row, 'pull').held[0].center[1] - at(row, 'reach').held[0].center[1] > 20);
+  const pendlay = sample('pendlay-row');
+  check('Pendlay row: the bar starts on the floor (plates resting, not sunk)', Math.abs(at(pendlay, 'floor').held[0].center[1] - 20) < 1.5 && checkLoop(pendlay).floor <= 0.5);
+  const unsup = sample('one-arm-unsupported-dumbbell-row');
+  check('unsupported one-arm row: staggered feet, the free hand braced on the front thigh, one dumbbell rowed', holdAll(unsup) && frames(unsup).every(({ contacts, P }) => contacts.some((c) => c.name === 'free hand on the thigh') && P.farAnkle[0] > P.nearAnkle[0] + 10) && at(unsup, 'pull').P.nearHand[1] - at(unsup, 'reach').P.nearHand[1] > 15);
+  const kbRow = sample('kettlebell-row');
+  check('kettlebell row: the bell hangs from the hand while rowing, never on the floor', frames(kbRow).every(({ P, held }) => held[0].id === 'kettlebell-v1' && held[0].center[1] < P.nearHand[1] && Math.abs(dist3(held[0].center, held[0].hand) - 12) < 1e-6));
+  const kbPress = JSON.parse(read('web/guides/kettlebell-press.json'));
+  check('kettlebell press: the bell still rests on the back of the forearm, as shipped', frames(kbPress).every(({ held }) => Math.abs(dist3(held[0].center, held[0].hand) - Math.hypot(9, 5)) < 1e-9));
+  const chest = sample('chest-supported-row');
+  check('chest-supported row: chest and stomach stay on the pad while both dumbbells row', holdAll(chest) && frames(chest).every(({ contacts }) => ['chest on the pad', 'stomach on the pad'].every((n) => contacts.some((c) => c.name === n))) && render(chest, chest.poses[0].joints, { id: 'c' }).includes('g-bench'));
+  const lift = structuredClone(chest);
+  lift.poses[1].joints.torso = 30;
+  check('chest-supported row: lifting the chest off the pad is reported', problems(lift, { slugs }).some((e) => /on the pad drifts/.test(e)));
+  const shrug = sample('barbell-shrug');
+  check('shrugs: the shoulders rise straight up and the bar with them, arms straight', (() => { const a = at(shrug, 'hold'); const b = at(shrug, 'shrug'); return Math.abs(b.P.nearShoulder[1] - a.P.nearShoulder[1] - 6) < 1e-9 && Math.abs(b.held[0].center[1] - a.held[0].center[1] - 6) < 1e-6 && dist3(a.P.shoulderC, b.P.shoulderC) < 1e-9; })());
+  for (const slug of ['smith-machine-bent-over-row', 'smith-machine-behind-the-back-shrug']) {
+    const g = sample(slug);
+    const fr = frames(g);
+    check(`${slug}: the bar stays on the Smith rails (straight up and down) with both hands on it`, holdAll(g) && fr.every(({ held }) => Math.abs(held[0].center[0] - fr[0].held[0].center[0]) < 1e-9) && render(g, g.poses[0].joints, { id: 's' }).includes('g-bench'));
+  }
+  check('behind-the-back shrug: the bar is behind the thighs', (() => { const { P, held } = at(sample('smith-machine-behind-the-back-shrug'), 'hold'); return held[0].center[0] < P.nearKnee[0] - 5; })());
+  const pull = sample('dumbbell-pullover');
+  check('dumbbell pullover: one dumbbell in both hands, from over the chest to behind the head in an arc', frames(pull).every(({ held }) => held.length === 1 && held[0].id === 'dumbbell-goblet-v1') && (() => { const o = at(pull, 'over').P; const s2 = at(pull, 'stretch').P; return o.nearHand[1] > o.shoulderC[1] + 50 && s2.nearHand[0] < s2.shoulderC[0] - 40 && Math.abs(dist3(s2.nearHand, s2.nearShoulder) - dist3(o.nearHand, o.nearShoulder)) < 1e-6; })());
+  for (const [slug, half] of [['ez-bar-pullover', 15], ['ez-bar-pjr-pullover', 9]]) {
+    const g = sample(slug);
+    check(`${slug}: hands on the EZ bar's ${half === 15 ? 'outer' : 'inner'} bends the whole way`, holdAll(g) && frames(g).every(({ P }) => Math.abs(P.nearHand[2] - half) < 0.05));
+  }
+  check('PJR pullover: elbows bend and the upper arms move back, the bar going behind the head', (() => { const b = at(sample('ez-bar-pjr-pullover'), 'behind').P; return b.nearElbow[1] > b.nearHand[1] && b.nearHand[0] < b.shoulderC[0] - 10; })());
+  check('the brace, rails and loads are validated', problems({ ...unsup, equipment: ['dumbbell-pair-v1', 'thigh-brace-v1'] }, { slugs }).some((e) => /thigh-brace-v1/.test(e)) && problems({ ...shrug, equipment: ['dumbbell-pair-v1', 'smith-v1'] }, { slugs }).some((e) => /smith-v1 needs barbell-v1/.test(e)) && problems({ ...pull, equipment: ['flat-bench-v1', 'dumbbell-goblet-v1', 'ez-bar-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+}
+
 console.log('Format checks catch mistakes');
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));
