@@ -1,0 +1,62 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-pull-through",
+  "title": "Cable pull-through",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-low-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hinge",
+      "label": "Hinge",
+      "description": "Face away from the low pulley and hinge back with the rope passing between your legs.",
+      "joints": {
+        "torso": 60,
+        "knee": 22,
+        "shin": 6,
+        "shoulder": -100,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Drive your hips forward and stand tall without leaning back.",
+      "joints": {
+        "torso": 0,
+        "knee": 4,
+        "shin": 2,
+        "shoulder": 8,
+        "elbow": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked rear low pulley, rope path and hip-driven finish."
+    ],
+    "references": [
+      "https://www.muscleandfitness.com/exercise/workouts/leg-exercises/cable-pull-through/"
+    ],
+    "limitations": [
+      "The loop shows the working repetition with a simplified figure."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-hip-thrust",
+  "title": "Dumbbell hip thrust",
+  "rig": "hip-thrust-side-v1",
+  "camera": "side",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Rest your upper back on the bench with one dumbbell across your hips.",
+      "joints": {
+        "hips": -32
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Drive through your feet until your thighs and torso line up, then lower under control.",
+      "joints": {
+        "hips": 0
+      },
+      "arrow": "down",
+      "hold_ms": 850
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked planted feet, the bench-supported hip thrust and a controlled top without lumbar overextension."
+    ],
+    "references": [
+      "https://bretcontreras.com/how-to-hip-thrust/"
+    ],
+    "limitations": [
+      "The rig shows the working rep and weight position; padding and chin position are described in the cue."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

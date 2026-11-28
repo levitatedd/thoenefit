@@ -1,0 +1,88 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "kettlebell-swing",
+  "title": "Kettlebell swing",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "kettlebell-two-hand-v1"
+  ],
+  "timing": {
+    "move_ms": 650,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "back",
+      "label": "Backswing",
+      "description": "Hinge and let the bell swing back between your thighs.",
+      "joints": {
+        "torso": 55,
+        "knee": 30,
+        "shin": 8,
+        "shoulder": -78,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "drive",
+      "label": "Hip drive",
+      "description": "Snap your hips forward with your arms relaxed.",
+      "joints": {
+        "torso": 20,
+        "knee": 12,
+        "shin": 4,
+        "shoulder": -10,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "float",
+      "label": "Float",
+      "description": "Let the bell float to about chest height as you stand tall.",
+      "joints": {
+        "torso": 0,
+        "knee": 4,
+        "shin": 2,
+        "shoulder": 85,
+        "elbow": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "rehinge",
+      "label": "Rehinge",
+      "description": "Let the bell fall and hinge as it swings back.",
+      "joints": {
+        "torso": 30,
+        "knee": 18,
+        "shin": 6,
+        "shoulder": -20,
+        "elbow": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked hinge, hip drive, chest-height float and return."
+    ],
+    "references": [
+      "https://www.youtube.com/watch?v=8GpQ66AAKU0"
+    ],
+    "limitations": [
+      "The loop shows continuous reps; start the set with the bell on the floor just ahead of you."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
