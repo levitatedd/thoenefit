@@ -97,33 +97,36 @@
         ]
       },
       "supine-bench-v1": {
-        "use": "Lying face up on a flat bench, feet on the floor; each arm posed on its own.",
+        "use": "Lying face up with dumbbells, each arm posed on its own. Support: flat-bench-v1, incline-bench-v1 (30 degrees) or floor-v1. One dumbbell: dumbbell-v1 (near hand); a pair: dumbbell-pair-v1.",
         "sample": "docs/guides/samples/dumbbell-bench-press.json",
         "camera": "front-three-quarter",
         "equipment": [
           "flat-bench-v1",
-          "dumbbell-pair-v1"
+          "dumbbell-pair-v1",
+          "incline-bench-v1",
+          "floor-v1",
+          "dumbbell-v1"
         ],
         "joints": {
           "near_shoulder": [
-            0,
-            95
+            -25,
+            110
           ],
           "near_elbow": [
             0,
-            130
+            160
           ],
           "near_tuck": [
             0,
             70
           ],
           "far_shoulder": [
-            0,
-            95
+            -25,
+            110
           ],
           "far_elbow": [
             0,
-            130
+            160
           ],
           "far_tuck": [
             0,
@@ -137,7 +140,16 @@
           "far_shoulder": 0,
           "far_elbow": 0,
           "far_tuck": 0
-        }
+        },
+        "samples": [
+          "docs/guides/samples/dumbbell-bench-press.json",
+          "docs/guides/samples/dumbbell-floor-press.json",
+          "docs/guides/samples/one-arm-dumbbell-floor-press.json",
+          "docs/guides/samples/incline-dumbbell-press.json",
+          "docs/guides/samples/dumbbell-squeeze-press.json",
+          "docs/guides/samples/alternating-dumbbell-bench-press.json",
+          "docs/guides/samples/tate-press.json"
+        ]
       },
       "hinge-bench-side-v1": {
         "use": "Hinged over a flat bench, far hand and knee on it, near foot on the floor; near arm works.",
@@ -173,7 +185,8 @@
         "camera": "front-three-quarter",
         "equipment": [
           "flat-bench-v1",
-          "barbell-v1"
+          "barbell-v1",
+          "incline-bench-v1"
         ],
         "joints": {
           "press": [
@@ -188,7 +201,13 @@
         "defaults": {
           "press": 1,
           "tuck": 50
-        }
+        },
+        "samples": [
+          "docs/guides/samples/barbell-bench-press.json",
+          "docs/guides/samples/incline-barbell-press.json",
+          "docs/guides/samples/reverse-grip-bench-press.json",
+          "docs/guides/samples/close-grip-bench-press.json"
+        ]
       },
       "seated-side-v1": {
         "use": "Seated at a cable machine (lat pulldown or seated row); the arms follow the handle (pull 0 arms long, 1 end of the pull).",
@@ -237,6 +256,7 @@
       "supine-barbell-v1": {
         "width": [
           "standard",
+          "medium",
           "shoulder"
         ],
         "palms": [
@@ -252,7 +272,18 @@
         "docs/guides/samples/reverse-grip-barbell-curl.json",
         "docs/guides/samples/wide-grip-barbell-curl.json",
         "docs/guides/samples/close-grip-bench-press.json"
-      ]
+      ],
+      "dumbbells": {
+        "rigs": {
+          "supine-bench-v1": [
+            "across",
+            "neutral"
+          ]
+        },
+        "example": {
+          "palms": "neutral"
+        }
+      }
     }
   },
   "exercise": "built-in-exercise-slug",

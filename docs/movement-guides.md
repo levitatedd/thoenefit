@@ -121,6 +121,10 @@ viewBox `44 40 168 196`, origin (118, 224). Arrows sit 24 units behind the hips.
 Arm angles follow the torso, so a hold at the chest stays at the chest as the
 torso leans. Contacts: near and far foot on the floor.
 
+With one dumbbell (`dumbbell-v1`) the near arm works and the far arm hangs relaxed at
+the side, still through the loop (#315); the guide is framed to fit, so a press
+overhead isn't cut off. Sample: `single-arm-dumbbell-press`.
+
 With `barbell-v1` the bar runs through both hands (shoulder width apart). With
 `barbell-back-v1` the bar sits across the upper back below the neck and the arms
 are solved to hold it with a wide grip, so `shoulder` and `elbow` are not used;
@@ -141,7 +145,7 @@ A guide with `barbell-v1` held in the hands can set how the bar is gripped (#262
 | rig | `width` (half the distance between the hands) | `palms` |
 | --- | --- | --- |
 | `grounded-side-v1` | `shoulder` (13, the usual grip) or `wide` (24: the forearms angle out so the hands sit outside the shoulders) | `up` or `down` |
-| `supine-barbell-v1` | `standard` (26, the usual bench grip) or `shoulder` (15, a close grip) | `down` or `up` |
+| `supine-barbell-v1` | `standard` (26, the usual bench grip), `medium` (19, a little wider than the shoulders) or `shoulder` (15, a close grip) | `down` or `up` |
 
 `width` moves the hands, and each hand has a contact at its own grip point on the
 bar, checked through the whole loop. `palms` records the grip for the review and
@@ -196,11 +200,37 @@ posed on its own with a `near_` or `far_` joint. viewBox `18 70 240 166`, origin
 
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
-| `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench) | 0 to 95 | 0 |
-| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical | 0 to 130 | 0 |
+| `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench). Below 0 brings the arm in across the chest (squeeze press); past 95 the upper arm reaches the floor in a floor press | -25 to 110 | 0 |
+| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical; past it the forearm points in toward the chest (Tate press) | 0 to 160 | 0 |
 | `near_tuck`, `far_tuck` | upper arm swung from square to the body towards the hips | 0 to 70 | 0 |
 
-Contacts: back and hips on the bench, near and far foot on the floor.
+Contacts: back and hips on the support, near and far foot on the floor.
+
+#### Supports, one dumbbell and grips (#315)
+
+Every lying guide (`supine-bench-v1`, `supine-barbell-v1`) names exactly one support in
+`equipment`. The body is placed in the support's frame (hips, the line to the head, and
+out of the chest), and the arms, tuck and bar path follow that frame, so the same joint
+values mean the same thing on every support. Flat-bench guides draw exactly as before.
+
+| support | body | feet | picture |
+| --- | --- | --- | --- |
+| `flat-bench-v1` | hips (0, 49), back level | (44, 4, ±9) | fixed viewBox |
+| `incline-bench-v1` | hips on the seat at (0, 52), back along a 30-degree pad | (42, 4, ±10) | framed to fit the loop |
+| `floor-v1` (supine-bench-v1 only) | hips (0, 10) on the floor, knees bent | (30, 4, ±10) | framed to fit the loop |
+
+On the floor, elbows and hands can rest on it but not sink into it: the checks report
+`the near elbow goes N units into the floor`. A floor-press bottom with the upper arms
+on the floor is about `shoulder` 106, `elbow` 106, `tuck` 40.
+
+`dumbbell-v1` instead of `dumbbell-pair-v1` puts one dumbbell in the near hand; the far
+arm is still posed (for example resting on the floor beside the body). Use one or the
+other, not both. A dumbbell grip is `"grip": { "palms": "neutral" }` (palms facing each
+other, handles along the body) or `"across"` (the usual angle). Samples:
+`dumbbell-floor-press`, `one-arm-dumbbell-floor-press`, `incline-dumbbell-press`,
+`incline-barbell-press`, `dumbbell-squeeze-press` (neutral, dumbbells kept together),
+`alternating-dumbbell-bench-press` (one arm still), `tate-press` (elbows flared, dumbbells
+to the chest) and `reverse-grip-bench-press` (`medium`, palms up) in `docs/guides/samples/`.
 
 ### `hinge-bench-side-v1`
 
