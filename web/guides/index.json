@@ -17,6 +17,17 @@
     "seated-cable-row": "seated-cable-row.json",
     "reverse-grip-barbell-curl": "reverse-grip-barbell-curl.json",
     "wide-grip-barbell-curl": "wide-grip-barbell-curl.json",
-    "close-grip-bench-press": "close-grip-bench-press.json"
+    "close-grip-bench-press": "close-grip-bench-press.json",
+    "ez-bar-curl": "ez-bar-curl.json",
+    "incline-dumbbell-curl": "incline-dumbbell-curl.json",
+    "concentration-curl": "concentration-curl.json",
+    "zottman-curl": "zottman-curl.json",
+    "seated-dumbbell-curl": "seated-dumbbell-curl.json",
+    "incline-hammer-curl": "incline-hammer-curl.json",
+    "barbell-drag-curl": "barbell-drag-curl.json",
+    "ez-bar-preacher-curl": "ez-bar-preacher-curl.json",
+    "waiter-curl": "waiter-curl.json",
+    "close-grip-ez-bar-curl": "close-grip-ez-bar-curl.json",
+    "barbell-pause-curl": "barbell-pause-curl.json"
   }
 }

@@ -30,6 +30,17 @@
     "seated-cable-row": "fa18b742d981f4529aabe559c3dc19c5e6d2fdfd6cd9a0fdf17c87431c1a791a",
     "reverse-grip-barbell-curl": "bcf6503c928fc12c2b5270debbd4e2f8d73074aec63187f8317a7b4096192a31",
     "wide-grip-barbell-curl": "2283755742388b654e07f89f74d1a8f9ec6ff9f669422202454f181572bb6c78",
-    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810"
+    "close-grip-bench-press": "aa73ce93fb866180d415c82607779a15ce869017098b1884ec74726ad099c810",
+    "ez-bar-curl": "6b0f386a6f7db5cf8d8f624055a58b4f6b18d7149c8f543e909c4d1bf22cb53c",
+    "incline-dumbbell-curl": "8fb29f5c11682298dde775f558492deb2c3fd4e48f7caac556c946efdffa40f2",
+    "concentration-curl": "6817320f5e28de920cb8a9d62a6ddde4bf9cceaa9544a776d10f7686e49472dd",
+    "zottman-curl": "42ad39f74ef8bdfd52b958e58d3b88f6d7d3759e4b84c68c59e497d7f49f44f8",
+    "seated-dumbbell-curl": "ece19766701e59a562d41c17e267881e64b9e0d74d54b6b581efb3f1bbc24a41",
+    "incline-hammer-curl": "d726e8fe49e0e586467b5b49f0ae7f4dcb49ae6f9d1f77efb1cb929f42a35ff0",
+    "barbell-drag-curl": "72a124e6cc818c7131d38284e76267be21bb0a000513500205131343aa904f61",
+    "ez-bar-preacher-curl": "5c9a1a48a2c6732b24c4abbde3f7aa66f938201818a99746a3c62dead8fca3cd",
+    "waiter-curl": "cd83fe718deb8fb56da54beb04e55f34c227db45b41fc05e3c41e30cacd0f240",
+    "close-grip-ez-bar-curl": "3551af30bd002c8da98010546e2b1093ad954f741c8d3f2451dd7c7e04ed28e1",
+    "barbell-pause-curl": "ba09c33f81341a686cb279198ef9a5844d71122499eab3f9adebdd0257d8a449"
   }
 }
