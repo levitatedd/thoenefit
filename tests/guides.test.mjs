@@ -485,6 +485,46 @@ console.log('Rows, pullovers and shrugs (#319)');
   check('the brace, rails and loads are validated', problems({ ...unsup, equipment: ['dumbbell-pair-v1', 'thigh-brace-v1'] }, { slugs }).some((e) => /thigh-brace-v1/.test(e)) && problems({ ...shrug, equipment: ['dumbbell-pair-v1', 'smith-v1'] }, { slugs }).some((e) => /smith-v1 needs barbell-v1/.test(e)) && problems({ ...pull, equipment: ['flat-bench-v1', 'dumbbell-goblet-v1', 'ez-bar-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
 }
 
+console.log('Hinges, swings, thrusts and bridges (#326)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const holdAll = (g) => frames(g).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 0.05));
+  const all = ['kettlebell-swing', 'kettlebell-suitcase-deadlift', 'cable-pull-through', 'smith-machine-stiff-legged-deadlift', 'barbell-hip-thrust', 'hip-thrust', 'dumbbell-hip-thrust', 'barbell-glute-bridge', 'seated-back-extension-machine'];
+  check('every #326 rig sample passes the guide checks', all.every((slug) => problems(sample(slug), { slugs }).length === 0), all.map((slug) => problems(sample(slug), { slugs }).join('; ')).filter(Boolean).join(' | '));
+
+  const swing = sample('kettlebell-swing');
+  check('kettlebell swing: one bell in both hands, hanging on along the line of the arms, never in the floor', frames(swing).every(({ P, held }) => held.length === 1 && held[0].id === 'kettlebell-two-hand-v1' && Math.abs(P.nearHand[2] - P.farHand[2]) < 7
+    && (() => { const mid = v3mid(P.nearHand, P.farHand); const arm = v3unit(v3sub(mid, v3mid(P.nearElbow, P.farElbow))); const f = v3unit(v3sub(held[0].center, mid)); return Math.abs(dist3(held[0].center, mid) - 12) < 1e-6 && f[0] * arm[0] + f[1] * arm[1] + f[2] * arm[2] > 0.999; })()) && checkLoop(swing).floor <= 0.5);
+  check('kettlebell swing: the bell goes back between the thighs, then floats to about chest height', (() => { const b = at(swing, 'back'); const f = at(swing, 'float'); return b.held[0].center[0] < b.P.nearKnee[0] + 4 && Math.abs(b.held[0].center[2]) < 1 && Math.abs(f.held[0].center[1] - f.P.shoulderC[1]) < 12; })());
+  const suitcase = sample('kettlebell-suitcase-deadlift');
+  check('suitcase deadlift: the bell hangs at the side and rests on the floor at the bottom, not in it', (() => { const b = at(suitcase, 'bottom'); return b.held[0].id === 'kettlebell-v1' && Math.abs(b.held[0].center[1] - 9) < 1.5 && b.held[0].center[2] > 8 && checkLoop(suitcase).floor <= 0.5; })());
+  const pull = sample('cable-pull-through');
+  check('cable pull-through: both hands on one rope between the legs, the cable running back to a low pulley', frames(pull).every(({ P, held }) => held.length === 1 && held[0].id === 'cable-low-v1' && Math.abs(held[0].center[2]) < 1 && held[0].center[0] > -60) && render(pull, pull.poses[0].joints, { id: 'p' }).includes('g-cable') && at(pull, 'hinge').held[0].center[0] < at(pull, 'hinge').P.nearKnee[0]);
+  const sldl = sample('smith-machine-stiff-legged-deadlift');
+  check('Smith stiff-legged deadlift: hinged with soft knees, the bar straight up and down on the rails with both hands on it', holdAll(sldl) && (() => { const fr = frames(sldl); return fr.every(({ held }) => Math.abs(held[0].center[0] - fr[0].held[0].center[0]) < 1e-9); })() && sldl.poses.every((p) => p.joints.knee <= 20) && at(sldl, 'hinge').P.shoulderC[1] < at(sldl, 'top').P.shoulderC[1] - 20);
+
+  for (const slug of ['barbell-hip-thrust', 'hip-thrust', 'dumbbell-hip-thrust']) {
+    const g = sample(slug);
+    check(`${slug}: upper back on the bench, feet planted, hands on the load, hips rising to level with the shoulders`, holdAll(g) && frames(g).every(({ contacts }) => contacts.some((c) => c.name === 'upper back on the bench')) && (() => { const b = at(g, 'bottom'); const t = at(g, 'top'); return Math.abs(t.P.hip[1] - t.P.nearShoulder[1]) < 2 && t.P.hip[1] - b.P.hip[1] > 20 && render(g, g.poses[0].joints, { id: 'h' }).includes('g-bench'); })());
+  }
+  check('dumbbell hip thrust: one dumbbell across the hips', frames(sample('dumbbell-hip-thrust')).every(({ held, P }) => held.length === 1 && held[0].id === 'dumbbell-v1' && held[0].center[1] > P.hip[1]));
+  const bridge = sample('barbell-glute-bridge');
+  check('glute bridge: shoulders on the floor, the bar resting on the hips, plates on (not in) the floor at the bottom', holdAll(bridge) && frames(bridge).every(({ contacts }) => contacts.some((c) => c.name === 'upper back on the floor')) && at(bridge, 'top').P.hip[1] - at(bridge, 'bottom').P.hip[1] > 15 && checkLoop(bridge).floor <= 0.5);
+  const thrustOnly = sample('barbell-hip-thrust');
+  check('the thrust rig wants one support and one load', problems({ ...thrustOnly, equipment: ['flat-bench-v1', 'floor-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one support/.test(e)) && problems({ ...thrustOnly, equipment: ['flat-bench-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+
+  const backExt = sample('seated-back-extension-machine');
+  check('seated back extension: the pad stays on the upper back from forward to upright, no load', holdAll(backExt) && frames(backExt).every(({ contacts, held }) => held.length === 0 && contacts.some((c) => c.name === 'upper back on the pad')) && backExt.poses[0].joints.torso > backExt.poses[1].joints.torso + 30 && render(backExt, backExt.poses[0].joints, { id: 'b' }).includes('g-machine'));
+  check('the back extension machine refuses a load', problems({ ...backExt, equipment: ['back-extension-v1', 'dumbbell-v1'] }, { slugs }).some((e) => /takes no load/.test(e)));
+}
+
 console.log('Format checks catch mistakes');
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));

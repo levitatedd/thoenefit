@@ -1,0 +1,87 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "kettlebell-swing",
+  "title": "Kettlebell swing",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "kettlebell-two-hand-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "back",
+      "label": "Backswing",
+      "description": "Rig sample: backswing position.",
+      "joints": {
+        "torso": 55,
+        "knee": 30,
+        "shin": 8,
+        "shoulder": -78,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "drive",
+      "label": "Hip drive",
+      "description": "Rig sample: hip drive position.",
+      "joints": {
+        "torso": 20,
+        "knee": 12,
+        "shin": 4,
+        "shoulder": -10,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "float",
+      "label": "Float",
+      "description": "Rig sample: float position.",
+      "joints": {
+        "torso": 0,
+        "knee": 4,
+        "shin": 2,
+        "shoulder": 85,
+        "elbow": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "rehinge",
+      "label": "Rehinge",
+      "description": "Rig sample: rehinge position.",
+      "joints": {
+        "torso": 30,
+        "knee": 18,
+        "shin": 6,
+        "shoulder": -20,
+        "elbow": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #326 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, load and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

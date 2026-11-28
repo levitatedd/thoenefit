@@ -37,6 +37,7 @@ first, then becomes available to guides.
 | `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
 | `standing-front-v1` | standing, facing the camera; arms out to the side or rotating | `front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1` or `barbell-v1` | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
 | `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -145,6 +146,25 @@ Samples: `barbell-row`, `reverse-grip-barbell-row`, `pendlay-row` (bar on the fl
 the start), `dumbbell-bent-over-row`, `one-arm-unsupported-dumbbell-row`,
 `kettlebell-row`, `chest-supported-row`, `barbell-shrug`, `dumbbell-shrug`,
 `smith-machine-bent-over-row`, `smith-machine-behind-the-back-shrug`.
+
+#### Hinges, swings and pull-throughs (#326)
+
+- `kettlebell-two-hand-v1`: one kettlebell held by both hands together, hanging 12 beyond
+  the hands along the line of the forearms, so it follows the arms through a swing
+  (between the thighs on the backswing, out in front at the float). The checks report
+  the bell sinking into the floor.
+- `cable-low-v1`: a cable column behind the figure (x −72) with a low pulley; both hands
+  hold a rope between the legs and the cable runs from the pulley to the hands. Pull the
+  arms back (`shoulder` about −100 with the torso at 60) to take the hands through the legs.
+- `kettlebell-v1` hanging at the side works as a suitcase deadlift: at the bottom, the bell
+  centre about 9 up rests on the floor.
+- `smith-v1` works for stiff-legged deadlifts: keep the hinge reachable from the rails
+  (the bar can't move forward), for example `torso` 60, `knee` 14 with `shoulder` −20.
+
+Samples: `kettlebell-swing`, `kettlebell-suitcase-deadlift`, `cable-pull-through`,
+`smith-machine-stiff-legged-deadlift`. Romanian deadlifts and good mornings already
+work with `barbell-v1`, `barbell-back-v1` or `dumbbell-pair-v1` (see `dumbbell-rdl`,
+`deadlift`, `back-squat`).
 
 `kettlebell-v1` (#316) is one kettlebell for the rack and press: the handle in the near
 hand and the bell resting on the back of the forearm just below the wrist (9 behind,
@@ -256,6 +276,33 @@ elbow touching the thigh (axis to axis about 12) with the upper arm still. Sampl
 `incline-hammer-curl`, `ez-bar-preacher-curl`, and for seated presses against a nearly
 upright pad (`torso` about -8): `seated-dumbbell-press`, `seated-barbell-shoulder-press`.
 
+`back-extension-v1` (#326) is a seated back extension machine and the only support with
+no load: a pad behind the upper back on a lever that follows the torso, and a roller in
+front of the shins. The arms are free (cross them over the chest with `shoulder` about
+40 and `elbow` about 140). Sample: `seated-back-extension-machine`.
+
+### `hip-thrust-side-v1`
+
+Upper back on a support, feet planted, one load across the hips held by both hands
+(#326). Seen from the side, head to the left.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `hips` | the line from the shoulders to the hips, in degrees: 0 level with the shoulders, negative hips down | -45 to 40 | 0 |
+
+`equipment` names exactly one support and one load:
+
+- `flat-bench-v1`: shoulders on the edge of a bench (hip thrusts). The top is `hips` 0 (a
+  straight line from shoulders to knees); about -32 is the bottom.
+- `floor-v1`: shoulders on the floor (glute bridges). `hips` 0 is the hips on the floor;
+  about 24 is the top.
+- `barbell-v1` lies across the hips, both hands on the bar; at the bottom of a bridge
+  the plates rest on the floor. `dumbbell-v1` lies across the hips, held at both ends.
+
+The legs are solved to the feet and the arms to the load, so the contacts are the upper
+back on the support, both feet on the floor and both hands on the load. Samples:
+`barbell-hip-thrust`, `hip-thrust`, `dumbbell-hip-thrust`, `barbell-glute-bridge`.
+
 ### EZ bar and dumbbell grips (#320)
 
 `ez-bar-v1` (on `grounded-side-v1` and `seated-bench-v1`) is drawn with its bends and
@@ -359,14 +406,17 @@ so. Contacts: far knee and far hand on the bench, near foot on the floor.
 
 | id | rigs | where it sits |
 | --- | --- | --- |
-| `dumbbell-v1` | `standing-side-v1`, `grounded-side-v1`, `hinge-bench-side-v1` | Centred on the near hand. Standing: handle square to the forearm and turned by `supination`. Hinge rig: neutral grip, handle along x (front to back). |
+| `dumbbell-v1` | `standing-side-v1`, `grounded-side-v1`, `hinge-bench-side-v1`, `hip-thrust-side-v1` | Centred on the near hand. Standing: handle square to the forearm and turned by `supination`. Hinge rig: neutral grip, handle along x (front to back). Hip thrust: across the hips, held at both ends. |
 | `dumbbell-goblet-v1` | `grounded-side-v1` | One dumbbell held upright at the chest by both hands: the forearms angle in so the hands meet, and the dumbbell's centre is the middle of the hands + (3, −10, 0). |
 | `dumbbell-pair-v1` | `supine-bench-v1` | One dumbbell in each hand, handle along z (across the body), each moving only with its own arm. |
 | `dumbbell-pair-v1` on `grounded-side-v1` | `grounded-side-v1` | One dumbbell in each hand, handle across the body (palms facing the thighs). |
-| `barbell-v1` | `grounded-side-v1`, `supine-barbell-v1` | Bar along z through the middle of the hands; bumper plates at 34 to 44 either side. |
+| `barbell-v1` | `grounded-side-v1`, `supine-barbell-v1`, `hip-thrust-side-v1` | Bar along z through the middle of the hands; bumper plates at 34 to 44 either side. |
 | `barbell-back-v1` | `grounded-side-v1` | Bar on the upper back, 7 behind and 3 below the shoulder line; hands solved to it. |
 | `lat-pulldown-v1`, `seated-row-v1` | `seated-side-v1` | The machine: frame, seat, pad or footplate, pulley, cable and handle, all fixed. |
-| `flat-bench-v1` | `supine-bench-v1`, `hinge-bench-side-v1`, `supine-barbell-v1` | Fixed. Supine: x −118 to 16, z −13 to 13, pad top 39. Hinge: x −62 to 64, z −27 to 3, pad top 44. 7-unit pad on two legs. |
+| `kettlebell-two-hand-v1` | `grounded-side-v1` | One kettlebell in both hands: the hands meet and the bell hangs 12 beyond them along the forearms. |
+| `cable-low-v1` | `grounded-side-v1` | Cable column and low pulley at x −72 behind the figure; the rope is at the middle of the hands. |
+| `back-extension-v1` | `seated-bench-v1` | Seat, a pad behind the upper back on a lever that turns with the torso, and a shin roller. No load. |
+| `flat-bench-v1` | `supine-bench-v1`, `hinge-bench-side-v1`, `supine-barbell-v1`, `hip-thrust-side-v1` | Fixed. Supine: x −118 to 16, z −13 to 13, pad top 39. Hinge: x −62 to 64, z −27 to 3, pad top 44. 7-unit pad on two legs. |
 
 The weights are always placed from the hand in the same frame, so they can't lag
 or float; the checks confirm the gap is 0.
