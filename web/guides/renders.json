@@ -51,6 +51,15 @@
     "ez-bar-preacher-curl": "5c9a1a48a2c6732b24c4abbde3f7aa66f938201818a99746a3c62dead8fca3cd",
     "waiter-curl": "cd83fe718deb8fb56da54beb04e55f34c227db45b41fc05e3c41e30cacd0f240",
     "close-grip-ez-bar-curl": "3551af30bd002c8da98010546e2b1093ad954f741c8d3f2451dd7c7e04ed28e1",
-    "barbell-pause-curl": "ba09c33f81341a686cb279198ef9a5844d71122499eab3f9adebdd0257d8a449"
+    "barbell-pause-curl": "ba09c33f81341a686cb279198ef9a5844d71122499eab3f9adebdd0257d8a449",
+    "standing-dumbbell-press": "91b09692652298c53ffb35f59814c49e5543592b552f470c6eca284af32fa2c5",
+    "seated-dumbbell-press": "7a70dd72b6a9704004c768471fdd2c474a603da0f9813210b604b79a17f48a30",
+    "seated-barbell-shoulder-press": "6b9f0cfa2261a4b2b7e80d5c27a3ee9a7860bd17d6afa58fc64aefa43c91a7a6",
+    "kettlebell-press": "6def418a0c17136fefdde1648afb177511a83c0471add985a038ff4c4d391e78",
+    "dumbbell-front-raise": "2d1167d39bf7d7fb09b4102fcd824b4e0eb9b86e1028ab15faf423169471679a",
+    "barbell-front-raise": "7889bc34ef94db1464e3d5a73e715766a9a3cde5d2605fa1068f275e9372f959",
+    "biceps-curl-to-shoulder-press": "62552f692ad34a0c52c92e797ebb1acf304fee506be4b82a506d92307ba154b5",
+    "dumbbell-squat-to-shoulder-press": "3c6d3c6daf9edfe05062b8f35ea70f2de8da6fc3aa7f0d718dbc7140875a23b5",
+    "around-the-world": "39bb3f2ad708a19d2b8857df51613e07b489fd672650231aa8cf423a49b32ee7"
   }
 }

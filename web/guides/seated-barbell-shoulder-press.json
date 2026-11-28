@@ -1,0 +1,63 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-barbell-shoulder-press",
+  "title": "Seated barbell shoulder press",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "equipment": [
+    "incline-bench-v1",
+    "barbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "rack",
+      "label": "Rack",
+      "description": "Sit tall with feet planted and the bar at your upper chest; move your head back as the bar passes.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 62,
+        "elbow": 150
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "overhead",
+      "label": "Overhead",
+      "description": "Press straight overhead without arching, then lower the bar under control to your collarbones.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 176,
+        "elbow": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for seated-barbell-shoulder-press.",
+      "Checked the barbell upper-chest start, level shoulder-width grip, overhead endpoint and supported upright torso.",
+      "Combined ACE's barbell press path with its supported seated setup; the catalog specifies moving the head for clearance."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/",
+      "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+    ],
+    "limitations": [
+      "The head has no separate joint, so head clearance is instructed in text.",
+      "No rack or spotter is drawn.",
+      "Working repetitions only; setup, pickup and putting weights away are not animated."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

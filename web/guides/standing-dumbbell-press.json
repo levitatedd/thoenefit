@@ -1,0 +1,79 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "standing-dumbbell-press",
+  "title": "Standing Dumbbell Press",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "rack",
+      "label": "Rack",
+      "description": "Stand tall with both dumbbells at shoulder height, ribs down and feet planted.",
+      "joints": {
+        "shoulder": 45,
+        "elbow": 130
+      },
+      "arrow": null
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press both dumbbells upward without leaning back or driving with your legs.",
+      "joints": {
+        "shoulder": 105,
+        "elbow": 80
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Overhead",
+      "description": "Finish overhead with your ribs down and your trunk tall.",
+      "joints": {
+        "shoulder": 174,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower both dumbbells under control toward your shoulders.",
+      "joints": {
+        "shoulder": 105,
+        "elbow": 80
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for standing-dumbbell-press.",
+      "Checked the catalog's strict standing press, paired shoulder-height start, overhead endpoint and fixed upright torso.",
+      "Used ACE's dumbbell press mechanics with the standing setup directed by the catalog."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/",
+      "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
+    ],
+    "limitations": [
+      "The side view simplifies elbow positioning across the body.",
+      "Working repetitions only; setup, pickup and putting weights away are not animated."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
