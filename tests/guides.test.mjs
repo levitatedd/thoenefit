@@ -18,6 +18,7 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const v3unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const v3mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
 // Built-in exercise slugs, straight from the catalog.
@@ -374,6 +375,42 @@ console.log('Seated, incline and preacher curls, and the EZ bar (#320)');
   check('waiter curl: one dumbbell held upright under both palms, curled from the thighs toward the chin', frames(waiter).every(({ P, held }) => held.length === 1 && held[0].axis.join() === '0,1,0' && dist3(P.nearHand, P.farHand) < 8 && held[0].center[1] < held[0].hand[1]) && at(waiter, 'top').P.nearHand[1] > at(waiter, 'setup').P.nearHand[1] + 40);
   const neutralPair = { ...seated, grip: { palms: 'neutral' } };
   check('a neutral grip turns paired dumbbells front to back, square to the forearm, on the seated and standing rigs', frames(neutralPair).every(({ held }) => held.every((h) => Math.abs(h.axis[2]) < 1e-9)) && frames({ ...neutralPair, rig: 'grounded-side-v1', equipment: ['dumbbell-pair-v1'] }).every(({ held }) => held.every((h) => Math.abs(h.axis[2]) < 1e-9)));
+}
+
+console.log('Overhead presses, raises and the kettlebell (#316)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const kb = sample('kettlebell-press');
+  check('kettlebell: one bell, its handle in the near hand and the bell resting behind the forearm, the free arm still', frames(kb).every(({ P, held }) => {
+    const h = held[0];
+    const f = v3unit(v3sub(P.nearHand, P.nearElbow));
+    const back = [-f[1], f[0], 0];
+    const rel = v3sub(h.center, P.nearHand);
+    return held.length === 1 && h.id === 'kettlebell-v1' && h.hand === P.nearHand && rel[0] * back[0] + rel[1] * back[1] > 8 && Math.abs(dist3(h.center, h.hand) - Math.hypot(9, 5)) < 1e-9;
+  }) && (() => { const fr = frames(kb); return fr.every(({ P }) => dist3(P.farHand, fr[0].P.farHand) < 1e-9); })());
+  check('kettlebell: drawn as a bell with a handle, not as a dumbbell, and pressed from the shoulder to overhead', (() => { const svg = render(kb, kb.poses[0].joints, { id: 'k' }); return svg.includes('g-kettlebell') && !svg.includes('g-dumbbell'); })() && at(kb, 'overhead').P.nearHand[1] > at(kb, 'overhead').P.shoulderC[1] + 55 && Math.abs(at(kb, 'rack').P.nearHand[1] - at(kb, 'rack').P.shoulderC[1]) < 15);
+  for (const slug of ['seated-dumbbell-press', 'seated-barbell-shoulder-press']) {
+    const g = sample(slug);
+    check(`${slug}: back on a nearly upright pad and feet planted the whole way, pressing from the shoulders to overhead`, frames(g).every(({ contacts }) => ['back on the pad', 'hips on the bench', 'near foot on the floor', 'far foot on the floor'].every((n) => contacts.some((c) => c.name === n && dist3(c.at, c.target) < 1e-9))) && g.poses.every((p) => p.joints.torso >= -15 && p.joints.torso < 0) && at(g, 'overhead').P.nearHand[1] > at(g, 'overhead').P.shoulderC[1] + 55);
+  }
+  for (const slug of ['barbell-front-raise', 'dumbbell-front-raise']) {
+    const g = sample(slug);
+    const top = at(g, 'raise').P;
+    check(`${slug}: nearly straight arms raised forward to shoulder height`, g.poses.every((p) => p.joints.elbow <= 15) && Math.abs(top.nearHand[1] - top.nearShoulder[1]) < 8 && top.nearHand[0] > top.nearShoulder[0] + 55);
+  }
+  const ctp = sample('biceps-curl-to-shoulder-press');
+  check('curl to press: from the sides, curled to the shoulders, then pressed overhead', at(ctp, 'sides').P.nearHand[1] < at(ctp, 'sides').P.hip[1] + 10 && Math.abs(at(ctp, 'curl').P.nearHand[1] - at(ctp, 'curl').P.shoulderC[1]) < 15 && at(ctp, 'press').P.nearHand[1] > at(ctp, 'press').P.shoulderC[1] + 55);
+  const stp = sample('dumbbell-squat-to-shoulder-press');
+  check('squat to press: feet planted, dumbbells at the shoulders in the squat, overhead at the top', frames(stp).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 1e-9)) && at(stp, 'squat').P.hip[1] < at(stp, 'rack').P.hip[1] - 25 && Math.abs(at(stp, 'squat').P.nearHand[1] - at(stp, 'squat').P.shoulderC[1]) < 15 && at(stp, 'press').P.nearHand[1] > at(stp, 'press').P.shoulderC[1] + 55);
+  const atw = sample('around-the-world');
+  check('around the world: lying on the bench, nearly straight arms sweep from the hips to over the head and back', (() => { const h = at(atw, 'hips').P; const o = at(atw, 'overhead').P; return h.nearHand[0] > h.hip[0] - 15 && o.nearHand[0] < o.shoulderC[0] - 25 && atw.poses.every((p) => p.joints.near_elbow <= 15 && p.joints.near_elbow === p.joints.far_elbow); })() && frames(atw).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 1e-9)));
 }
 
 console.log('Format checks catch mistakes');
