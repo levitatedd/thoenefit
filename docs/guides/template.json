@@ -302,6 +302,88 @@
           "docs/guides/samples/seated-dumbbell-press.json",
           "docs/guides/samples/seated-barbell-shoulder-press.json"
         ]
+      },
+      "standing-front-v1": {
+        "camera": "front-three-quarter",
+        "equipment": [
+          "dumbbell-v1",
+          "dumbbell-pair-v1",
+          "barbell-v1"
+        ],
+        "joints": {
+          "torso": [
+            -10,
+            45
+          ],
+          "knee": [
+            0,
+            30
+          ],
+          "near_flex": [
+            -40,
+            180
+          ],
+          "near_abduct": [
+            0,
+            180
+          ],
+          "near_rotate": [
+            -90,
+            90
+          ],
+          "near_elbow": [
+            0,
+            150
+          ],
+          "near_palm": [
+            0,
+            1
+          ],
+          "far_flex": [
+            -40,
+            180
+          ],
+          "far_abduct": [
+            0,
+            180
+          ],
+          "far_rotate": [
+            -90,
+            90
+          ],
+          "far_elbow": [
+            0,
+            150
+          ],
+          "far_palm": [
+            0,
+            1
+          ]
+        },
+        "defaults": {
+          "torso": 0,
+          "knee": 0,
+          "near_flex": 0,
+          "near_abduct": 0,
+          "near_rotate": 0,
+          "near_elbow": 0,
+          "near_palm": 0,
+          "far_flex": 0,
+          "far_abduct": 0,
+          "far_rotate": 0,
+          "far_elbow": 0,
+          "far_palm": 0
+        },
+        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load.",
+        "samples": [
+          "docs/guides/samples/dumbbell-lateral-raise.json",
+          "docs/guides/samples/lateral-to-front-raise.json",
+          "docs/guides/samples/barbell-upright-row.json",
+          "docs/guides/samples/cuban-rotation.json",
+          "docs/guides/samples/arnold-press.json",
+          "docs/guides/samples/cross-body-hammer-curl.json",
+          "docs/guides/samples/no-money-curl.json"
+        ]
       }
     },
     "check": [

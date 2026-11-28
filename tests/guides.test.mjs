@@ -413,6 +413,34 @@ console.log('Overhead presses, raises and the kettlebell (#316)');
   check('around the world: lying on the bench, nearly straight arms sweep from the hips to over the head and back', (() => { const h = at(atw, 'hips').P; const o = at(atw, 'overhead').P; return h.nearHand[0] > h.hip[0] - 15 && o.nearHand[0] < o.shoulderC[0] - 25 && atw.poses.every((p) => p.joints.near_elbow <= 15 && p.joints.near_elbow === p.joints.far_elbow); })() && frames(atw).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 1e-9)));
 }
 
+console.log('Standing front rig: arms out of the side plane (#362)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g).P;
+  const lr = sample('dumbbell-lateral-raise');
+  check('lateral raise: the dumbbell goes out to the side to shoulder height, the free arm stays down', (() => { const t = at(lr, 'raise'); return Math.abs(t.nearHand[1] - t.nearShoulder[1]) < 10 && t.nearShoulder[0] - t.nearHand[0] > 55 && Math.abs(t.nearHand[2]) < 15; })() && (() => { const fr = frames(lr); return fr.every(({ P, held }) => held.length === 1 && held[0].hand === P.nearHand && dist3(P.farHand, fr[0].P.farHand) < 1e-9); })());
+  const ltf = sample('lateral-to-front-raise');
+  check('lateral to front: out to the sides, then around to the front at shoulder height', (() => { const l = at(ltf, 'lateral'); const a = at(ltf, 'across'); const f = at(ltf, 'front'); return l.nearShoulder[0] - l.nearHand[0] > 55 && f.nearHand[2] > 55 && Math.abs(f.nearHand[0] - f.nearShoulder[0]) < 12 && [l, a, f].every((p) => Math.abs(p.nearHand[1] - p.nearShoulder[1]) < 10); })());
+  const ur = sample('barbell-upright-row');
+  check('upright row: a level bar across both hands, pulled to mid-chest with the elbows above the hands', frames(ur).every(({ held, P }) => Math.abs(held[0].axis[0]) > 0.999 && dist3(held[0].center, v3mid(P.nearHand, P.farHand)) < 1e-9) && (() => { const t = at(ur, 'top'); return t.nearElbow[1] > t.nearHand[1] + 4 && Math.abs(t.nearHand[1] - (t.shoulderC[1] - 16)) < 4 && Math.abs(t.nearHand[0] + 13) < 2; })());
+  const cuban = sample('cuban-rotation');
+  check('Cuban rotation: upper arms held out at shoulder height while the forearms turn from down to up', (() => { const d = at(cuban, 'down'); const u2 = at(cuban, 'up'); return dist3(d.nearElbow, u2.nearElbow) < 1e-9 && Math.abs(d.nearElbow[1] - d.nearShoulder[1]) < 3 && d.nearHand[1] < d.nearElbow[1] - 25 && u2.nearHand[1] > u2.nearElbow[1] + 25; })());
+  const arnold = sample('arnold-press');
+  check('Arnold press: elbows start in front, move out to the sides, and finish overhead', (() => { const st = at(arnold, 'start'); const tu = at(arnold, 'turn'); const ov = at(arnold, 'overhead'); return st.nearElbow[2] > 20 && Math.abs(tu.nearElbow[0] - tu.shoulderC[0]) > 30 && ov.nearHand[1] > ov.shoulderC[1] + 55; })());
+  const cross = sample('cross-body-hammer-curl');
+  check('cross-body hammer curl: the upper arm stays at the side while the dumbbell curls across toward the opposite shoulder', (() => { const s0 = at(cross, 'setup'); const t = at(cross, 'top'); return dist3(s0.nearElbow, t.nearElbow) < 1e-9 && t.nearHand[0] > -6 && t.nearHand[1] > t.nearElbow[1] + 15; })() && frames(cross).every(({ held }) => held[0].id === 'dumbbell-v1'));
+  const nm = sample('no-money-curl');
+  check('no-money curl: elbows bent at the sides, the forearms rotate outward without curling', (() => { const i = at(nm, 'in'); const o = at(nm, 'out'); return dist3(i.nearElbow, o.nearElbow) < 1e-9 && i.nearHand[0] - o.nearHand[0] > 20 && Math.abs(i.nearHand[1] - o.nearHand[1]) < 1e-6 && o.farHand[0] - i.farHand[0] > 20; })());
+  check('the front figure is drawn facing the camera, with its own body and no side-view parts', (() => { const svg = render(cuban, cuban.poses[0].joints, { id: 'f' }); return svg.startsWith('<svg') && !/style=|NaN/.test(svg) && (svg.match(/class="g-body"/g) || []).length >= 10; })());
+  check('the front rig holds exactly one load', problems({ ...lr, equipment: ['dumbbell-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+}
+
 console.log('Format checks catch mistakes');
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));
