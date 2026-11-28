@@ -287,6 +287,50 @@ Then add the exercise to `web/guides/index.json`.
 A guide is complete only after both the asset review and the in-app check pass.
 Generated pictures are never the authority on form; the references are.
 
+## Checking a batch
+
+Check a batch of guides together with one command (#305):
+
+```sh
+node docs/guides/batch.mjs barbell-row dumbbell-bent-over-row
+node docs/guides/batch.mjs --manifest batch.json
+```
+
+A manifest names the batch and records exercises that can't be drawn yet:
+
+```json
+{
+  "batch": "#315 curls",
+  "slugs": ["barbell-curl", "reverse-grip-barbell-curl", "zottman-curl"],
+  "blocked": { "zottman-curl": "grip turns over mid-rep" }
+}
+```
+
+It refuses unknown or duplicate slugs. For every exercise it finds the guide (listed in
+`web/guides/index.json`, written but not listed, missing, or blocked) and runs the format,
+contact, grip and framing checks (`problems()`). It then regenerates the previews for the
+batch, which also refreshes `web/guides/renders.json` for the whole index (the `legacy`
+baseline is kept), and runs the full guide suite. The report lists each exercise, its sheet,
+any problems, the suite's result and coverage:
+
+```
+Movement guide batch: #315 curls
+Requested 3: 2 indexed, 0 not indexed, 0 missing, 1 blocked
+
+  ok    barbell-curl  indexed  docs/guides/barbell-curl/sheet.svg
+  ok    reverse-grip-barbell-curl  indexed  docs/guides/reverse-grip-barbell-curl/sheet.svg
+  BLOCK zottman-curl  blocked  (grip turns over mid-rep)
+
+Previews: generated
+Guide suite (tests/guides.test.mjs): passed (307 passed, 0 failed)
+Coverage: 18 of 271 built-in exercises have a guide in web/guides/index.json
+```
+
+It exits 1 when anything fails (a problem, a missing or unlisted guide, the previews or
+the suite) and 2 for a bad command line. Blocked exercises are reported, not failed. A pass
+is technical only: still compare the poses with the references and look at every sheet.
+The tests for the command itself are `node tests/guide-batch.test.mjs`.
+
 ## Review checklist
 
 - [ ] Slug is the exact built-in exercise; never a merely similar movement.

@@ -20,7 +20,7 @@ The **Guide Revisions** column is the queue of issue numbers to bring to ChatGPT
 
 ## Setup
 
-On [Project #5](https://github.com/users/levitatedd/projects/5), add **Guide Revisions** to the **Status** field options and show it in the board view grouped by Status. The project workflow uses the existing `PROJECT_TOKEN`. The separate API-backed authoring workflow stays idle unless `GUIDE_REVISION_CODEX_ENABLED` is explicitly set to `true`.
+On [Project #5](https://github.com/users/levitatedd/projects/5), add **Guide Revisions** to the **Status** field options and show it in the board view grouped by Status. The project workflow uses the existing `PROJECT_TOKEN`. Revision pickup is manual: nothing hands these issues to a model (see `docs/guide-revision-pipeline.md`).
 
 Add a repository Actions secret named `PROJECT_TOKEN` with access to edit Mike's user-owned Project #5 and read this repository. GITHUB_TOKEN cannot edit a user-owned project. A classic PAT needs `project` scope (and repository read access if private); use the narrowest applicable access. Never paste the token in issues, logs, or chat. The workflow fixes owner `levitatedd` and project number `5`.
 

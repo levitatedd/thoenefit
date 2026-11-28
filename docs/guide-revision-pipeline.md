@@ -1,16 +1,67 @@
-# Movement guide revision pipeline (#305)
+# Movement guide revisions and batches (#305)
 
-A Needs revision decision currently saves the admin's feedback and files a linked GitHub issue. The following stages will connect that issue to a pose author, staging, and production.
+How a guide gets fixed or added, from feedback to production. There is no paid or
+automatic AI step: people choose the work, and guides ship through the normal release flow.
 
-1. **Authoring intake.** Route the app-created issue to a configured pose author. Carry the issue number, guide slug, reviewed revision, pose, and review note as data. A request for renderer, rig, or application changes goes through the regular PR process.
-2. **Staging guard.** Run the scope check from trusted workflow code against the exact base and tested candidate commits. Require the normal Checks job, including the guide suite and browser walkthrough, for that candidate. Merge only the checked head SHA. The per-exercise render fingerprint may change alongside its JSON and SVGs. Index, renderer, workflow, and other-guide changes require regular review.
-3. **Approval.** After fit-test deploys, the exact revision returns to Pending. Use a persisted Good decision for that revision as the release input. A previous decision on another revision does not authorize a release.
-4. **Production and closeout.** Apply the approved guide on top of production, checking it against the production renderer before deploying. Keep the approved content in Git so a routine production deployment will preserve it. After verifying that production serves the approved revision, close the linked revision issue and update #1.
+## Feedback and pickup
 
-The scope guard is available for the staging integration:
+- The admin reviews guides in **Settings → Admin → Movement guide review** (#277). New or
+  changed guides arrive there as **Pending** by themselves, because each guide's revision is a
+  fingerprint of its file and its drawing (#304).
+- **Needs revision** saves the note and files a GitHub issue labelled `bug` and
+  `guide revision`, which the Project board shows in its **Guide Revisions** column.
+  People using the app can also flag a guide (#282); flags put it back in the queue.
+- **Pickup is manual.** Mike checks the Guide Revisions column from time to time and
+  chooses what to work on. Nothing polls it, and nothing hands issues to a model.
+- **Good** is the owner's feedback on that revision. It is not a release gate or a deploy
+  trigger, and only Mike saves it: nobody marks a guide Good on his behalf.
+
+## Who does what
+
+- **Rig work** (Claude): a capability the shared renderer is missing (a support, grip,
+  equipment or camera) lands in its own PR with a tested sample in `docs/guides/samples/`
+  and the contract in `docs/movement-guides.md`.
+- **Guide authoring** (Codex or ChatGPT): exercise-specific pose JSON, references and
+  previews, using a supported rig and the family samples. Batches come from the issues
+  under #262 and #263; once a batch's rig is ready, its guides need no further Claude pass.
+  Each guide still has to match its own exercise, equipment, support, grip, range, written
+  cue and references. Don't copy one generic movement onto exercises it doesn't fit.
+
+## Checking a batch
+
+Run the batch command (see **Checking a batch** in `docs/movement-guides.md`):
+
+```sh
+node docs/guides/batch.mjs <slug> [<slug> ...]
+node docs/guides/batch.mjs --manifest batch.json
+```
+
+It checks the slugs, the index, every guide's format, contacts, grips and framing, then
+regenerates the previews and fingerprints and runs the full guide suite. It exits non-zero
+on any failure. Passing it is technical only: comparing poses with the references and
+looking at every sheet are still done by hand.
+
+For a single-guide revision PR, the scope guard confirms it changes only that guide's JSON,
+its previews and the fingerprint manifest:
 
 ```sh
 node .github/scripts/guide-revision-scope.mjs <base-sha> <candidate-sha> <exercise-slug>
 ```
 
-The future workflow must supply the exercise slug from the trusted revision request and use immutable commit SHAs. This command checks file scope. The regular guide suite verifies the render fingerprints and pose validity. The guard does not grant deployment permissions or treat GitHub issue text as a command.
+Use full commit SHAs. It checks file scope only; the guide suite checks the guide itself.
+
+## Delivery
+
+- One PR into `staging` per ready batch (or per revision), separate from rig changes. It has
+  the guide JSON, the regenerated previews and `web/guides/renders.json`, the index entries,
+  and a short handoff: exact slugs, checks run, limitations and blockers. Link revision
+  issues with `Refs #N`.
+- Merge after the **Checks** job passes; fit-test deploys, and the guides appear in the
+  admin queue as Pending.
+- Production goes through the normal release PR from `staging` into `main`. Animation-only
+  batches have Mike's standing authorization to release after the technical and source
+  checks; they don't wait for each pose's review. Never copy guide files to production
+  outside the release flow, and never bypass branch protection or deploy verification.
+- Closeout follows CLAUDE.md: verify the production build, then update #1 and close the
+  delivered issues. Track authored, integrated, checked, deployed and admin-reviewed as
+  separate states: a prepared rig or sample is not a shipped guide.
