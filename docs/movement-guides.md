@@ -125,6 +125,13 @@ With one dumbbell (`dumbbell-v1`) the near arm works and the far arm hangs relax
 the side, still through the loop (#315); the guide is framed to fit, so a press
 overhead isn't cut off. Sample: `single-arm-dumbbell-press`.
 
+`kettlebell-v1` (#316) is one kettlebell for the rack and press: the handle in the near
+hand and the bell resting on the back of the forearm just below the wrist (9 behind,
+5 down), drawn as a bell with its handle; the free arm hangs relaxed. It is not for
+swings or hanging holds, where the bell hangs below the hand. Sample: `kettlebell-press`.
+Other samples on this rig for #316: `barbell-front-raise`, `dumbbell-front-raise`,
+`biceps-curl-to-shoulder-press`, `dumbbell-squat-to-shoulder-press`.
+
 With `barbell-v1` the bar runs through both hands (shoulder width apart). With
 `barbell-back-v1` the bar sits across the upper back below the neck and the arms
 are solved to hold it with a wide grip, so `shoulder` and `elbow` are not used;
@@ -197,7 +204,8 @@ Loads: `dumbbell-v1` (near hand; the free arm hangs relaxed), `dumbbell-pair-v1`
 concentration curl braces the elbow at the inner thigh; in the side view that is the
 elbow touching the thigh (axis to axis about 12) with the upper arm still. Samples:
 `seated-dumbbell-curl`, `concentration-curl`, `incline-dumbbell-curl`,
-`incline-hammer-curl`, `ez-bar-preacher-curl`.
+`incline-hammer-curl`, `ez-bar-preacher-curl`, and for seated presses against a nearly
+upright pad (`torso` about -8): `seated-dumbbell-press`, `seated-barbell-shoulder-press`.
 
 ### EZ bar and dumbbell grips (#320)
 
@@ -245,6 +253,7 @@ posed on its own with a `near_` or `far_` joint. viewBox `18 70 240 166`, origin
 | `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench). Below 0 brings the arm in across the chest (squeeze press); past 95 the upper arm reaches the floor in a floor press | -25 to 110 | 0 |
 | `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical; past it the forearm points in toward the chest (Tate press) | 0 to 160 | 0 |
 | `near_tuck`, `far_tuck` | upper arm swung from square to the body towards the hips | 0 to 70 | 0 |
+| `near_sweep`, `far_sweep` | the whole arm turned about the line out of the chest, toward the hips (positive) or the head (negative). With `shoulder` about 85 and straight arms, the arms sweep from beside the hips to over the head (around the world, #316) | -90 to 90 | 0 |
 
 Contacts: back and hips on the support, near and far foot on the floor.
 

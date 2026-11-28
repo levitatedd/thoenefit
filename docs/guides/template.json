@@ -52,7 +52,8 @@
           "dumbbell-pair-v1",
           "barbell-v1",
           "barbell-back-v1",
-          "ez-bar-v1"
+          "ez-bar-v1",
+          "kettlebell-v1"
         ],
         "joints": {
           "shin": [
@@ -97,7 +98,12 @@
           "docs/guides/samples/dumbbell-rdl.json",
           "docs/guides/samples/ez-bar-curl.json",
           "docs/guides/samples/close-grip-ez-bar-curl.json",
-          "docs/guides/samples/waiter-curl.json"
+          "docs/guides/samples/waiter-curl.json",
+          "docs/guides/samples/kettlebell-press.json",
+          "docs/guides/samples/barbell-front-raise.json",
+          "docs/guides/samples/dumbbell-front-raise.json",
+          "docs/guides/samples/biceps-curl-to-shoulder-press.json",
+          "docs/guides/samples/dumbbell-squat-to-shoulder-press.json"
         ]
       },
       "supine-bench-v1": {
@@ -124,6 +130,10 @@
             0,
             70
           ],
+          "near_sweep": [
+            -90,
+            90
+          ],
           "far_shoulder": [
             -25,
             110
@@ -135,15 +145,21 @@
           "far_tuck": [
             0,
             70
+          ],
+          "far_sweep": [
+            -90,
+            90
           ]
         },
         "defaults": {
           "near_shoulder": 0,
           "near_elbow": 0,
           "near_tuck": 0,
+          "near_sweep": 0,
           "far_shoulder": 0,
           "far_elbow": 0,
-          "far_tuck": 0
+          "far_tuck": 0,
+          "far_sweep": 0
         },
         "samples": [
           "docs/guides/samples/dumbbell-bench-press.json",
@@ -152,7 +168,8 @@
           "docs/guides/samples/incline-dumbbell-press.json",
           "docs/guides/samples/dumbbell-squeeze-press.json",
           "docs/guides/samples/alternating-dumbbell-bench-press.json",
-          "docs/guides/samples/tate-press.json"
+          "docs/guides/samples/tate-press.json",
+          "docs/guides/samples/around-the-world.json"
         ]
       },
       "hinge-bench-side-v1": {
@@ -281,7 +298,9 @@
           "docs/guides/samples/concentration-curl.json",
           "docs/guides/samples/incline-dumbbell-curl.json",
           "docs/guides/samples/incline-hammer-curl.json",
-          "docs/guides/samples/ez-bar-preacher-curl.json"
+          "docs/guides/samples/ez-bar-preacher-curl.json",
+          "docs/guides/samples/seated-dumbbell-press.json",
+          "docs/guides/samples/seated-barbell-shoulder-press.json"
         ]
       }
     },
