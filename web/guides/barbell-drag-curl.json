@@ -1,0 +1,78 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "barbell-drag-curl",
+  "title": "Barbell drag curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "barbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 550
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Stand holding the bar at your thighs with a shoulder-width palms-up grip.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "drag",
+      "label": "Drag up",
+      "description": "Slide the bar close along your body as your elbows move back without leaning your torso.",
+      "joints": {
+        "shoulder": -25,
+        "elbow": 65
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Finish the curl near your upper abdomen with elbows back and your chest still.",
+      "joints": {
+        "shoulder": -37,
+        "elbow": 116
+      },
+      "arrow": null
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower along the same close path, letting your elbows return beside your ribs.",
+      "joints": {
+        "shoulder": -25,
+        "elbow": 65
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for barbell-drag-curl.",
+      "Compared the elbow-back path and shorter upper-abdomen endpoint with the drag-curl source, not a standard curl arc.",
+      "Kept torso fixed and bar level through the forward and return paths."
+    ],
+    "references": [
+      "https://www.muscleandfitness.com/workouts/arm-exercises/best-bicep-exercises-drag-curl/"
+    ],
+    "limitations": [
+      "Side view approximates the bar brushing the body; palm direction is described, not articulated.",
+      "The loop shows working repetitions rather than getting into or out of the setup."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

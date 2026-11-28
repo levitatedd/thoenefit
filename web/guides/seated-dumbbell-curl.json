@@ -1,0 +1,83 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-dumbbell-curl",
+  "title": "Seated dumbbell curl",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 550
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Sit upright at the end of the bench with feet planted, palms up and arms long at your sides.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 4
+      },
+      "arrow": "up",
+      "hold_ms": 550
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl toward your chest without swinging or moving your upper arms.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 70
+      },
+      "arrow": "up",
+      "hold_ms": 550
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Bring the weight toward your shoulders with elbows still beside your ribs.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 132
+      },
+      "arrow": "down",
+      "hold_ms": 750
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly and straighten your elbows without leaning back.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 70
+      },
+      "arrow": "down",
+      "hold_ms": 550
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for seated-dumbbell-curl.",
+      "Kept shoulder and torso angles fixed, wrists aligned and feet planted; only elbow flexion changes.",
+      "Checked the inner EZ bends for close grip, outer angled grips for the standard curl, or paired palms-up dumbbells for the seated curl."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/"
+    ],
+    "limitations": [
+      "ACE supplies the strict curl mechanics; the catalog seated version uses an upright torso on a flat bench without a backrest.",
+      "The loop shows working repetitions rather than getting into or out of the setup."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
