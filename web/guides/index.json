@@ -47,6 +47,20 @@
     "barbell-front-raise": "barbell-front-raise.json",
     "biceps-curl-to-shoulder-press": "biceps-curl-to-shoulder-press.json",
     "dumbbell-squat-to-shoulder-press": "dumbbell-squat-to-shoulder-press.json",
-    "around-the-world": "around-the-world.json"
+    "around-the-world": "around-the-world.json",
+    "barbell-row": "barbell-row.json",
+    "reverse-grip-barbell-row": "reverse-grip-barbell-row.json",
+    "pendlay-row": "pendlay-row.json",
+    "dumbbell-bent-over-row": "dumbbell-bent-over-row.json",
+    "one-arm-unsupported-dumbbell-row": "one-arm-unsupported-dumbbell-row.json",
+    "kettlebell-row": "kettlebell-row.json",
+    "chest-supported-row": "chest-supported-row.json",
+    "smith-machine-bent-over-row": "smith-machine-bent-over-row.json",
+    "barbell-shrug": "barbell-shrug.json",
+    "dumbbell-shrug": "dumbbell-shrug.json",
+    "smith-machine-behind-the-back-shrug": "smith-machine-behind-the-back-shrug.json",
+    "dumbbell-pullover": "dumbbell-pullover.json",
+    "ez-bar-pullover": "ez-bar-pullover.json",
+    "ez-bar-pjr-pullover": "ez-bar-pjr-pullover.json"
   }
 }

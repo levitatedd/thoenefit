@@ -1,0 +1,59 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-machine-behind-the-back-shrug",
+  "title": "Smith machine behind-the-back shrug",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "hold",
+      "label": "Hold",
+      "description": "Stand just in front of the Smith bar with the bar behind your thighs and arms long.",
+      "joints": {
+        "shoulder": -18,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "shrug",
+      "label": "Shrug",
+      "description": "Lift your shoulders straight toward your ears, pause, then lower fully without rolling them.",
+      "joints": {
+        "shoulder": -18,
+        "elbow": 0,
+        "shrug": 6
+      },
+      "arrow": "down",
+      "hold_ms": 1000
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked straight arm position and isolated shoulder elevation."
+    ],
+    "references": [
+      "https://barbend.com/dumbbell-shrug/"
+    ],
+    "limitations": [
+      "The Smith model shows the working path after unhooking; hooks and reracking are omitted."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

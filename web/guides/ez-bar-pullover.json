@@ -1,0 +1,68 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "ez-bar-pullover",
+  "title": "EZ-bar pullover",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "flat-bench-v1",
+    "ez-bar-v1"
+  ],
+  "grip": {
+    "width": "standard",
+    "palms": "down"
+  },
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "over",
+      "label": "Over chest",
+      "description": "Lie along the bench and hold the EZ bar above your chest.",
+      "joints": {
+        "near_shoulder": 6.48,
+        "far_shoulder": 6.48,
+        "near_elbow": 10,
+        "far_elbow": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "stretch",
+      "label": "Stretch",
+      "description": "With a slight fixed elbow bend, arc the weight behind your head within a comfortable stretch, then bring it back.",
+      "joints": {
+        "near_shoulder": 6.48,
+        "far_shoulder": 6.48,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_over": 100,
+        "far_over": 100
+      },
+      "arrow": "up",
+      "hold_ms": 650
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked bench support, matched hand spacing, and the overhead arc with a fixed soft elbow bend."
+    ],
+    "references": [
+      "https://www.ahumanweb.com/training/how-to-do-dumbbell-pullovers"
+    ],
+    "limitations": [
+      "Fixed symmetric shoulder offsets align both hands to the shared load; the loop shows the lengthwise bench setup."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
