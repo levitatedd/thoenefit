@@ -1,0 +1,98 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-squeeze-press",
+  "title": "Dumbbell squeeze press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "grip": {
+    "palms": "neutral"
+  },
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Keep your feet planted and hold the dumbbells together over your chest with palms facing each other.",
+      "joints": {
+        "near_shoulder": -4,
+        "near_elbow": 0,
+        "near_tuck": 5,
+        "far_shoulder": -4,
+        "far_elbow": 0,
+        "far_tuck": 5
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Bend your elbows while keeping the dumbbells pressed together.",
+      "joints": {
+        "near_shoulder": 38,
+        "near_elbow": 92,
+        "near_tuck": 20,
+        "far_shoulder": 38,
+        "far_elbow": 92,
+        "far_tuck": 20
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "description": "Bring the touching dumbbells close to your chest without lifting your shoulders.",
+      "joints": {
+        "near_shoulder": 58,
+        "near_elbow": 142,
+        "near_tuck": 30,
+        "far_shoulder": 58,
+        "far_elbow": 142,
+        "far_tuck": 30
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press up while keeping the dumbbells squeezed together.",
+      "joints": {
+        "near_shoulder": 38,
+        "near_elbow": 92,
+        "near_tuck": 20,
+        "far_shoulder": 38,
+        "far_elbow": 92,
+        "far_tuck": 20
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for dumbbell-squeeze-press.",
+      "Checked planted feet, supported back, stable torso, wrist-over-elbow alignment and controlled press/return.",
+      "Checked neutral handles and close spacing through both lowering and pressing; retained intermediate poses to maintain contact."
+    ],
+    "references": [
+      "https://www.muscleandfitness.com/workouts/chest-exercises/the-dumbbell-squeeze-press-how-to-tips/"
+    ],
+    "limitations": [
+      "Round plates approximate touching dumbbells; muscle tension cannot be drawn.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "single-arm-dumbbell-press",
+  "title": "Single-arm dumbbell press",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "rack",
+      "label": "Rack",
+      "description": "Hold the dumbbell at your shoulder and brace your trunk with both feet planted.",
+      "joints": {
+        "shoulder": 30,
+        "elbow": 150,
+        "supination": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "overhead",
+      "label": "Overhead",
+      "description": "Press overhead without leaning away, then lower under control; count reps per side.",
+      "joints": {
+        "shoulder": 176,
+        "elbow": 4,
+        "supination": 1
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for single-arm-dumbbell-press.",
+      "Checked the catalog's unilateral shoulder-to-overhead path, fixed torso, planted feet and relaxed free arm.",
+      "ACE supplies the strict overhead press pattern; adapted to the catalog's single dumbbell."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
+    ],
+    "limitations": [
+      "One side is shown; perform both sides as the written cue directs.",
+      "Simplified mannequin; the loop shows working repetitions, not picking up or putting down weights."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
