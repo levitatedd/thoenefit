@@ -1,0 +1,64 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-floor-press",
+  "title": "Dumbbell floor press",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "floor-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Rig sample: top position.",
+      "joints": {
+        "near_shoulder": 6,
+        "near_elbow": 6,
+        "near_tuck": 10,
+        "far_shoulder": 6,
+        "far_elbow": 6,
+        "far_tuck": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Rig sample: bottom position.",
+      "joints": {
+        "near_shoulder": 106,
+        "near_elbow": 106,
+        "near_tuck": 40,
+        "far_shoulder": 106,
+        "far_elbow": 106,
+        "far_tuck": 40
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #315 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, grip and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

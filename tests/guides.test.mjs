@@ -17,6 +17,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const v3mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
 // Built-in exercise slugs, straight from the catalog.
@@ -293,6 +294,44 @@ console.log('Dumbbell plate in front of the hand as the palm turns (#355)');
   check('curl: with the palm facing the thigh the dumbbell is drawn whole, behind the fist, as before', curl.poses.filter((p) => !(p.joints.supination > 0)).every((p) => !render(curl, p.joints, { id: 'd' }).includes('g-dumbbell-near')));
   const hammer = JSON.parse(read('web/guides/hammer-curl.json'));
   check('the hammer curl (palm never turns) renders exactly as its committed previews', hammer.poses.every((p) => `${render(hammer, p.joints, { id: `hammer-curl-${p.id}`, arrowDir: p.arrow, label: `${hammer.title}, ${p.label}: ${p.description}` })}\n` === read(`docs/guides/hammer-curl/${p.id}.svg`)));
+}
+
+console.log('Bench and floor presses (#315)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const deg = (v) => (Math.atan2(v[1], -v[0]) * 180) / Math.PI;
+  const floor = sample('dumbbell-floor-press');
+  check('floor press: back and hips on the floor, feet planted, knees up', frames(floor).every(({ P, contacts }) => ['back on the floor', 'hips on the floor', 'near foot on the floor', 'far foot on the floor'].every((n) => contacts.some((c) => c.name === n && dist3(c.at, c.target) < 1e-9)) && P.nearKnee[1] > 40));
+  check('floor press: at the bottom the upper arms rest on the floor, not in it', (() => { const { P } = at(floor, 'bottom'); return [P.nearElbow, P.farElbow].every((e) => e[1] >= 4 && e[1] < 6); })() && checkLoop(floor).sink === 0);
+  const sunk = structuredClone(floor);
+  Object.assign(sunk.poses[1].joints, { near_shoulder: 110, near_tuck: 20 });
+  check('floor press: an elbow pushed into the floor is reported', problems(sunk, { slugs }).some((e) => /near elbow goes .* into the floor/.test(e)), problems(sunk, { slugs }).join('; '));
+  const one = sample('one-arm-dumbbell-floor-press');
+  check('one dumbbell: only the near hand holds it, and the far arm rests on the floor', frames(one).every(({ P, held }) => held.length === 1 && held[0].id === 'dumbbell-v1' && held[0].hand === P.nearHand && P.farHand[1] >= 4 && P.farHand[1] < 10));
+  const inc = sample('incline-dumbbell-press');
+  check('incline: the back lies along a 30-degree bench, hips on the seat, feet planted, the bench drawn', frames(inc).every(({ P, contacts }) => Math.abs(deg(v3sub(P.shoulderC, P.hip)) - 30) < 1e-9 && contacts.filter((c) => /on the bench|on the floor/.test(c.name)).every((c) => dist3(c.at, c.target) < 1e-9)) && render(inc, inc.poses[0].joints, { id: 'i' }).includes('g-bench'));
+  const incBar = sample('incline-barbell-press');
+  check('incline barbell: both hands on the bar from the upper chest to lockout over the shoulders', frames(incBar).every(({ contacts }) => contacts.filter((c) => /hand on the bar/.test(c.name)).length === 2 && contacts.every((c) => dist3(c.at, c.target) < 0.05)) && (() => { const top = at(incBar, 'top'); return top.held[0].center[1] - top.P.shoulderC[1] > 45; })());
+  const squeeze = sample('dumbbell-squeeze-press');
+  check('squeeze press: palms facing, handles along the body, dumbbells pressed together the whole way', frames(squeeze).every(({ P, held }) => held.length === 2 && held.every((h) => Math.abs(h.axis[0]) > 0.99) && Math.abs(Math.abs(P.nearHand[2] - P.farHand[2]) - 17) < 2));
+  const alt = sample('alternating-dumbbell-bench-press');
+  check('alternating press: each arm lowers on its own while the other stays up', (() => { const a = at(alt, 'top'); const b = at(alt, 'near'); const c = at(alt, 'far'); return dist3(a.P.farHand, b.P.farHand) < 1e-9 && dist3(a.P.nearHand, c.P.nearHand) < 1e-9 && a.P.nearHand[1] - b.P.nearHand[1] > 20 && a.P.farHand[1] - c.P.farHand[1] > 20; })());
+  const tate = sample('tate-press');
+  check('Tate press: elbows flared out wider than the dumbbells, which come down to the chest', (() => { const { P } = at(tate, 'chest'); return Math.abs(P.nearElbow[2]) > Math.abs(P.nearHand[2]) + 15 && P.nearHand[1] - P.nearShoulder[1] < 20; })());
+  const rev = sample('reverse-grip-bench-press');
+  check('reverse-grip bench: palms up, a little wider than shoulder width (38 apart)', rev.grip.palms === 'up' && Math.abs(dist3(at(rev, 'top').P.nearHand, at(rev, 'top').P.farHand) - 38) < 1e-6);
+  const sap = sample('single-arm-dumbbell-press');
+  check('single-arm standing press: one dumbbell, pressed overhead, the free arm hanging still at the side', (() => { const fr = frames(sap); const r = at(sap, 'rack'); const o = at(sap, 'overhead'); return fr.every(({ held, P }) => held.length === 1 && dist3(P.farHand, fr[0].P.farHand) < 1e-9 && P.farHand[1] < P.hip[1] + 5) && o.P.nearHand[1] > o.P.shoulderC[1] + 55 && Math.abs(r.P.nearHand[1] - r.P.shoulderC[1]) < 15; })());
+  const twoSupports = { ...inc, equipment: ['incline-bench-v1', 'flat-bench-v1', 'dumbbell-pair-v1'] };
+  check('a lying guide needs exactly one support, and one dumbbell or a pair', problems(twoSupports, { slugs }).some((e) => /exactly one support/.test(e)) && problems({ ...one, equipment: ['floor-v1', 'dumbbell-v1', 'dumbbell-pair-v1'] }, { slugs }).some((e) => /not both/.test(e)));
+  check('a dumbbell grip takes only palms "across" or "neutral"', problems({ ...squeeze, grip: { palms: 'up' } }, { slugs }).some((e) => /dumbbell grip palms/.test(e)) && problems({ ...squeeze, grip: { palms: 'neutral', width: 'wide' } }, { slugs }).some((e) => /only palms/.test(e)));
 }
 
 console.log('Format checks catch mistakes');
