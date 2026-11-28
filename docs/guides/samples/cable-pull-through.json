@@ -1,0 +1,61 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-pull-through",
+  "title": "Cable pull-through",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-low-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hinge",
+      "label": "Hinge",
+      "description": "Rig sample: hinge position.",
+      "joints": {
+        "torso": 60,
+        "knee": 22,
+        "shin": 6,
+        "shoulder": -100,
+        "elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Rig sample: stand position.",
+      "joints": {
+        "torso": 0,
+        "knee": 4,
+        "shin": 2,
+        "shoulder": 8,
+        "elbow": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #326 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, load and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

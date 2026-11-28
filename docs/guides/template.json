@@ -43,7 +43,7 @@
         "sample": "web/guides/dumbbell-curl.json"
       },
       "grounded-side-v1": {
-        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back.",
+        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back. kettlebell-two-hand-v1: one kettlebell in both hands, hanging along the line of the arms (swings). cable-low-v1: a rope from a low pulley behind, both hands together (pull-throughs).",
         "sample": "docs/guides/samples/goblet-squat.json",
         "camera": "side",
         "equipment": [
@@ -56,7 +56,9 @@
           "kettlebell-v1",
           "thigh-brace-v1",
           "incline-bench-v1",
-          "smith-v1"
+          "smith-v1",
+          "kettlebell-two-hand-v1",
+          "cable-low-v1"
         ],
         "joints": {
           "shin": [
@@ -127,7 +129,11 @@
           "docs/guides/samples/barbell-shrug.json",
           "docs/guides/samples/dumbbell-shrug.json",
           "docs/guides/samples/smith-machine-bent-over-row.json",
-          "docs/guides/samples/smith-machine-behind-the-back-shrug.json"
+          "docs/guides/samples/smith-machine-behind-the-back-shrug.json",
+          "docs/guides/samples/kettlebell-swing.json",
+          "docs/guides/samples/kettlebell-suitcase-deadlift.json",
+          "docs/guides/samples/cable-pull-through.json",
+          "docs/guides/samples/smith-machine-stiff-legged-deadlift.json"
         ]
       },
       "supine-bench-v1": {
@@ -315,7 +321,8 @@
           "dumbbell-v1",
           "dumbbell-pair-v1",
           "barbell-v1",
-          "ez-bar-v1"
+          "ez-bar-v1",
+          "back-extension-v1"
         ],
         "joints": {
           "torso": [
@@ -341,7 +348,7 @@
           "elbow": 0,
           "supination": 0
         },
-        "use": "Seated on a bench: flat-bench-v1 (no back), incline-bench-v1 (back pad at the first pose's torso angle) or preacher-bench-v1 (pad under the upper arms of the first pose). Load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1.",
+        "use": "Seated on a bench: flat-bench-v1 (no back), incline-bench-v1 (back pad at the first pose's torso angle) or preacher-bench-v1 (pad under the upper arms of the first pose). Load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1. back-extension-v1: a machine pad behind the upper back that follows the torso; no load.",
         "samples": [
           "docs/guides/samples/seated-dumbbell-curl.json",
           "docs/guides/samples/concentration-curl.json",
@@ -349,7 +356,8 @@
           "docs/guides/samples/incline-hammer-curl.json",
           "docs/guides/samples/ez-bar-preacher-curl.json",
           "docs/guides/samples/seated-dumbbell-press.json",
-          "docs/guides/samples/seated-barbell-shoulder-press.json"
+          "docs/guides/samples/seated-barbell-shoulder-press.json",
+          "docs/guides/samples/seated-back-extension-machine.json"
         ]
       },
       "standing-front-v1": {
@@ -432,6 +440,31 @@
           "docs/guides/samples/arnold-press.json",
           "docs/guides/samples/cross-body-hammer-curl.json",
           "docs/guides/samples/no-money-curl.json"
+        ]
+      },
+      "hip-thrust-side-v1": {
+        "camera": "side",
+        "equipment": [
+          "flat-bench-v1",
+          "floor-v1",
+          "barbell-v1",
+          "dumbbell-v1"
+        ],
+        "joints": {
+          "hips": [
+            -45,
+            40
+          ]
+        },
+        "defaults": {
+          "hips": 0
+        },
+        "use": "Upper back on a support (flat-bench-v1, or floor-v1 for bridges), feet planted, one load across the hips (barbell-v1 or dumbbell-v1) held by both hands. One joint: hips (0 = level with the shoulders on the bench; on the floor, 0 = on the floor and up to 40).",
+        "samples": [
+          "docs/guides/samples/barbell-hip-thrust.json",
+          "docs/guides/samples/hip-thrust.json",
+          "docs/guides/samples/dumbbell-hip-thrust.json",
+          "docs/guides/samples/barbell-glute-bridge.json"
         ]
       }
     },

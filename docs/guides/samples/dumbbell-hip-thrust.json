@@ -1,0 +1,54 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-hip-thrust",
+  "title": "Dumbbell hip thrust",
+  "rig": "hip-thrust-side-v1",
+  "camera": "side",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Rig sample: bottom position.",
+      "joints": {
+        "hips": -32
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Rig sample: top position.",
+      "joints": {
+        "hips": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #326 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, load and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
