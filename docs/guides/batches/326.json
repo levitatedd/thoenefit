@@ -1,0 +1,21 @@
+{
+  "batch": "#326",
+  "slugs": [
+    "kettlebell-swing",
+    "kettlebell-suitcase-deadlift",
+    "cable-pull-through",
+    "smith-machine-stiff-legged-deadlift",
+    "barbell-hip-thrust",
+    "hip-thrust",
+    "dumbbell-hip-thrust",
+    "barbell-glute-bridge",
+    "seated-back-extension-machine",
+    "romanian-deadlift",
+    "barbell-good-morning",
+    "stiff-legged-good-morning",
+    "alternating-single-arm-kettlebell-swing"
+  ],
+  "blocked": {
+    "alternating-single-arm-kettlebell-swing": "Needs per-pose hand ownership and a hand-switch frame at the float."
+  }
+}

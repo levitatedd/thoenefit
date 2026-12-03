@@ -68,6 +68,18 @@
     "smith-machine-behind-the-back-shrug": "smith-machine-behind-the-back-shrug.json",
     "dumbbell-pullover": "dumbbell-pullover.json",
     "ez-bar-pullover": "ez-bar-pullover.json",
-    "ez-bar-pjr-pullover": "ez-bar-pjr-pullover.json"
+    "ez-bar-pjr-pullover": "ez-bar-pjr-pullover.json",
+    "kettlebell-swing": "kettlebell-swing.json",
+    "kettlebell-suitcase-deadlift": "kettlebell-suitcase-deadlift.json",
+    "cable-pull-through": "cable-pull-through.json",
+    "smith-machine-stiff-legged-deadlift": "smith-machine-stiff-legged-deadlift.json",
+    "barbell-hip-thrust": "barbell-hip-thrust.json",
+    "hip-thrust": "hip-thrust.json",
+    "dumbbell-hip-thrust": "dumbbell-hip-thrust.json",
+    "barbell-glute-bridge": "barbell-glute-bridge.json",
+    "seated-back-extension-machine": "seated-back-extension-machine.json",
+    "romanian-deadlift": "romanian-deadlift.json",
+    "barbell-good-morning": "barbell-good-morning.json",
+    "stiff-legged-good-morning": "stiff-legged-good-morning.json"
   }
 }

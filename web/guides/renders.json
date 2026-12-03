@@ -81,6 +81,18 @@
     "smith-machine-behind-the-back-shrug": "d6c1882f86d91d3cf3c816731ce43f9c024b5356fd2375e16c3a6cefd08a971a",
     "dumbbell-pullover": "cda80bde1fbd421a06c2da5d947d53f209d32c06a097f2db1697b93f0753e7aa",
     "ez-bar-pullover": "756cdd893bdbef1f7208b068729ff2a24696b319ffc2757c76d0fd7e32a2d0aa",
-    "ez-bar-pjr-pullover": "6345f12cf11f8f9bf532a0e53e18f81e86b83fdd9e78306bbbc11eaef000beb9"
+    "ez-bar-pjr-pullover": "6345f12cf11f8f9bf532a0e53e18f81e86b83fdd9e78306bbbc11eaef000beb9",
+    "kettlebell-swing": "b27f3bf3eb4cef9e9aa8527faa483eeb05582c332196fe870be51daad0434298",
+    "kettlebell-suitcase-deadlift": "70d0e07b0f6307b9dec250e81c32a9b1eff660477370e6b255e39fbb1b892e68",
+    "cable-pull-through": "82b58b3bfb120edb2f2e5587bcc52708c9a886bbc24adf26fdd449b8f16dec12",
+    "smith-machine-stiff-legged-deadlift": "09bb07fe43cda3bce38e4288def24ad5ea5f7e0df558b719674e29ef17affbe7",
+    "barbell-hip-thrust": "645cb2a5a464efec55a22ca144f57dd98f67096d00e21868b2765bddb096baf4",
+    "hip-thrust": "21bcf674c69e92d456e2c2b9a465ec1bb5e65e9784963ca375168976f508bbdf",
+    "dumbbell-hip-thrust": "790c7356426fe0d4ceb26e570f2cba8c0c55a5366559643627453caa5c261c89",
+    "barbell-glute-bridge": "762172bf5dac3fc7b3d049caeb3a438e5e7410d6aa40ce790015c743e686e3bf",
+    "seated-back-extension-machine": "f7a37f632b18f62062f202eff6014e6eab0b6a576d610088335d69b53ded43de",
+    "romanian-deadlift": "38d56f9551fc4c0d74a45dfebe7cde15dea40035b8272fca49a86b613c23b82f",
+    "barbell-good-morning": "f28dec04389bd3c3aa90e1257d7f0371a4ac15f70b8c1909db85a84d42ccf829",
+    "stiff-legged-good-morning": "bce8ba4a259c26a73b26d506c3104d377668a37c28c3e57b0435d679bca555e3"
   }
 }
