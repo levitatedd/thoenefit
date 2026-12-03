@@ -1,0 +1,86 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "lateral-to-front-raise",
+  "title": "Lateral to front raise",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "sides",
+      "label": "Sides",
+      "description": "Start with both dumbbells at your sides and elbows slightly bent.",
+      "joints": {
+        "near_abduct": 4,
+        "far_abduct": 4,
+        "near_elbow": 12,
+        "far_elbow": 12
+      },
+      "arrow": null
+    },
+    {
+      "id": "lateral",
+      "label": "Lateral",
+      "description": "Raise out to shoulder height with a soft elbow bend.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_elbow": 12,
+        "far_elbow": 12
+      },
+      "arrow": null
+    },
+    {
+      "id": "across",
+      "label": "Across",
+      "description": "Sweep toward the front without lowering your hands.",
+      "joints": {
+        "near_abduct": 89,
+        "far_abduct": 89,
+        "near_flex": 39,
+        "far_flex": 39,
+        "near_elbow": 12,
+        "far_elbow": 12
+      },
+      "arrow": null
+    },
+    {
+      "id": "front",
+      "label": "Front",
+      "description": "Lower in front, then raise forward and sweep outward on the next rep.",
+      "joints": {
+        "near_flex": 88,
+        "far_flex": 88,
+        "near_elbow": 12,
+        "far_elbow": 12
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked an intermediate horizontal sweep and fixed soft elbows."
+    ],
+    "references": [
+      "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/"
+    ],
+    "limitations": [
+      "The loop shows the sideways-first rep; the text cues reversing the order on the next rep."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
