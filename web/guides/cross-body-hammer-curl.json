@@ -1,0 +1,76 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cross-body-hammer-curl",
+  "title": "Cross-body hammer curl",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Hold the dumbbell by your side with a neutral grip.",
+      "joints": {
+        "near_elbow": 4,
+        "near_rotate": -55
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "description": "Curl across your body with your upper arm still.",
+      "joints": {
+        "near_elbow": 66,
+        "near_rotate": -55
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Bring the weight toward your opposite shoulder without twisting.",
+      "joints": {
+        "near_elbow": 128,
+        "near_rotate": -55
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly and repeat on the other side.",
+      "joints": {
+        "near_elbow": 66,
+        "near_rotate": -55
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked across-body path and fixed upper arm with a neutral handle."
+    ],
+    "references": [
+      "https://totality360.com.au/exercises/cross-body-hammer-curl.html"
+    ],
+    "limitations": [
+      "The loop shows the working repetition with a simplified figure."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
