@@ -47,6 +47,13 @@
     "barbell-front-raise": "barbell-front-raise.json",
     "biceps-curl-to-shoulder-press": "biceps-curl-to-shoulder-press.json",
     "dumbbell-squat-to-shoulder-press": "dumbbell-squat-to-shoulder-press.json",
-    "around-the-world": "around-the-world.json"
+    "around-the-world": "around-the-world.json",
+    "dumbbell-lateral-raise": "dumbbell-lateral-raise.json",
+    "lateral-to-front-raise": "lateral-to-front-raise.json",
+    "barbell-upright-row": "barbell-upright-row.json",
+    "cuban-rotation": "cuban-rotation.json",
+    "arnold-press": "arnold-press.json",
+    "cross-body-hammer-curl": "cross-body-hammer-curl.json",
+    "no-money-curl": "no-money-curl.json"
   }
 }

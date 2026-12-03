@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-lateral-raise",
+  "title": "Dumbbell lateral raise",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "side",
+      "label": "Side",
+      "description": "Lean slightly forward with your working elbow soft.",
+      "joints": {
+        "torso": 8,
+        "near_abduct": 4,
+        "near_elbow": 14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "description": "Lead with your elbow as you raise the dumbbell out to your side.",
+      "joints": {
+        "near_abduct": 45,
+        "near_elbow": 14,
+        "torso": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Stop around shoulder height without shrugging.",
+      "joints": {
+        "torso": 8,
+        "near_abduct": 86,
+        "near_elbow": 14
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower under control and repeat on the other side.",
+      "joints": {
+        "near_abduct": 45,
+        "near_elbow": 14,
+        "torso": 8
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked fixed slight trunk lean and elbow bend, shoulder-height stop and single-arm loading."
+    ],
+    "references": [
+      "https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5320/dynamite-delts-ace-research-identifies-top-shoulder-exercises/"
+    ],
+    "limitations": [
+      "The loop shows the working repetition with a simplified figure."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
