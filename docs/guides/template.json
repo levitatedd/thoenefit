@@ -36,11 +36,20 @@
             140
           ],
           "supination": [
-            0,
+            -1,
             1
           ]
         },
-        "sample": "web/guides/dumbbell-curl.json"
+        "sample": "web/guides/dumbbell-curl.json",
+        "defaults": {
+          "torso": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "wrist": 0,
+          "hip": 0,
+          "knee": 0,
+          "supination": 0
+        }
       },
       "grounded-side-v1": {
         "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back. kettlebell-two-hand-v1: one kettlebell in both hands, hanging along the line of the arms (swings). cable-low-v1: a rope from a low pulley behind, both hands together (pull-throughs). \"stance\": \"split\" (#324): lunges, split squats and step-ups. front/back place the near and far feet, lift/rearLift raise them (step-box-v1 under the near foot, flat-bench-v1 under the rear foot), toes lifts the rear heel, laces lays the rear foot top-down on the bench, drop and hipx place the hips; shin, knee and stagger are not used. kettlebell-goblet-v1: a kettlebell by the horns at the chest. With smith-v1 and barbell-back-v1 the lean is solved to keep the bar on the rails. cable-high-v1 / band-high-v1 (#323): a high pulley or a band anchored high in front; a rope with the hands together (spread parts the ends) or, with a grip, a straight bar.",
@@ -427,12 +436,21 @@
           "barbell-v1",
           "dumbbell-goblet-v1",
           "cable-side-v1",
-          "cable-crossover-v1"
+          "cable-crossover-v1",
+          "cable-crossover-low-v1",
+          "cable-side-low-v1",
+          "band-floor-v1",
+          "band-behind-v1",
+          "band-hands-v1",
+          "pec-deck-v1",
+          "pec-deck-reverse-v1",
+          "flat-bench-v1",
+          "cable-face-v1"
         ],
         "joints": {
           "torso": [
             -10,
-            45
+            90
           ],
           "knee": [
             0,
@@ -449,6 +467,10 @@
           "drop": [
             0,
             50
+          ],
+          "stride": [
+            0,
+            40
           ],
           "near_flex": [
             -40,
@@ -497,6 +519,7 @@
           "width": 0,
           "turnout": 0,
           "drop": 0,
+          "stride": 0,
           "near_flex": 0,
           "near_abduct": 0,
           "near_rotate": 0,

@@ -1,0 +1,83 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-lateral-raise",
+  "title": "Cable lateral raise",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "cable-side-low-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Stand side-on to a low pulley, the handle in the hand farther from the machine, arm across in front of you.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": -12,
+        "near_flex": 8,
+        "near_elbow": 12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise the arm out to the side with a slight elbow bend.",
+      "joints": {
+        "near_abduct": 40,
+        "near_flex": 12,
+        "near_elbow": 12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stop at shoulder height.",
+      "joints": {
+        "near_abduct": 86,
+        "near_flex": 15,
+        "near_elbow": 12
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly. Repeat on the other side.",
+      "joints": {
+        "near_abduct": 35,
+        "near_flex": 12,
+        "near_elbow": 12
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Side-on to a low pulley with the handle in the far hand; the cable crosses in front of the body and the arm raises to shoulder height with a slight bend, then lowers.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/cable-lateral-raise/",
+      "https://www.muscleandstrength.com/exercises/one-arm-cable-lateral-raise.html"
+    ],
+    "limitations": [
+      "One working arm is shown; repeat on the other side as the cue directs."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

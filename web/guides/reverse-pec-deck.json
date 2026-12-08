@@ -1,0 +1,96 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "reverse-pec-deck",
+  "title": "Reverse pec deck",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "seated",
+  "equipment": [
+    "pec-deck-reverse-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Arms forward",
+      "description": "Face the pad and hold the handles in front of your chest, arms nearly straight.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 90,
+        "far_flex": 90,
+        "near_elbow": 8,
+        "far_elbow": 8
+      },
+      "arrow": null
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Sweep the handles back in a wide arc.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_elbow": 8,
+        "far_elbow": 8
+      },
+      "arrow": null
+    },
+    {
+      "id": "back",
+      "label": "In line",
+      "description": "Stop when your arms line up with your shoulders.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 0,
+        "far_flex": 0,
+        "near_elbow": 8,
+        "far_elbow": 8
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Return slowly.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 48,
+        "far_flex": 48,
+        "near_elbow": 8,
+        "far_elbow": 8
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated facing the chest pad; nearly straight arms sweep from in front of the chest back until in line with the shoulders, handles staying on the lever paths.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.garagegymreviews.com/reverse-pec-deck",
+      "https://www.bodybuilding.com/exercises/reverse-machine-flyes"
+    ],
+    "limitations": [
+      "The machine is simplified to a frame, chest pad, two levers and handles."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "low-to-high-cable-fly",
+  "title": "Low-to-high cable fly",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "split",
+  "equipment": [
+    "cable-crossover-low-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "low",
+      "label": "Low",
+      "description": "Set both pulleys low. Hold the handles low and out to your sides with a soft bend.",
+      "hold_ms": 700,
+      "joints": {
+        "stride": 30,
+        "torso": 4,
+        "near_abduct": 40,
+        "far_abduct": 40,
+        "near_flex": 10,
+        "far_flex": 10,
+        "near_elbow": 16,
+        "far_elbow": 16
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Sweep your hands up and in.",
+      "joints": {
+        "stride": 30,
+        "torso": 4,
+        "near_abduct": 45,
+        "far_abduct": 45,
+        "near_flex": 50,
+        "far_flex": 50,
+        "near_elbow": 16,
+        "far_elbow": 16
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Together",
+      "description": "Hands meet in front of your upper chest.",
+      "joints": {
+        "stride": 30,
+        "torso": 4,
+        "near_abduct": 30,
+        "far_abduct": 30,
+        "near_flex": 88,
+        "far_flex": 88,
+        "near_elbow": 16,
+        "far_elbow": 16
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower them slowly.",
+      "joints": {
+        "stride": 30,
+        "torso": 4,
+        "near_abduct": 45,
+        "far_abduct": 45,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_elbow": 16,
+        "far_elbow": 16
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Split stance between two low pulleys; hands start low and out to the sides and sweep up and together in front of the upper chest with a soft fixed bend.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.legionathletics.com/low-to-high-cable-fly/",
+      "https://www.muscleandstrength.com/node/3815"
+    ],
+    "limitations": [
+      "Front view: the split stance shows as feet a little apart rather than one foot forward."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

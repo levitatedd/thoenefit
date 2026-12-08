@@ -1,0 +1,101 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "face-pull",
+  "title": "Face pull",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "cable-face-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 450
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Arms long",
+      "description": "Set a rope at eye level and hold an end in each hand, arms long toward the pulley.",
+      "hold_ms": 700,
+      "joints": {
+        "near_flex": 100,
+        "far_flex": 100,
+        "near_abduct": 10,
+        "far_abduct": 10,
+        "near_elbow": 8,
+        "far_elbow": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Pull the rope toward your forehead, elbows high.",
+      "joints": {
+        "near_flex": 60,
+        "far_flex": 60,
+        "near_abduct": 60,
+        "far_abduct": 60,
+        "near_rotate": 45,
+        "far_rotate": 45,
+        "near_elbow": 70,
+        "far_elbow": 70
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "apart",
+      "label": "Apart",
+      "description": "Spread your hands apart beside your head, elbows high and knuckles back.",
+      "joints": {
+        "near_flex": 12,
+        "far_flex": 12,
+        "near_abduct": 86,
+        "far_abduct": 86,
+        "near_rotate": 90,
+        "far_rotate": 90,
+        "near_elbow": 100,
+        "far_elbow": 100
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Let your arms reach back toward the pulley.",
+      "joints": {
+        "near_flex": 60,
+        "far_flex": 60,
+        "near_abduct": 55,
+        "far_abduct": 55,
+        "near_rotate": 40,
+        "far_rotate": 40,
+        "near_elbow": 60,
+        "far_elbow": 60
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Rope at eye level in front; hands pull toward the forehead with elbows high and finish apart beside the head, knuckles back, then reach back toward the pulley.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.nasm.org/resource-center/exercise-library/face-pull",
+      "https://www.muscleandstrength.com/exercises/cable-face-pull.html"
+    ],
+    "limitations": [
+      "Front view: the cable column stands in front of the body and partly covers it; the depth of the pull is clearer from the hand positions than from the rope."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

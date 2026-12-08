@@ -1,0 +1,112 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-fly",
+  "title": "Cable fly",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "split",
+  "equipment": [
+    "cable-crossover-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Set both pulleys at shoulder height and step forward into a split stance, arms open with a soft bend.",
+      "hold_ms": 700,
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": -10,
+        "far_flex": -10,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Sweep your hands together in a wide arc.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 50,
+        "far_flex": 50,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "together",
+      "label": "Together",
+      "description": "Bring your hands together in front of your chest.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 92,
+        "far_flex": 92,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Open slowly",
+      "description": "Let your arms open slowly against the cables.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Split stance between two shoulder-height pulleys; handles sweep together in front of the chest with a soft fixed elbow bend, cables run from each pulley to its own hand.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/cable-crossovers-(mid-chest).html",
+      "https://www.puregym.com/exercises/chest/chest-exercises/cable-flyes/"
+    ],
+    "limitations": [
+      "Front view: the split stance shows as feet a little apart rather than one foot forward."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

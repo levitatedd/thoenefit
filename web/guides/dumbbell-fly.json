@@ -1,0 +1,91 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-fly",
+  "title": "Dumbbell fly",
+  "rig": "supine-bench-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-pair-v1"
+  ],
+  "grip": {
+    "palms": "neutral"
+  },
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Over chest",
+      "description": "Lie back with the dumbbells over your chest, palms facing, elbows slightly bent.",
+      "hold_ms": 700,
+      "joints": {
+        "near_shoulder": 4,
+        "near_elbow": 14,
+        "far_shoulder": 4,
+        "far_elbow": 14
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Open your arms in a wide arc, keeping the slight bend.",
+      "joints": {
+        "near_shoulder": 45,
+        "near_elbow": 16,
+        "far_shoulder": 45,
+        "far_elbow": 16
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "stretch",
+      "label": "Stretch",
+      "description": "Stop when your chest stretches, elbows about level with the bench.",
+      "joints": {
+        "near_shoulder": 82,
+        "near_elbow": 18,
+        "far_shoulder": 82,
+        "far_elbow": 18
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "hug",
+      "label": "Hug up",
+      "description": "Hug the weights back up along the same path.",
+      "joints": {
+        "near_shoulder": 42,
+        "near_elbow": 16,
+        "far_shoulder": 42,
+        "far_elbow": 16
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Dumbbells start over the chest, palms facing; arms open in a wide arc with a fixed slight elbow bend until the elbows are about level with the bench, then hug back up.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/dumbbell-chest-fly/",
+      "https://www.healthline.com/health/fitness/dumbbell-chest-fly"
+    ],
+    "limitations": [
+      "In the stretch the near arm points toward the camera, so it reads shorter than the far arm, as in the other bench guides."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
