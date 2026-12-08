@@ -49,6 +49,36 @@
         "https://eat-move-save.extension.illinois.edu/move/exercise/band-bicep-curl"
       ]
     },
+    "band-fly": {
+      "revision": "759fcac8c772",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/resistance-band-chest-fly",
+        "https://www.healthline.com/health/fitness/resistance-band-chest-workout"
+      ]
+    },
+    "band-lateral-raise": {
+      "revision": "196a0dc66208",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/banded-lateral-raise",
+        "https://www.exercise.com/exercises/resistance-band-lateral-raise"
+      ]
+    },
+    "band-pull-apart": {
+      "revision": "ed3a21ef9c56",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/?p=2637",
+        "https://www.muscleandstrength.com/exercises/band-pull-apart"
+      ]
+    },
     "band-pushdown": {
       "revision": "9653e1b9bcfc",
       "validated": "2026-12-08",
@@ -178,6 +208,16 @@
         "https://www.catalystathletics.com/exercise/805/Barbell-Upright-Row/"
       ]
     },
+    "bent-over-reverse-fly": {
+      "revision": "6e76572c6048",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html",
+        "https://www.sweat.com/exercises/bent-over-reverse-fly"
+      ]
+    },
     "biceps-curl-to-shoulder-press": {
       "revision": "3e9e5fb14dcd",
       "validated": "2026-12-08",
@@ -208,6 +248,26 @@
         "https://www.garagegymreviews.com/cable-biceps-curl"
       ]
     },
+    "cable-fly": {
+      "revision": "261a132aa539",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/cable-crossovers-(mid-chest).html",
+        "https://www.puregym.com/exercises/chest/chest-exercises/cable-flyes/"
+      ]
+    },
+    "cable-lateral-raise": {
+      "revision": "c98bbc6353a5",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/cable-lateral-raise/",
+        "https://www.muscleandstrength.com/exercises/one-arm-cable-lateral-raise.html"
+      ]
+    },
     "cable-lateral-triceps-extension": {
       "revision": "ebbf1e69c950",
       "validated": "2026-12-08",
@@ -235,6 +295,16 @@
       "references": [
         "https://www.strengthlog.com/how-to-build-big-triceps/",
         "https://www.strengthlog.com/back-and-triceps-workout-routine/"
+      ]
+    },
+    "cable-rear-delt-fly": {
+      "revision": "dcd55297b210",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/reverse-cable-fly/",
+        "https://www.puregym.com/exercises/arms-and-shoulders/rear-delt-exercises/cable-rear-delt-flyes/"
       ]
     },
     "cable-rope-overhead-triceps-extension": {
@@ -361,6 +431,16 @@
         "https://www.muscleandstrength.com/exercises/dumbbell-floor-press.html"
       ]
     },
+    "dumbbell-fly": {
+      "revision": "6b1fe4526f12",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/dumbbell-chest-fly/",
+        "https://www.healthline.com/health/fitness/dumbbell-chest-fly"
+      ]
+    },
     "dumbbell-front-raise": {
       "revision": "5c7985731a90",
       "validated": "2026-12-08",
@@ -414,6 +494,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift"
+      ]
+    },
+    "dumbbell-reverse-fly": {
+      "revision": "bed800de6fda",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/dumbbell-reverse-fly.html",
+        "https://www.strengthlog.com/reverse-dumbbell-flyes/"
       ]
     },
     "dumbbell-reverse-lunge": {
@@ -550,6 +640,16 @@
         "https://www.strengthlog.com/dumbbell-pullover/"
       ]
     },
+    "face-pull": {
+      "revision": "354d85747ea9",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/face-pull",
+        "https://www.muscleandstrength.com/exercises/cable-face-pull.html"
+      ]
+    },
     "front-squat": {
       "revision": "19ede3ab8c46",
       "validated": "2026-12-08",
@@ -616,6 +716,16 @@
       "references": [
         "https://www.muscleandstrength.com/exercises/incline-dumbbell-curl.html",
         "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/"
+      ]
+    },
+    "incline-dumbbell-fly": {
+      "revision": "dbfae986f74f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/dumbbell-chest-fly/",
+        "https://www.healthline.com/health/fitness/dumbbell-chest-fly"
       ]
     },
     "incline-dumbbell-press": {
@@ -712,6 +822,16 @@
         "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/"
       ]
     },
+    "low-to-high-cable-fly": {
+      "revision": "6b78003e859a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.legionathletics.com/low-to-high-cable-fly/",
+        "https://www.muscleandstrength.com/node/3815"
+      ]
+    },
     "machine-biceps-curl": {
       "revision": "2955187c084f",
       "validated": "2026-12-08",
@@ -771,10 +891,10 @@
       ]
     },
     "overhead-cable-curl": {
-      "revision": "2251b36eb267",
+      "revision": "496a181c4a89",
       "validated": "2026-12-08",
       "by": "Claude (agent)",
-      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
       "references": [
         "https://www.strengthlog.com/overhead-cable-curl/",
         "https://www.muscleandstrength.com/exercises/standing-high-pulley-cable-curl.html"
@@ -817,6 +937,16 @@
       "references": [
         "https://exrx.net/WeightExercises/WristFlexors/DBWristCurl",
         "https://www.muscleandstrength.com/exercises/one-arm-seated-dumbbell-wrist-curl.html"
+      ]
+    },
+    "pec-deck": {
+      "revision": "f0765e2257ed",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.healthline.com/health/fitness/pec-deck",
+        "https://www.exercise.com/exercises/machine-fly/"
       ]
     },
     "pendlay-row": {
@@ -875,6 +1005,16 @@
         "https://www.muscleandstrength.com/exercises/reverse-grip-tricep-extension.html"
       ]
     },
+    "reverse-pec-deck": {
+      "revision": "6c6cde50aee0",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.garagegymreviews.com/reverse-pec-deck",
+        "https://www.bodybuilding.com/exercises/reverse-machine-flyes"
+      ]
+    },
     "romanian-deadlift": {
       "revision": "1947839fe16f",
       "validated": "2026-12-08",
@@ -928,6 +1068,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+      ]
+    },
+    "seated-rear-delt-raise": {
+      "revision": "e203a116f58b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/seated-bent-over-rear-delt-raise",
+        "https://www.exercise.com/exercises/seated-bent-over-rear-delt-raise/"
       ]
     },
     "single-arm-cable-curl": {

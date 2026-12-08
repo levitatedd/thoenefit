@@ -35,7 +35,7 @@ becomes available to guides. Claude does both (#305).
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
 | `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
-| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats | `front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
+| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated) | `front-three-quarter` or `side-front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
 | `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
@@ -266,8 +266,9 @@ on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
 
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
-| `torso` | lean forward from straight up | -10 to 45 | 0 |
+| `torso` | lean forward from straight up | -10 to 90 | 0 |
 | `knee` | a soft bend; the shin tips forward by half of it | 0 to 30 | 0 |
+| `stride` | split stance only: how far apart the feet are front to back | 0 to 40 | 0 |
 | `near_flex`, `far_flex` | upper arm from hanging (0) forward: 90 straight ahead, 180 overhead | -40 to 180 | 0 |
 | `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead; negative brings it across the body | -30 to 180 | 0 |
 | `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
@@ -297,6 +298,29 @@ its pulley to the hand on that side. Pose both arms. For curls with the upper ar
 out to the sides, use `abduct` about 88 and `rotate` 90, so bending the elbow lifts the
 forearm toward the ear. The arrow sits inside the near hand, clear of the column.
 Sample: `overhead-cable-curl`.
+
+Flies and rear delts (#317):
+
+- `"stance": "split"` sets the feet `stride` apart front to back and drops the hips by
+  `drop`; `knee` is not used. `"stance": "seated"` sits the figure on a bench end
+  (`flat-bench-v1`) or a machine seat (`pec-deck-v1`, `pec-deck-reverse-v1`), knees
+  apart and feet on the floor; it needs exactly one of those three.
+- `cable-crossover-v1` and `cable-crossover-low-v1` (pulleys at y 18) hang a handle in
+  each hand; in a split stance the columns stand a little behind the chest. With
+  `"cables": "crossed"` each hand holds the opposite cable (rear-delt flies).
+- `cable-side-low-v1` is one low pulley on the far side, its cable crossing in front
+  of the body to the near hand (one-arm lateral raise).
+- `band-behind-v1` anchors a band behind the chest; `band-hands-v1` stretches a band
+  between the hands; `band-floor-v1` runs a band from under each foot.
+- `pec-deck-v1` (back pad) and `pec-deck-reverse-v1` (chest pad) draw a frame, two
+  levers on vertical axles and upright handles. The lever carries the arm: it keeps
+  its first-pose shape and swings about the upright by the change in `flex`, so each
+  handle stays on its lever's circle. Only `flex` changes between poses.
+- `cable-face-v1` puts a pulley at eye level in front with a rope to both hands.
+- `"camera": "side-front-three-quarter"` turns the view 40 degrees so hip hinges
+  (bent-over and seated rear-delt raises) read; the body is drawn as solid shapes.
+
+Samples: `cable-fly`, `pec-deck`, `face-pull`, `bent-over-reverse-fly`.
 
 ### `seated-bench-v1`
 

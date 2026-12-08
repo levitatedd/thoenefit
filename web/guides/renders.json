@@ -126,11 +126,26 @@
     "cable-curl": "9be17fe49bfe105046997e575de7980f12266ccafa8ce3852073b8d962d17ac9",
     "palms-down-dumbbell-wrist-curl": "057b04e7771513a52101232817a07f7e625f62398fc232e271ecff2d5615a531",
     "palms-up-dumbbell-wrist-curl": "f6207a56074c6e5d5a50f2824a24c9affb8c255f1457302e4ad6b0353a46be9b",
-    "overhead-cable-curl": "2dbf16e3722fa43675f0a1ba82375a283547caa7072eadab1844b8d733ed71b7",
+    "overhead-cable-curl": "e7258e40b0d2b917219a0d0cfb446c5b98d1a6ba1ad11edc35d861caa4568e2b",
     "machine-preacher-curl": "e1b915d6fb968a8aa5aeb8ba49260652544c695ae19fa698f769a4366530319e",
     "machine-biceps-curl": "794731d05bca38054da6acac09253af53d88f990c8632caa6c3b88a4b88cd2b6",
     "single-arm-cable-curl": "bede7fbd2af9443c793b38f6be5c7e31d5b8f16c599ac4df2e59eb02597b1df4",
     "reverse-dumbbell-curl": "1ad1cc631abde72460fff2d7e4ee956c13e67fbdd56fc64045b91a0155421356",
-    "incline-ez-bar-curl": "87816918d86dadeb2d90a1cb1ea849c76d546fffa0e6cc66916de0f174474992"
+    "incline-ez-bar-curl": "87816918d86dadeb2d90a1cb1ea849c76d546fffa0e6cc66916de0f174474992",
+    "cable-fly": "e02ea70b7468c7f650c7b48d8571524f5c174682a0de314fa52cbb3b411980c5",
+    "pec-deck": "fc8700e2fc67d12b37d0c594066a0f6ca5f24392bbde6c7fef363d9c4b69610a",
+    "dumbbell-fly": "8413258527a2c1922e409c0047c1ccca19c0c036fb1fc054b4ab76daac8087a8",
+    "band-fly": "29f2e81564fdc3f0add378043a7855af29982356e9925c2c3b06adfdbc68642c",
+    "cable-lateral-raise": "f324cadb32db3e95c5b45a6f4bdfe5330a039e0627bf25922a7989e289f8f7f7",
+    "band-lateral-raise": "c779d8f0c4c82e58c20d8c2f3db0985156c7c7dfd062e0747c357da094c970e6",
+    "face-pull": "9ff63c158893cffbb9f55ead22e65b7731e337f707fcf6c424f4cd0d79436963",
+    "reverse-pec-deck": "4d391da461e39879b593439cd05686a4e6594273af4cb5f3200d0bfab8c2b90d",
+    "bent-over-reverse-fly": "17564c3f77ee09e64ae78aeed35e6f0a9b9bb0e42f6a73d7238c063b9c36593e",
+    "band-pull-apart": "e74ac19c75ce359c9750b058775d5338e9ea1bc97020b1a4976824485851d7bd",
+    "incline-dumbbell-fly": "6309f01ecac2ce147d5406daee156b47c12b7acdc49f205354ad6bfc5c6cf941",
+    "low-to-high-cable-fly": "2469374577251597576d6f1f56f9cc24af5372ca0c6b54de8d9f1cb63f531d66",
+    "dumbbell-reverse-fly": "cbe0f46b8c79d2332f31931b57638e446984b1063e54e8c63aed105c7143d7de",
+    "cable-rear-delt-fly": "1f9c8481c2e03e15f3bcdf8d7744af453f6bdd6ed46681be7a2d5de53c72509a",
+    "seated-rear-delt-raise": "a0ae59bfd8ab009d6f3865fa69f8a3f14657701ef6ed7646d5737443e510c078"
   }
 }

@@ -1,0 +1,95 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "band-pull-apart",
+  "title": "Band pull-apart",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "band-hands-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Arms out",
+      "description": "Hold the band at chest height with straight arms.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": 86,
+        "far_abduct": 86,
+        "near_flex": 80,
+        "far_flex": 80,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Pull the band apart, squeezing your shoulder blades.",
+      "joints": {
+        "near_abduct": 86,
+        "far_abduct": 86,
+        "near_flex": 40,
+        "far_flex": 40,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "apart",
+      "label": "To chest",
+      "description": "Pull until the band touches your chest.",
+      "joints": {
+        "near_abduct": 86,
+        "far_abduct": 86,
+        "near_flex": 2,
+        "far_flex": 2,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Control",
+      "description": "Control it back in.",
+      "joints": {
+        "near_abduct": 86,
+        "far_abduct": 86,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Band held at chest height with straight arms; hands pull apart until the band reaches the chest, then the band is controlled back in.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/?p=2637",
+      "https://www.muscleandstrength.com/exercises/band-pull-apart"
+    ],
+    "limitations": [
+      "Front view: the band is drawn in front of the chest; how close it gets to the chest is conveyed by the cue."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

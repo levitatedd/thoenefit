@@ -118,6 +118,21 @@
     "machine-biceps-curl": "machine-biceps-curl.json",
     "single-arm-cable-curl": "single-arm-cable-curl.json",
     "reverse-dumbbell-curl": "reverse-dumbbell-curl.json",
-    "incline-ez-bar-curl": "incline-ez-bar-curl.json"
+    "incline-ez-bar-curl": "incline-ez-bar-curl.json",
+    "cable-fly": "cable-fly.json",
+    "pec-deck": "pec-deck.json",
+    "dumbbell-fly": "dumbbell-fly.json",
+    "band-fly": "band-fly.json",
+    "cable-lateral-raise": "cable-lateral-raise.json",
+    "band-lateral-raise": "band-lateral-raise.json",
+    "face-pull": "face-pull.json",
+    "reverse-pec-deck": "reverse-pec-deck.json",
+    "bent-over-reverse-fly": "bent-over-reverse-fly.json",
+    "band-pull-apart": "band-pull-apart.json",
+    "incline-dumbbell-fly": "incline-dumbbell-fly.json",
+    "low-to-high-cable-fly": "low-to-high-cable-fly.json",
+    "dumbbell-reverse-fly": "dumbbell-reverse-fly.json",
+    "cable-rear-delt-fly": "cable-rear-delt-fly.json",
+    "seated-rear-delt-raise": "seated-rear-delt-raise.json"
   }
 }

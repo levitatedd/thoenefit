@@ -1,0 +1,103 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bent-over-reverse-fly",
+  "title": "Bent-over reverse fly",
+  "rig": "standing-front-v1",
+  "camera": "side-front-three-quarter",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Hang",
+      "description": "Hinge forward until your torso is near parallel to the floor, knees slightly bent, dumbbells hanging below your chest.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": 85,
+        "knee": 20,
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": 90,
+        "far_flex": 90,
+        "near_elbow": 14,
+        "far_elbow": 14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise your arms out to the sides with a slight elbow bend.",
+      "joints": {
+        "torso": 85,
+        "knee": 20,
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": 48,
+        "far_flex": 48,
+        "near_elbow": 14,
+        "far_elbow": 14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Shoulders",
+      "description": "Stop at about shoulder level, back steady.",
+      "joints": {
+        "torso": 85,
+        "knee": 20,
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": 4,
+        "far_flex": 4,
+        "near_elbow": 14,
+        "far_elbow": 14
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly.",
+      "joints": {
+        "torso": 85,
+        "knee": 20,
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": 52,
+        "far_flex": 52,
+        "near_elbow": 14,
+        "far_elbow": 14
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hip hinge with the torso near parallel and knees slightly bent; dumbbells hang below the chest and rise out to the sides to about shoulder level with a slight bend while the back stays still.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/bent-over-dumbbell-reverse-fly.html",
+      "https://www.sweat.com/exercises/bent-over-reverse-fly"
+    ],
+    "limitations": [
+      "Drawn from a turned three-quarter camera so the hinge and the arm path both read; the body is drawn as solid shapes in this view."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

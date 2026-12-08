@@ -32,7 +32,7 @@ export const RIGS = {
  * Equipment a guide can list. Each draws itself from the pose: held weights at
  * their hands, benches under the body. Which rigs support each is in RIGS3D.
  */
-export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1'];
+export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'cable-face-v1'];
 
 const rad = (d) => (d * Math.PI) / 180;
 const down = (a, l) => [Math.sin(rad(a)) * l, Math.cos(rad(a)) * l];
@@ -268,17 +268,27 @@ export function problems(guide, { slugs = null } = {}) {
     if (!EQUIPMENT.includes(e)) out.push(`unknown equipment "${e}"`);
     else if (rig && !(rig.equipment || ['dumbbell-v1']).includes(e)) out.push(`equipment "${e}" is not available on the ${guide.rig} rig`);
   }
-  if (RIGS3D[guide.rig] && guide.camera !== rig.camera) out.push(`camera must be "${rig.camera}" on the ${guide.rig} rig`);
+  if (RIGS3D[guide.rig] && guide.camera !== rig.camera && !(guide.rig === 'standing-front-v1' && TURNED[guide.camera])) out.push(`camera must be "${rig.camera}" on the ${guide.rig} rig${guide.rig === 'standing-front-v1' ? ' (or "side-front-three-quarter")' : ''}`);
   if (guide.rig === 'hip-thrust-side-v1') {
     if ((guide.equipment || []).filter((e) => ['flat-bench-v1', 'floor-v1'].includes(e)).length !== 1) out.push('rest on exactly one support: flat-bench-v1 or floor-v1');
     if ((guide.equipment || []).filter((e) => ['barbell-v1', 'dumbbell-v1'].includes(e)).length !== 1) out.push('hold exactly one load on the hips: barbell-v1 or dumbbell-v1');
   }
   if (guide.rig === 'standing-front-v1') {
-    const loads = (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1', 'cable-side-v1', 'cable-crossover-v1'].includes(e));
-    if (loads.length !== 1) out.push('hold exactly one load: dumbbell-v1, dumbbell-pair-v1, barbell-v1, dumbbell-goblet-v1, cable-side-v1 or cable-crossover-v1');
-    const wideOnly = ['width', 'turnout', 'drop'];
-    if (guide.stance !== 'wide' && (guide.poses || []).some((p) => p.joints && wideOnly.some((k) => k in p.joints))) out.push(`${wideOnly.join(', ')} need "stance": "wide"`);
-    if (guide.stance === 'wide' && (guide.poses || []).some((p) => p.joints && 'knee' in p.joints)) out.push('a wide stance places the hips with drop: knee is not used');
+    const loads = (guide.equipment || []).filter((e) => FRONT_LOADS.includes(e));
+    if (loads.length !== 1) out.push(`hold exactly one load: ${FRONT_LOADS.join(', ')}`);
+    const has = (k) => (guide.poses || []).some((p) => p.joints && k in p.joints);
+    const stanceJoints = { width: ['wide'], turnout: ['wide'], drop: ['wide', 'split'], stride: ['split'] };
+    for (const [k, ok] of Object.entries(stanceJoints)) if (has(k) && !ok.includes(guide.stance)) out.push(`${k} needs "stance": ${ok.map((x) => `"${x}"`).join(' or ')}`);
+    if (['wide', 'split', 'seated'].includes(guide.stance) && has('knee')) out.push(`a ${guide.stance} stance places the legs itself: knee is not used`);
+    const seats = (guide.equipment || []).filter((e) => ['flat-bench-v1', 'pec-deck-v1', 'pec-deck-reverse-v1'].includes(e));
+    if (seats.some((e) => e !== 'flat-bench-v1') && Array.isArray(guide.poses) && guide.poses.length) {
+      const first = guide.poses[0].joints || {};
+      guide.poses.forEach((p, i) => {
+        for (const k of ['near_abduct', 'far_abduct', 'near_rotate', 'far_rotate', 'near_elbow', 'far_elbow']) if ((p.joints?.[k] ?? 0) !== (first[k] ?? 0)) { out.push(`pose ${i + 1}: on a pec deck only flex changes; ${k} must match the first pose`); break; }
+      });
+    }
+    if (guide.stance === 'seated' ? seats.length !== 1 : seats.length !== 0) out.push(guide.stance === 'seated' ? 'a seated stance sits on exactly one of flat-bench-v1, pec-deck-v1 or pec-deck-reverse-v1' : 'flat-bench-v1 and the pec decks need "stance": "seated"');
+    if (guide.cables !== undefined && !(guide.cables === 'crossed' && (guide.equipment || []).some((e) => e.startsWith('cable-crossover')))) out.push('cables can only be "crossed", on a cable crossover');
   }
   if (guide.rig === 'seated-bench-v1') {
     const seatSup = (guide.equipment || []).filter((e) => ['flat-bench-v1', 'incline-bench-v1', 'preacher-bench-v1', 'back-extension-v1', 'curl-machine-v1'].includes(e));
@@ -296,7 +306,7 @@ export function problems(guide, { slugs = null } = {}) {
   }
   if (guide.rig === 'supine-bench-v1' && ['dumbbell-v1', 'dumbbell-pair-v1'].every((e) => (guide.equipment || []).includes(e))) out.push('use one dumbbell (dumbbell-v1) or a pair (dumbbell-pair-v1), not both');
   if (guide.rig === 'supine-bench-v1' && (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'dumbbell-goblet-v1', 'ez-bar-v1'].includes(e)).length !== 1) out.push('hold exactly one load: dumbbell-v1, dumbbell-pair-v1, dumbbell-goblet-v1 or ez-bar-v1');
-  if (guide.stance !== undefined && !((guide.rig === 'grounded-side-v1' && guide.stance === 'split') || (guide.rig === 'standing-front-v1' && guide.stance === 'wide'))) out.push('stance can be "split" on the grounded-side-v1 rig or "wide" on the standing-front-v1 rig');
+  if (guide.stance !== undefined && !((guide.rig === 'grounded-side-v1' && guide.stance === 'split') || (guide.rig === 'standing-front-v1' && ['wide', 'split', 'seated'].includes(guide.stance)))) out.push('stance can be "split" on the grounded-side-v1 rig, or "wide", "split" or "seated" on the standing-front-v1 rig');
   const splitOnly = ['front', 'back', 'lift', 'rearLift', 'toes', 'laces', 'drop', 'hipx'];
   if (guide.rig === 'grounded-side-v1' && guide.stance === 'split' && (guide.poses || []).some((p) => p.joints && ['shin', 'knee', 'stagger'].some((k) => k in p.joints))) out.push('a split stance places the feet and hips (front, back, drop, hipx): shin, knee and stagger are not used');
   if (guide.rig === 'grounded-side-v1' && guide.stance !== 'split' && (guide.poses || []).some((p) => p.joints && splitOnly.some((k) => k in p.joints))) out.push(`${splitOnly.join(', ')} need "stance": "split"`);
@@ -498,14 +508,22 @@ export const RIGS3D = {
     // side, so the cable crosses in front of the body; the far arm hangs relaxed.
     // cable-crossover-v1 (#322): a column on each side with its pulley just above the
     // shoulders, a handle in each hand.
-    equipment: ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1', 'cable-side-v1', 'cable-crossover-v1'],
-    views: { 'dumbbell-v1': 'fit', 'dumbbell-pair-v1': 'fit', 'barbell-v1': 'fit', 'dumbbell-goblet-v1': 'fit', 'cable-side-v1': 'fit', 'cable-crossover-v1': 'fit' },
+    // Flies and rear delts (#317): "stance": "split" steps the near foot forward (stride);
+    // "stance": "seated" sits on flat-bench-v1 or a pec deck, knees toward the camera.
+    // cable-crossover-low-v1 has its pulleys near the floor; "cables": "crossed" runs each
+    // hand's cable to the opposite column. cable-side-low-v1 is the side column with a low
+    // pulley. band-floor-v1 runs a band from each foot to its hand, band-behind-v1 from an
+    // anchor behind the chest, band-hands-v1 between the hands. pec-deck-v1 and
+    // pec-deck-reverse-v1 (chest against the pad) swing handles about the shoulders.
+    // cable-face-v1: a rope from a pulley at eye level straight ahead (face pulls).
+    equipment: ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1', 'cable-side-v1', 'cable-crossover-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-floor-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'flat-bench-v1', 'cable-face-v1'],
+    views: { 'dumbbell-v1': 'fit', 'dumbbell-pair-v1': 'fit', 'barbell-v1': 'fit', 'dumbbell-goblet-v1': 'fit', 'cable-side-v1': 'fit', 'cable-crossover-v1': 'fit', 'cable-crossover-low-v1': 'fit', 'cable-side-low-v1': 'fit', 'band-floor-v1': 'fit', 'band-behind-v1': 'fit', 'band-hands-v1': 'fit', 'pec-deck-v1': 'fit', 'pec-deck-reverse-v1': 'fit', 'cable-face-v1': 'fit' },
     limits: {
-      torso: [-10, 45], knee: [0, 30], width: [0, 30], turnout: [0, 45], drop: [0, 50],
+      torso: [-10, 90], knee: [0, 30], width: [0, 30], turnout: [0, 45], drop: [0, 50], stride: [0, 40],
     near_flex: [-40, 180], near_abduct: [-30, 180], near_rotate: [-90, 90], near_elbow: [0, 150], near_palm: [0, 1],
     far_flex: [-40, 180], far_abduct: [-30, 180], far_rotate: [-90, 90], far_elbow: [0, 150], far_palm: [0, 1],
     },
-    defaults: { torso: 0, knee: 0, width: 0, turnout: 0, drop: 0, near_flex: 0, near_abduct: 0, near_rotate: 0, near_elbow: 0, near_palm: 0, far_flex: 0, far_abduct: 0, far_rotate: 0, far_elbow: 0, far_palm: 0 },
+    defaults: { torso: 0, knee: 0, width: 0, turnout: 0, drop: 0, stride: 0, near_flex: 0, near_abduct: 0, near_rotate: 0, near_elbow: 0, near_palm: 0, far_flex: 0, far_abduct: 0, far_rotate: 0, far_elbow: 0, far_palm: 0 },
     arrowAt: 'nearHand',
     arrowDx: -22,
     arrowFit: true, // the framing makes room for the arrow beside the hand
@@ -757,7 +775,31 @@ function frontPose(j, eq, P, contacts, held, guide) {
   const u = [0, Math.cos(t), Math.sin(t)];
   const f = [0, -Math.sin(t), Math.cos(t)];
   const legUp = (deg) => [0, Math.cos(rad(deg)), Math.sin(rad(deg))];
-  if (guide && guide.stance === 'wide') {
+  if (guide && guide.stance === 'split') {
+    // Split stance (#317): the near foot steps forward and the far foot back by half the
+    // stride each; the hips sit as high as the legs allow, less drop.
+    const half = j.stride / 2;
+    const top = 4 + Math.sqrt((B.thigh + B.shin - 0.5) ** 2 - half * half);
+    P.hip = [0, Math.min(SPLIT.stand, top) - j.drop, 0];
+    for (const [side, s, dz] of [['near', -1, half], ['far', 1, -half]]) {
+      const hip = v3.add(P.hip, [s * B.hipHalf, 0, 0]);
+      const foot = [s * FRONT.foot, 4, dz];
+      const leg = reach(hip, foot, B.thigh, B.shin, [0, 0, 1]);
+      Object.assign(P, { [`${side}Ankle`]: leg.end, [`${side}Knee`]: leg.mid, [`${side}Hip`]: hip });
+      contacts.push({ name: `${side} foot on the floor`, at: leg.end, target: foot });
+    }
+  } else if (guide && guide.stance === 'seated') {
+    // Seated (#317): hips on the seat, thighs toward the camera, feet on the floor.
+    P.hip = FRONT_SEAT.hip;
+    contacts.push({ name: 'hips on the seat', at: v3.sub(P.hip, [0, 8, 0]), target: [0, FRONT_SEAT.top, 0] });
+    for (const [side, s] of [['near', -1], ['far', 1]]) {
+      const hip = v3.add(P.hip, [s * B.hipHalf, 0, 0]);
+      const foot = [s * FRONT_SEAT.footX, 4, FRONT_SEAT.footZ];
+      const leg = reach(hip, foot, B.thigh, B.shin, [s * 0.8, 1, 0.3]); // knees apart, so the thighs show
+      Object.assign(P, { [`${side}Ankle`]: leg.end, [`${side}Knee`]: leg.mid, [`${side}Hip`]: hip });
+      contacts.push({ name: `${side} foot on the floor`, at: leg.end, target: foot });
+    }
+  } else if (guide && guide.stance === 'wide') {
     // Wide stance (#324): feet wide and turned out; the hips drop straight down and each
     // knee bends out over its toes.
     P.hip = [0, SPLIT.stand - j.drop, 0];
@@ -780,12 +822,17 @@ function frontPose(j, eq, P, contacts, held, guide) {
     P.hip = v3.mul(v3.add(P.nearHip, P.farHip), 0.5);
   }
   P.shoulderC = v3.add(P.hip, v3.mul(u, B.torso));
-  const single = eq.includes('dumbbell-v1') || eq.includes('cable-side-v1');
+  const single = eq.includes('dumbbell-v1') || eq.includes('cable-side-v1') || eq.includes('cable-side-low-v1');
+  const pecDeck = eq.includes('pec-deck-v1') || eq.includes('pec-deck-reverse-v1');
   const arms = {};
   for (const [side, s] of [['near', -1], ['far', 1]]) {
     const sh = v3.add(P.shoulderC, v3.mul(L, s * B.shoulderHalf));
     const relaxed = single && side === 'far';
-    const q = (k) => (relaxed ? { flex: 0, abduct: 6, rotate: 0, elbow: 10, palm: 0 }[k] : j[`${side}_${k}`]);
+    // On a pec deck the lever carries the arm round an upright axle: the arm keeps its
+    // first-pose shape and swings about the vertical by the change in flex, so the
+    // handle stays on the lever's circle.
+    const swing = pecDeck && guide.poses && guide.poses.length ? guide.poses[0].joints : null;
+    const q = (k) => (relaxed ? { flex: 0, abduct: 6, rotate: 0, elbow: 10, palm: 0 }[k] : ((swing && k !== 'palm' ? swing : j)[`${side}_${k}`] ?? 0));
     const down = v3.mul(u, -1);
     const flexAxis = v3.mul(L, -1);
     let d = turnAbout(down, flexAxis, q('flex'));
@@ -796,6 +843,12 @@ function frontPose(j, eq, P, contacts, held, guide) {
     across = turnAbout(across, f, s * q('abduct'));
     b = turnAbout(b, d, -s * q('rotate'));
     across = turnAbout(across, d, -s * q('rotate'));
+    if (swing) {
+      const yaw = s * PEC_SWING * ((j[`${side}_flex`] ?? 0) - (swing[`${side}_flex`] ?? 0));
+      d = turnAbout(d, u, yaw);
+      b = turnAbout(b, u, yaw);
+      across = turnAbout(across, u, yaw);
+    }
     const el = rad(q('elbow'));
     const fore = v3.add(v3.mul(d, Math.cos(el)), v3.mul(b, Math.sin(el)));
     const elbow = v3.add(sh, v3.mul(d, B.upperArm));
@@ -822,8 +875,33 @@ function frontPose(j, eq, P, contacts, held, guide) {
     for (const side of ['near', 'far']) held.push({ id: 'dumbbell-pair-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side] });
   } else if (eq.includes('cable-side-v1')) {
     held.push({ id: 'cable-side-v1', hand: P.nearHand, center: P.nearHand, axis: arms.near, reach: 0 });
-  } else if (eq.includes('cable-crossover-v1')) {
-    for (const side of ['near', 'far']) held.push({ id: 'cable-crossover-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side], side });
+  } else if (eq.includes('cable-side-low-v1')) {
+    held.push({ id: 'cable-side-low-v1', hand: P.nearHand, center: P.nearHand, axis: arms.near, reach: 0 });
+  } else if (eq.includes('cable-crossover-v1') || eq.includes('cable-crossover-low-v1')) {
+    const id = eq.includes('cable-crossover-v1') ? 'cable-crossover-v1' : 'cable-crossover-low-v1';
+    for (const side of ['near', 'far']) held.push({ id, hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side], side });
+  } else if (eq.includes('cable-face-v1')) {
+    for (const side of ['near', 'far']) held.push({ id: 'cable-face-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side], side });
+  } else if (['band-floor-v1', 'band-behind-v1', 'band-hands-v1'].some((e) => eq.includes(e))) {
+    const id = ['band-floor-v1', 'band-behind-v1', 'band-hands-v1'].find((e) => eq.includes(e));
+    for (const side of ['near', 'far']) held.push({ id, hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side], side });
+  } else if (eq.includes('pec-deck-v1') || eq.includes('pec-deck-reverse-v1')) {
+    // The handles swing about upright axles above each shoulder; the hands hold them.
+    const id = eq.includes('pec-deck-v1') ? 'pec-deck-v1' : 'pec-deck-reverse-v1';
+    const firstJ = { ...RIGS3D['standing-front-v1'].defaults, ...((guide.poses && guide.poses[0] && guide.poses[0].joints) || {}) };
+    const P0 = {};
+    frontPose(firstJ, ['dumbbell-pair-v1'], P0, [], [], { ...guide, equipment: ['dumbbell-pair-v1'] });
+    for (const side of ['near', 'far']) {
+      const sh = P[`${side}Shoulder`];
+      const hand = P[`${side}Hand`];
+      const axle = [sh[0], hand[1], sh[2] - 2];
+      held.push({ id, hand, center: hand, axis: arms[side], side, axle });
+      // The lever turns about an upright axle, so the handle keeps the height and the
+      // reach from the axle it had in the first pose.
+      const h0 = P0[`${side}Hand`];
+      const s0 = P0[`${side}Shoulder`];
+      contacts.push({ name: `${side} handle on the lever's path`, at: [Math.hypot(hand[0] - sh[0], hand[2] - sh[2]), hand[1], 0], target: [Math.hypot(h0[0] - s0[0], h0[2] - s0[2]), h0[1], 0] });
+    }
   } else if (single) {
     held.push({ id: 'dumbbell-v1', hand: P.nearHand, center: P.nearHand, axis: arms.near });
   }
@@ -832,7 +910,21 @@ const FRONT = { foot: 9, hang: 60 };
 // The side cable (#323): a column off the figure's far side, its pulley above the shoulders.
 const CABLE_SIDE = { x: 66, pulley: [60, 176, 0], top: 186 };
 // The cable crossover (#322): a column each side at ±x, pulleys at shoulder height and just above.
-const CROSSOVER = { x: 96, pulley: 156, top: 196 };
+// The low version (#317) has them near the floor. In a split stance the columns are behind.
+const CROSSOVER = { x: 96, pulley: 156, low: 18, top: 196, behind: -26 };
+// A low side pulley (#317) on the far side, for one-arm lateral raises.
+const CABLE_SIDE_LOW = { x: 60, pulley: [54, 16, 0], top: 70 };
+// Seated on the front rig (#317): the seat, and feet toward the camera.
+const FRONT_SEAT = { hip: [0, 52, 0], top: 44, footX: 22, footZ: 34, seat: { x: [-18, 18], z: [-16, 16] } };
+// The pec deck (#317): handles at chest height (handY below the shoulders); the back pad
+// or, for the reverse version, the chest pad.
+const PEC_DECK = { pad: { x: [-12, 12], y: [52, 132] }, top: 186 };
+// The band behind the chest (#317), and the loads the front rig can hold.
+const BAND_BEHIND = [0, 118, -60];
+// The face-pull pulley (#317): straight ahead at eye level, on a slim upright.
+const CABLE_FACE = [0, 160, 96];
+const PEC_SWING = -1;
+const FRONT_LOADS = ['cable-face-v1', 'dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1', 'cable-side-v1', 'cable-crossover-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-floor-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1'];
 
 // Hip thrust and glute bridge supports (#326).
 const THRUST = {
@@ -1351,8 +1443,34 @@ export function pose3d(rig, pose, guide) {
 function project(rig) {
   const cam = CAMERAS[rig.camera];
   const [ox, oy] = rig.origin;
+  // Turned cameras (#317): the world turned about the vertical first.
+  if (YAW && rig.camera === 'front-three-quarter') return (p) => { const q = yawed(p); return [ox + q[0] + q[2] * cam.kx, oy - q[1] + q[2] * cam.ky]; };
   return (p) => [ox + p[0] + p[2] * cam.kx, oy - p[1] + p[2] * cam.ky];
 }
+
+/**
+ * The side-front camera (#317): the front rig seen from the figure's near side and
+ * front, so a forward hinge lies across the picture instead of toward the camera. Drawing
+ * and measuring a guide that names it set YAW (degrees about the vertical) meanwhile.
+ */
+const TURNED = { 'side-front-three-quarter': 40 };
+let YAW = 0;
+const yawed = (p) => {
+  const c = Math.cos(rad(YAW));
+  const s = Math.sin(rad(YAW));
+  return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
+};
+// Depth toward the camera, for drawing order.
+const towardCamera = (p) => yawed(p)[2];
+const viewOf = (guide, fn) => {
+  const prev = YAW;
+  YAW = (guide && guide.rig === 'standing-front-v1' && TURNED[guide.camera]) || 0;
+  try {
+    return fn();
+  } finally {
+    YAW = prev;
+  }
+};
 
 /** A flat bench: padded top, frame and two legs, as a projected box. */
 function benchParts(rig, b) {
@@ -1379,7 +1497,9 @@ function benchParts(rig, b) {
 function orientedBox(rig, o, axes, size, fill, edge = '#202730') {
   const S = project(rig);
   const cam = CAMERAS[rig.camera];
-  const view = [-cam.kx, cam.ky, 1]; // toward the viewer
+  // Toward the viewer, turned back into the world for a turned camera.
+  const v0 = [-cam.kx, cam.ky, 1];
+  const view = YAW && rig.camera === 'front-three-quarter' ? [v0[0] * Math.cos(rad(YAW)) - v0[2] * Math.sin(rad(YAW)), v0[1], v0[0] * Math.sin(rad(YAW)) + v0[2] * Math.cos(rad(YAW))] : v0;
   const [a, b, c] = axes.map((v, k) => v3.mul(v3.unit(v), size[k]));
   const corner = (i, j, k) => v3.add(o, v3.add(v3.mul(a, i), v3.add(v3.mul(b, j), v3.mul(c, k))));
   const faces = [
@@ -1664,7 +1784,7 @@ function dumbbell3d(rig, center, axis, { half = 10, plate = 8.5, grip = '' } = {
     const t = (k / 12) * Math.PI * 2;
     return S(v3.add(c, v3.add(v3.mul(u, Math.cos(t) * r), v3.mul(w, Math.sin(t) * r))));
   }));
-  const ends = [v3.add(center, v3.mul(a, half)), v3.add(center, v3.mul(a, -half))].sort((p, q) => p[2] - q[2]);
+  const ends = [v3.add(center, v3.mul(a, half)), v3.add(center, v3.mul(a, -half))].sort((p, q) => towardCamera(p) - towardCamera(q));
   const ps = ends.map((e) => [v3.add(e, v3.mul(a, Math.sign(v3.dot(v3.sub(e, center), a)) * 2.2)), e]);
   const handle = `<line class="g-handle" x1="${r1(S(ends[0])[0])}" y1="${r1(S(ends[0])[1])}" x2="${r1(S(ends[1])[0])}" y2="${r1(S(ends[1])[1])}" stroke="${C.handle}" stroke-width="3.5" stroke-linecap="round"/>`;
   const plateAt = ([outer, inner]) => `<path class="g-metal" d="${disc(outer, plate)}" fill="${C.metalDark}" stroke="${C.metalEdge}" stroke-width="1"/><path class="g-metal" d="${disc(inner, plate)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1.2"/><path d="${disc(inner, plate - 2.6)}" fill="none" stroke="${C.metalDark}" stroke-width="0.8"/>`;
@@ -1812,7 +1932,7 @@ const fistAt = (elbow, hand, fill) => {
 };
 
 function render3d(guide, pose, { id, arrowDir, label }) {
-  if (guide.rig === 'standing-front-v1') return renderFront(guide, pose, { id, arrowDir, label });
+  if (guide.rig === 'standing-front-v1') return viewOf(guide, () => renderFront(guide, pose, { id, arrowDir, label }));
   const rig = RIGS3D[guide.rig];
   const { P, held, feet } = pose3d(rig, pose, guide);
   const S = project(rig);
@@ -1929,6 +2049,7 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
   const rig = RIGS3D[guide.rig];
   const j = { ...rig.defaults, ...pose };
   const { P, held } = pose3d(rig, pose, guide);
+  const eq = guide.equipment || [];
   const S = project(rig);
   const s = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, S(v)]));
   const [vx, vy, vw, vh] = viewBoxOf(rig, guide);
@@ -1957,19 +2078,84 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
     ball(s[`${side}Elbow`], 3.8, fill),
   ].join('');
   const fist = (side, fill) => fistAt(s[`${side}Elbow`], s[`${side}Hand`], fill);
-  const weightOf = (side) => held.find((h) => h.id !== 'barbell-v1' && h.id !== 'cable-side-v1' && h.id !== 'cable-crossover-v1' && h.hand === P[`${side}Hand`]);
-  const crossover = held.filter((h) => h.id === 'cable-crossover-v1');
-  // Near column at -x (the figure's near side), far column at +x.
-  const crossPulley = (side) => [(side === 'near' ? -1 : 1) * (CROSSOVER.x - 6), CROSSOVER.pulley, 0];
+  const weightOf = (side) => held.find((h) => (h.id === 'dumbbell-v1' || h.id === 'dumbbell-pair-v1') && h.hand === P[`${side}Hand`]);
+  const crossover = held.filter((h) => h.id === 'cable-crossover-v1' || h.id === 'cable-crossover-low-v1');
+  const crossZ = crossoverZ(guide);
+  const crossY = crossover.length && crossover[0].id === 'cable-crossover-low-v1' ? CROSSOVER.low : CROSSOVER.pulley;
+  // Near column at -x (the figure's near side), far column at +x. Crossed cables run to
+  // the opposite column.
+  const crossPulley = (side) => [(side === 'near' ? -1 : 1) * (CROSSOVER.x - 6), crossY, crossZ];
   const crossColumns = () => ['far', 'near'].map((side) => {
     const x = (side === 'near' ? -1 : 1) * CROSSOVER.x;
-    return `<g class="g-machine">${orientedBox(rig, [x - 5, 0, -8], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [10, CROSSOVER.top, 16], { top: '#8c96a1', front: '#6d7782', side: '#5b646e' }, '#454d56')}<path d="${disc3d(rig, crossPulley(side), [0, 0, 1], 5)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/></g>`;
+    return `<g class="g-machine">${orientedBox(rig, [x - 5, 0, crossZ - 8], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [10, CROSSOVER.top, 16], { top: '#8c96a1', front: '#6d7782', side: '#5b646e' }, '#454d56')}<path d="${disc3d(rig, crossPulley(side), [0, 0, 1], 5)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/></g>`;
   }).join('');
-  const crossLines = () => crossover.map((h) => {
-    const a = S(crossPulley(h.side));
-    const b = S(h.hand);
-    return `<g class="g-cable"><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${C.metalEdge}" stroke-width="1.4"/><circle cx="${r1(b[0])}" cy="${r1(b[1])}" r="3" fill="${C.handle}"/></g>`;
-  }).join('');
+  const cableLine = (from, to, col = C.metalEdge, w = 1.4, grip = true) => {
+    const a = S(from);
+    const b = S(to);
+    return `<g class="g-cable"><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${grip ? `<circle cx="${r1(b[0])}" cy="${r1(b[1])}" r="3" fill="${C.handle}"/>` : ''}</g>`;
+  };
+  const crossLines = () => crossover.map((h) => cableLine(crossPulley(guide.cables === 'crossed' ? (h.side === 'near' ? 'far' : 'near') : h.side), h.hand)).join('');
+  const lowSide = held.find((h) => h.id === 'cable-side-low-v1');
+  const lowSideColumn = () => `<g class="g-machine">${orientedBox(rig, [CABLE_SIDE_LOW.x, 0, -8], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [10, CABLE_SIDE_LOW.top, 16], { top: '#8c96a1', front: '#6d7782', side: '#5b646e' }, '#454d56')}<path d="${disc3d(rig, CABLE_SIDE_LOW.pulley, [0, 0, 1], 5)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/></g>`;
+  const bands = held.filter((h) => ['band-floor-v1', 'band-behind-v1', 'band-hands-v1'].includes(h.id));
+  // A band anchored behind the chest runs back past the body: the stretch in front of the
+  // chest is drawn over it, the rest behind.
+  const bandLines = (layer) => {
+    if (!bands.length) return '';
+    if (bands[0].id === 'band-behind-v1') {
+      const chestZ = P.shoulderC[2] + 8;
+      return bands.map((h) => {
+        const a = h.hand;
+        const t = a[2] > chestZ ? (a[2] - chestZ) / (a[2] - BAND_BEHIND[2]) : 0;
+        const cut = v3.add(a, v3.mul(v3.sub(BAND_BEHIND, a), t));
+        return layer === 'back' ? cableLine(BAND_BEHIND, cut, C.band, 2.6, false) : t > 0 ? cableLine(cut, a, C.band, 2.6, false) : '';
+      }).join('');
+    }
+    if (layer === 'back') return '';
+    if (bands[0].id === 'band-hands-v1') return cableLine(P.nearHand, P.farHand, C.band, 3, false);
+    return bands.map((h) => cableLine(h.id === 'band-floor-v1' ? v3.add(P[`${h.side}Ankle`], [0, -2, 6]) : BAND_BEHIND, h.hand, C.band, 2.6, false)).join('');
+  };
+  const bandPost = () => (bands.length && bands[0].id === 'band-behind-v1' ? `<g class="g-machine">${orientedBox(rig, [BAND_BEHIND[0] - 4, 0, BAND_BEHIND[2] - 4], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [8, BAND_BEHIND[1] + 10, 8], { top: '#8c96a1', front: '#6d7782', side: '#5b646e' }, '#454d56')}</g>` : '');
+  const pec = held.filter((h) => h.id === 'pec-deck-v1' || h.id === 'pec-deck-reverse-v1');
+  const face = held.filter((h) => h.id === 'cable-face-v1');
+  // The rope's two strands meet at a knot a little ahead of the hands, then one cable runs
+  // on to the pulley.
+  const faceParts = () => {
+    if (!face.length) return '';
+    const mid = v3.mul(v3.add(P.nearHand, P.farHand), 0.5);
+    const knot = v3.add(mid, v3.mul(v3.unit(v3.sub(CABLE_FACE, mid)), 14));
+    const post = cableLine([0, 0, CABLE_FACE[2] + 4], v3.add(CABLE_FACE, [0, 12, 4]), '#6d7782', 6, false);
+    const pulley = `<path d="${disc3d(rig, CABLE_FACE, [1, 0, 0], 5)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/>`;
+    return `<g class="g-cable">${post}${pulley}${cableLine(CABLE_FACE, knot, C.metalEdge, 1.4, false)}${cableLine(knot, P.nearHand, '#c9b48a', 2.6, false)}${cableLine(knot, P.farHand, '#c9b48a', 2.6, false)}</g>`;
+  };
+  const padFill = { top: '#3a4450', front: '#2c343d', side: '#252c34' };
+  const metal3 = { top: '#8c96a1', front: '#6d7782', side: '#5b646e' };
+  const seatParts3 = () => {
+    if (guide.stance !== 'seated') return '';
+    const st = FRONT_SEAT.seat;
+    const bench = eq.includes('flat-bench-v1');
+    const z0 = bench ? -50 : st.z[0];
+    return `<g class="g-bench">${orientedBox(rig, [-3, 0, (z0 + st.z[1]) / 2 - 3], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [6, FRONT_SEAT.top - 7, 6], metal3, '#454d56')}${orientedBox(rig, [st.x[0], FRONT_SEAT.top - 7, z0], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [st.x[1] - st.x[0], 7, st.z[1] - z0], padFill)}</g>`;
+  };
+  const pecFrame = () => {
+    if (!pec.length) return '';
+    const reverse = pec[0].id === 'pec-deck-reverse-v1';
+    // The upright frame behind, its top beam carrying the two axles; for the regular deck
+    // the back pad, drawn behind the body.
+    const beam = orientedBox(rig, [-30, PEC_DECK.top - 6, -6], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [60, 6, 8], metal3, '#454d56');
+    const post = orientedBox(rig, [-4, 0, -24], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [8, PEC_DECK.top, 8], metal3, '#454d56');
+    const back = reverse ? '' : orientedBox(rig, [PEC_DECK.pad.x[0], PEC_DECK.pad.y[0], -17], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [PEC_DECK.pad.x[1] - PEC_DECK.pad.x[0], PEC_DECK.pad.y[1] - PEC_DECK.pad.y[0], 7], padFill);
+    return `<g class="g-machine">${post}${beam}${back}</g>`;
+  };
+  // The reverse deck's chest pad, from the belly to just under the collarbones.
+  const chestPad = () => (pec.length && pec[0].id === 'pec-deck-reverse-v1' ? `<g class="g-machine">${orientedBox(rig, [-10, 66, P.shoulderC[2] + 9], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [20, 34, 5], padFill)}</g>` : '');
+  // Each lever: from the axle (above the shoulder, at handle height) to an upright handle.
+  const pecLever = (side) => {
+    const h = pec.find((x) => x.side === side);
+    if (!h) return '';
+    const top = [h.axle[0], PEC_DECK.top - 6, h.axle[2]];
+    return `<g class="g-machine">${cableLine(top, h.axle, '#6d7782', 3, false)}${cableLine(h.axle, h.hand, '#8c96a1', 3.2, false)}${cableLine(v3.add(h.hand, [0, -7, 0]), v3.add(h.hand, [0, 7, 0]), C.handle, 3.5, false)}</g>`;
+  };
   const sideCable = held.find((h) => h.id === 'cable-side-v1');
   const metal = { top: '#8c96a1', front: '#6d7782', side: '#5b646e' };
   const sideColumn = () => `<g class="g-machine">${orientedBox(rig, [CABLE_SIDE.x, 0, -8], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [10, CABLE_SIDE.top, 16], metal, '#454d56')}<path d="${disc3d(rig, CABLE_SIDE.pulley, [0, 0, 1], 5)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/></g>`;
@@ -1987,13 +2173,29 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
     return `<g class="g-barbell">${line(-BAR.plateIn, BAR.plateIn, 3.2, C.handle)}${plate(-BAR.plateOut, C.metalDark)}${plate(-BAR.plateIn, C.metal)}${plate(BAR.plateIn, C.metal)}${plate(BAR.plateOut, C.metalDark)}${line(-BAR.half, -BAR.plateIn + 2, 4.6, C.metalEdge)}${line(BAR.plateIn - 2, BAR.half, 4.6, C.metalEdge)}</g>`;
   };
   // Depth toward the camera: arms whose elbow and hand are behind the body go first.
-  const depth = (side) => (P[`${side}Elbow`][2] + P[`${side}Hand`][2]) / 2 - P.shoulderC[2];
-  const sides = ['far', 'near'].sort((a, b) => depth(a) - depth(b));
+  const depth = (side) => (towardCamera(P[`${side}Elbow`]) + towardCamera(P[`${side}Hand`])) / 2 - towardCamera(P.shoulderC);
+  // The side nearer the camera is drawn last and brighter.
+  const closer = towardCamera([-1, 0, 0.01]) >= 0 ? 'near' : 'far';
+  const farther = closer === 'near' ? 'far' : 'near';
+  const sides = [farther, closer].sort((a, b) => depth(a) - depth(b));
   const armWith = (side) => {
-    const fill = side === 'near' ? mint : far;
+    const fill = side === closer ? mint : far;
     const w = weightOf(side);
     // The fist sits between the dumbbell's plates: the far plate behind it, the near one in front (#355).
     return arm(side, fill) + (w ? dumbbell3d(rig, w.center, w.axis, { grip: `<g class="g-grip">${fist(side, fill)}</g>` }) : fist(side, fill));
+  };
+  // From a turned camera the flat cut-outs would be seen edge on, so the pelvis, torso and
+  // head are drawn as rounded solids along the spine instead (#317).
+  const solidBody = () => {
+    const at = (y) => S(v3.add(P.hip, v3.mul(u, y)));
+    const headC = S(v3.add(P.hip, v3.mul(u, 72)));
+    return [
+      shape(limbPath(at(-4), at(12), 12, 10, { bulgeL: 0.5, bulgeR: 0.5 }), mint),
+      shape(limbPath(at(10), at(30), 10, 10.5, { bulgeL: 0.6, bulgeR: 0.6 }), mint),
+      shape(limbPath(at(28), at(52), 12, 13, { bulgeL: 1, bulgeR: 1.2, at: 0.6 }), mint),
+      shape(limbPath(at(53), at(62), 4.5, 4), mint),
+      `<ellipse class="g-body" cx="${r1(headC[0])}" cy="${r1(headC[1])}" rx="9.5" ry="9.5" fill="${mint}" stroke="${C.edge}" stroke-width="1.3"/>`,
+    ];
   };
   const behind = sides.filter((sd) => depth(sd) < -6);
   const before = sides.filter((sd) => depth(sd) >= -6);
@@ -2001,28 +2203,42 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
     `<defs><linearGradient id="${id}-mint" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#b4ffdc"/><stop offset="0.45" stop-color="#6ef3b4"/><stop offset="1" stop-color="#2fd98a"/></linearGradient><linearGradient id="${id}-far" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#5fd6a0"/><stop offset="1" stop-color="#1e9a62"/></linearGradient></defs>`,
     `<ellipse class="g-ground" cx="${r1(shadowX(s))}" cy="${r1(rig.origin[1] + 1)}" rx="${rig.shadow}" ry="3" fill="${C.ground}"/>`,
     sideCable ? sideColumn() : '',
+    lowSide ? lowSideColumn() : '',
     crossover.length ? crossColumns() : '',
-    ...behind.map(armWith),
-    leg('far', far),
-    leg('near', mint),
+    bandPost(),
+    bandLines('back'),
+    pecFrame(),
+    seatParts3(),
+    ...behind.map((sd) => pecLever(sd) + armWith(sd)),
+    leg(farther, far),
+    leg(closer, mint),
+    ...(YAW ? solidBody() : [
     // Pelvis, waist and chest in the frontal plane, with mannequin seams.
     shape(outline([[-13, -7], [-14, 3], [-10, 10], [10, 10], [14, 3], [13, -7], [6, -10], [-6, -10]]), mint),
     shape(outline([[-10, 11], [-11, 21], [-9, 28], [9, 28], [11, 21], [10, 11]]), mint),
     shape(outline([[-11, 27], [-14, 37], [-17, 47], [-15, 53], [-6, 56], [6, 56], [15, 53], [17, 47], [14, 37], [11, 27]]), mint),
     shape(limbPath(body(0, 54), body(0, 62), 4.5, 4), mint),
     shape(smooth(Array.from({ length: 12 }, (_, k) => { const a = (k / 12) * Math.PI * 2; return body(Math.cos(a) * 8, 72 + Math.sin(a) * 10.5); })), mint),
+    ]),
     barParts(),
     // The hanging dumbbell is in front of the hips, under the hands that hold it.
     hang ? dumbbell3d(rig, hang.center, hang.axis, { half: 9, plate: 8 }) : '',
-    ...before.map(armWith),
+    chestPad(),
+    ...before.map((sd) => pecLever(sd) + armWith(sd)),
     // The cable crosses in front of the body to the near hand.
     sideCable ? sideLine() : '',
+    lowSide ? cableLine(CABLE_SIDE_LOW.pulley, lowSide.hand) : '',
     crossLines(),
+    bandLines('front'),
+    faceParts(),
     arrowDir ? arrowStraight(s[rig.arrowAt] || s.hip, arrowDir, arrowOf(rig, guide).dx) : '',
   ];
   const title = label ? `<title>${label.replace(/[<&]/g, '')}</title>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" class="guide-figure" viewBox="${vx} ${vy} ${vw} ${vh}" role="img"${label ? ` aria-label="${label.replace(/"/g, '&quot;')}"` : ''}>${title}${parts.join('')}</svg>`;
 }
+
+/** The crossover's columns stand behind a split stance (#317), level with the body otherwise. */
+const crossoverZ = (guide) => (guide && guide.stance === 'split' ? CROSSOVER.behind : 0);
 
 /**
  * Where the movement arrow sits beside the hand, and whether the framing makes room for
@@ -2032,6 +2248,8 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
 function arrowOf(rig, guide) {
   const eq = (guide && guide.equipment) || [];
   if (eq.includes('cable-crossover-v1')) return { dx: 18, fit: true };
+  // From the side-front the hands work across the picture; the arrow sits behind the back.
+  if (guide && TURNED[guide.camera]) return { dx: -26, fit: true };
   if (guide && guide.rig === 'seated-bench-v1' && (guide.rest === 'thighs' || eq.includes('curl-machine-v1'))) return { dx: rig.arrowDx ?? 20, fit: true };
   return { dx: rig.arrowDx ?? 20, fit: !!rig.arrowFit };
 }
@@ -2063,6 +2281,9 @@ function blend(rig, a, b, t) {
  * Also used by the checks to prove that weights follow the hands.
  */
 export function checkLoop(guide, steps = 10, measuring = false) {
+  return viewOf(guide, () => checkLoopIn(guide, steps, measuring));
+}
+function checkLoopIn(guide, steps, measuring) {
   const rig = RIGS3D[guide.rig];
   const S = project(rig);
   const [vx, vy, vw, vh] = measuring ? [-1e6, -1e6, 2e6, 2e6] : viewBoxOf(rig, guide);
@@ -2102,7 +2323,13 @@ export function checkLoop(guide, steps = 10, measuring = false) {
         pts.push([S([M.pulley[0], M.pulley[1], 0]), 8], [S([92, 0, 10]), 1], [S([78, 206, 4]), 1], [S([M.pulley[0] + 6, 80, 6]), 1]);
       }
       if (guide.rig === 'grounded-side-v1') for (const c of groundedFixtureCorners(rig, guide)) pts.push([c, 1]);
-      if ((guide.equipment || []).includes('cable-crossover-v1')) for (const x of [-CROSSOVER.x - 5, CROSSOVER.x + 5]) pts.push([S([x, 0, -8]), 1], [S([x, CROSSOVER.top, 8]), 1], [S([x, 0, 8]), 1], [S([x, CROSSOVER.top, -8]), 1]);
+      const geq = guide.equipment || [];
+      if (geq.includes('cable-crossover-v1') || geq.includes('cable-crossover-low-v1')) { const z = crossoverZ(guide); for (const x of [-CROSSOVER.x - 5, CROSSOVER.x + 5]) pts.push([S([x, 0, z - 8]), 1], [S([x, CROSSOVER.top, z + 8]), 1], [S([x, 0, z + 8]), 1], [S([x, CROSSOVER.top, z - 8]), 1]); }
+      if (geq.includes('cable-side-low-v1')) pts.push([S([CABLE_SIDE_LOW.x, 0, -8]), 1], [S([CABLE_SIDE_LOW.x + 10, CABLE_SIDE_LOW.top, 8]), 1], [S([CABLE_SIDE_LOW.x + 10, 0, 8]), 1]);
+      if (geq.includes('cable-face-v1')) pts.push([S([0, 0, CABLE_FACE[2] + 4]), 3], [S(v3.add(CABLE_FACE, [0, 12, 4])), 6]);
+      if (geq.includes('band-behind-v1')) pts.push([S(v3.add(BAND_BEHIND, [-4, 10, -4])), 1], [S([BAND_BEHIND[0] + 4, 0, BAND_BEHIND[2] + 4]), 1]);
+      if (geq.includes('pec-deck-v1') || geq.includes('pec-deck-reverse-v1')) pts.push([S([-30, PEC_DECK.top, -20]), 1], [S([30, PEC_DECK.top, -12]), 1]);
+      if (guide.rig === 'standing-front-v1' && guide.stance === 'seated') { const z0 = geq.includes("flat-bench-v1") ? -50 : FRONT_SEAT.seat.z[0]; for (const x of FRONT_SEAT.seat.x) for (const z of [z0, FRONT_SEAT.seat.z[1]]) pts.push([S([x, FRONT_SEAT.top, z]), 1], [S([x, 0, z]), 1]); }
       if ((guide.equipment || []).includes('cable-side-v1')) pts.push([S([CABLE_SIDE.x, 0, -8]), 1], [S([CABLE_SIDE.x + 10, CABLE_SIDE.top, 8]), 1], [S([CABLE_SIDE.x + 10, 0, 8]), 1]);
       if (FRONT_CABLE_IDS.some((e) => (guide.equipment || []).includes(e))) {
         const a = cableHighAnchor(rig, guide);

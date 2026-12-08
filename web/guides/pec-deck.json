@@ -1,0 +1,104 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "pec-deck",
+  "title": "Pec deck fly",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "seated",
+  "equipment": [
+    "pec-deck-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Sit with your back on the pad and your hands level with your chest, arms open.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": -5,
+        "far_flex": -5,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "squeeze",
+      "label": "Squeeze",
+      "description": "Bring the handles together by squeezing your chest.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 50,
+        "far_flex": 50,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "together",
+      "label": "Together",
+      "description": "Handles together in front of your chest, shoulders back.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 92,
+        "far_flex": 92,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Open",
+      "description": "Open until you feel a stretch.",
+      "joints": {
+        "near_abduct": 85,
+        "far_abduct": 85,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_rotate": 0,
+        "far_rotate": 0,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated with knees apart and back on the pad; handles start level with the chest and meet in front of it, each handle staying on its lever path around a vertical axle.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.healthline.com/health/fitness/pec-deck",
+      "https://www.exercise.com/exercises/machine-fly/"
+    ],
+    "limitations": [
+      "The machine is simplified to a frame, back pad, two levers and handles; seat height and lever style vary between gyms."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

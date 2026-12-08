@@ -1,0 +1,105 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "band-fly",
+  "title": "Band fly",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "split",
+  "equipment": [
+    "band-behind-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Anchor the band behind you at chest height and step forward until it is taut, arms open with a slight bend.",
+      "hold_ms": 700,
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": -5,
+        "far_flex": -5,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Bring your hands together in front of your chest.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 50,
+        "far_flex": 50,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "together",
+      "label": "Together",
+      "description": "Hands meet in front of your chest.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 92,
+        "far_flex": 92,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Open slowly",
+      "description": "Open your arms slowly again.",
+      "joints": {
+        "stride": 30,
+        "torso": 8,
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_flex": 45,
+        "far_flex": 45,
+        "near_elbow": 18,
+        "far_elbow": 18
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Band anchored behind at chest height; split stance, arms open with a slight bend and hands meet in front of the chest; the band runs from the anchor past the body to each hand.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/resistance-band-chest-fly",
+      "https://www.healthline.com/health/fitness/resistance-band-chest-workout"
+    ],
+    "limitations": [
+      "The band is partly hidden behind the body and arms in the front view.",
+      "Front view: the split stance shows as feet a little apart rather than one foot forward."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
