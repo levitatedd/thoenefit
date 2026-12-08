@@ -75,7 +75,9 @@
           "band-high-v1",
           "cable-low-front-v1",
           "band-floor-v1",
-          "single-handle-v1"
+          "single-handle-v1",
+          "cable-mid-v1",
+          "band-mid-v1"
         ],
         "joints": {
           "shin": [
@@ -355,6 +357,9 @@
         "camera": "side",
         "equipment": [
           "lat-pulldown-v1",
+          "single-handle-v1",
+          "row-machine-v1",
+          "lever-row-v1",
           "seated-row-v1",
           "chest-press-v1",
           "lever-chest-press-v1",
@@ -449,6 +454,7 @@
           "cable-side-v1",
           "cable-crossover-v1",
           "cable-crossover-low-v1",
+          "cable-crossover-high-v1",
           "cable-side-low-v1",
           "band-floor-v1",
           "band-behind-v1",
@@ -583,7 +589,8 @@
         "sample": "web/guides/assisted-dip.json",
         "camera": "side",
         "equipment": [
-          "assisted-dip-v1"
+          "assisted-dip-v1",
+          "assisted-pullup-v1"
         ],
         "joints": {
           "torso": [

@@ -40,6 +40,16 @@
         "https://fitbod.me/exercises/assisted-dip"
       ]
     },
+    "assisted-pull-up": {
+      "revision": "4e39faaa3cf2",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.puregym.com/exercises/back/pull-up/assisted-pull-ups/",
+        "https://weighttraining.guide/exercises/assisted-pull-up"
+      ]
+    },
     "back-squat": {
       "revision": "b05b98b18180",
       "validated": "2026-12-08",
@@ -89,6 +99,16 @@
         "https://www.muscleandstrength.com/exercises/band-pull-apart"
       ]
     },
+    "band-pulldown": {
+      "revision": "e26e87429608",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.puregym.com/exercises/back/lat-exercises/kneeling-lat-pulldown/",
+        "https://torokhtiy.com/blogs/guides/resistance-band-lat-pull-down"
+      ]
+    },
     "band-pushdown": {
       "revision": "9653e1b9bcfc",
       "validated": "2026-12-08",
@@ -97,6 +117,26 @@
       "references": [
         "https://us.humankinetics.com/blogs/excerpt/band-triceps-pushdown",
         "https://fitnessvolt.com/band-pushdown/"
+      ]
+    },
+    "band-row": {
+      "revision": "e7674bb97a63",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.healthline.com/health/resistance-band-row-exercise",
+        "https://torokhtiy.com/blogs/guides/resistance-band-rows"
+      ]
+    },
+    "band-straight-arm-pulldown": {
+      "revision": "0a25a863494a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.hingehealth.com/resources/articles/straight-arm-pulldown",
+        "https://www.trainwell.net/exercises/band-straight-arm-pulldown"
       ]
     },
     "barbell-bench-press": {
@@ -248,6 +288,16 @@
         "https://www.strengthlog.com/bulgarian-split-squat/"
       ]
     },
+    "cable-crossover-pulldown": {
+      "revision": "500798aadac8",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://fitbod.me/exercises/cable-crossover-lat-pulldown",
+        "https://fitwill.app/exercise/0153/cable-cross-over-lateral-pulldown/"
+      ]
+    },
     "cable-curl": {
       "revision": "61e7fe594b5f",
       "validated": "2026-12-08",
@@ -337,6 +387,16 @@
         "https://learn.athleanx.com/articles/best-tricep-cable-exercises"
       ]
     },
+    "cable-straight-arm-pulldown": {
+      "revision": "4f3568fcd89d",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/straight-arm-pulldown",
+        "https://exrx.net/WeightExercises/LatissimusDorsi/CBBentoverPullover"
+      ]
+    },
     "chest-supported-row": {
       "revision": "83192be25718",
       "validated": "2026-12-08",
@@ -363,6 +423,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
         "https://www.muscleandstrength.com/exercises/close-grip-ez-bar-curl.html"
+      ]
+    },
+    "close-grip-v-bar-pulldown": {
+      "revision": "153753b3763a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/v-bar-pulldown",
+        "https://www.puregym.com/exercises/back/lat-exercises/close-grip-lat-pulldown/"
       ]
     },
     "concentration-curl": {
@@ -719,6 +789,16 @@
         "https://lifefitness.com/en-gb/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-incline-press"
       ]
     },
+    "hammer-strength-iso-row": {
+      "revision": "d4c501dbd36f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://lifefitness.com/en-us/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-row",
+        "https://fitbod.me/exercises/hammerstrength-iso-row"
+      ]
+    },
     "hammer-strength-shoulder-press": {
       "revision": "7d5d3692ed2a",
       "validated": "2026-12-08",
@@ -912,6 +992,16 @@
         "https://www.exercise.com/exercises/machine-preacher-curl/"
       ]
     },
+    "machine-row": {
+      "revision": "878c22fb39c6",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://legionathletics.com/seated-machine-row/",
+        "https://gravitus.com/guides/exercises/machine-seated-row"
+      ]
+    },
     "machine-shoulder-press": {
       "revision": "82ec12ec15e1",
       "validated": "2026-12-08",
@@ -1095,6 +1185,16 @@
         "https://www.muscleandstrength.com/exercises/reverse-grip-tricep-extension.html"
       ]
     },
+    "reverse-grip-pulldown": {
+      "revision": "cc3df94e8f33",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.puregym.com/exercises/back/lat-exercises/reverse-grip-lat-pulldown/",
+        "https://barbend.com/reverse-grip-lat-pulldown/"
+      ]
+    },
     "reverse-pec-deck": {
       "revision": "6c6cde50aee0",
       "validated": "2026-12-08",
@@ -1170,6 +1270,16 @@
         "https://www.exercise.com/exercises/seated-bent-over-rear-delt-raise/"
       ]
     },
+    "shotgun-row": {
+      "revision": "afaf406d3f45",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/shotgun-row",
+        "https://fitbod.me/exercises/shotgun-row"
+      ]
+    },
     "single-arm-cable-curl": {
       "revision": "05daa92fb0b8",
       "validated": "2026-12-08",
@@ -1207,6 +1317,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
+      ]
+    },
+    "single-arm-lat-pulldown": {
+      "revision": "a13a50063f3e",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://barbend.com/single-arm-lat-pulldown/",
+        "https://www.puregym.com/exercises/back/lat-exercises/single-arm-lat-pulldown/"
       ]
     },
     "single-arm-overhead-dumbbell-extension": {
@@ -1338,6 +1458,16 @@
         "https://fitnessvolt.com/smith-machine-squat/"
       ]
     },
+    "standing-cable-row": {
+      "revision": "88fe9369c844",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.exercise.com/exercises/one-arm-standing-cable-row/",
+        "https://livestrong.com/article/13769118-standing-cable-row"
+      ]
+    },
     "standing-dumbbell-press": {
       "revision": "e569cb8083e4",
       "validated": "2026-12-08",
@@ -1393,6 +1523,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.majorfitness.com/blogs/training-tips/barbell-curl"
+      ]
+    },
+    "wide-grip-lat-pulldown": {
+      "revision": "f96d6d78c76d",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.puregym.com/exercises/back/lat-exercises/wide-grip-lat-pulldown/",
+        "https://barbend.com/lat-pulldown/"
       ]
     },
     "zottman-curl": {

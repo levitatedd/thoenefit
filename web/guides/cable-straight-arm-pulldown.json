@@ -1,0 +1,91 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-straight-arm-pulldown",
+  "title": "Cable straight-arm pulldown",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-high-v1"
+  ],
+  "grip": {
+    "width": "shoulder",
+    "palms": "down"
+  },
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Set up",
+      "description": "Face the high pulley, hinge slightly and hold the bar at eye level with straight arms.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 80,
+        "elbow": 10
+      },
+      "arrow": null
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Pull with your lats and sweep the bar down in an arc, arms straight.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 42,
+        "elbow": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "thighs",
+      "label": "Thighs",
+      "description": "Bring the bar to your thighs without bending your elbows.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 4,
+        "elbow": 10
+      },
+      "arrow": null
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "description": "Let the bar rise slowly back to eye level.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 42,
+        "elbow": 10
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Facing a high pulley with a slight hinge; the bar sweeps from eye level to the thighs in an arc with the elbows fixed nearly straight, then rises slowly.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.bodybuilding.com/exercises/straight-arm-pulldown",
+      "https://exrx.net/WeightExercises/LatissimusDorsi/CBBentoverPullover"
+    ],
+    "limitations": [
+      "The pulley stands ahead of the hands' furthest point so the bar never meets the column."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

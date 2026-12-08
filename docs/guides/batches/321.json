@@ -1,0 +1,20 @@
+{
+  "batch": "#321",
+  "slugs": [
+    "assisted-pull-up",
+    "band-pulldown",
+    "standing-cable-row",
+    "band-row",
+    "shotgun-row",
+    "close-grip-v-bar-pulldown",
+    "wide-grip-lat-pulldown",
+    "single-arm-lat-pulldown",
+    "machine-row",
+    "cable-straight-arm-pulldown",
+    "reverse-grip-pulldown",
+    "band-straight-arm-pulldown",
+    "cable-crossover-pulldown",
+    "hammer-strength-iso-row"
+  ],
+  "blocked": {}
+}

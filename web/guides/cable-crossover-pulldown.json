@@ -1,0 +1,97 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-crossover-pulldown",
+  "title": "Cable crossover pulldown",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "kneel",
+  "cables": "crossed",
+  "equipment": [
+    "cable-crossover-high-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Kneel between the high pulleys, each hand holding the opposite handle, arms reaching up.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": 150,
+        "far_abduct": 150,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_rotate": 90,
+        "far_rotate": 90
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Pull your elbows down and out along the crossed cables.",
+      "joints": {
+        "near_abduct": 95,
+        "far_abduct": 95,
+        "near_elbow": 60,
+        "far_elbow": 60,
+        "near_rotate": 90,
+        "far_rotate": 90
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "ribs",
+      "label": "Ribs",
+      "description": "Elbows down beside your ribs.",
+      "joints": {
+        "near_abduct": 24,
+        "far_abduct": 24,
+        "near_elbow": 140,
+        "far_elbow": 140,
+        "near_rotate": 90,
+        "far_rotate": 90
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Slowly reach upward along the cable paths.",
+      "joints": {
+        "near_abduct": 95,
+        "far_abduct": 95,
+        "near_elbow": 60,
+        "far_elbow": 60,
+        "near_rotate": 90,
+        "far_rotate": 90
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Kneeling between two high pulleys, each hand holding the opposite handle so the cables cross overhead; elbows pull down and out to beside the ribs, hands finishing near the shoulders, then reach up again.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/cable-crossover-lat-pulldown",
+      "https://fitwill.app/exercise/0153/cable-cross-over-lateral-pulldown/"
+    ],
+    "limitations": [
+      "Seen from the front, the shins and feet run back behind the knees and are mostly hidden."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
