@@ -1,0 +1,68 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "leg-press-calf-raise",
+  "title": "Leg press calf raise",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "leg-press-45-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Knees nearly straight, balls of the feet on the platform edge, heels lowered.",
+      "joints": {
+        "knee": 10,
+        "heel": -14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Press the platform away with the balls of your feet.",
+      "joints": {
+        "knee": 10,
+        "heel": 30
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower your heels slowly, feet secure, knees still.",
+      "joints": {
+        "knee": 10,
+        "heel": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared foot placement, knee bend and safety stops with the catalog cue and references.",
+      "Checked only the ankles move: the hips and knees stay still while the sled moves."
+    ],
+    "references": [
+      "https://www.strengthlog.com/calf-raise-in-leg-press/",
+      "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
+    ],
+    "limitations": [
+      "Shown on the 45-degree plate-loaded press with its stops."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

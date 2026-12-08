@@ -39,6 +39,7 @@ becomes available to guides. Claude does both (#305).
 | `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` a pressing machine (#318) or a row machine (#321) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
+| `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -435,6 +436,37 @@ Paired dumbbells on `grounded-side-v1` and `seated-bench-v1` take
 hammer grip) or `"across"` (the usual palms-up handle). One dumbbell uses `supination`
 instead. A waiter curl is the standing two-hand upright hold (`dumbbell-goblet-v1`)
 curled from the thighs: sample `waiter-curl`.
+
+### `legs-side-v1`
+
+Leg machines and calf raises (#325), seen from the side, facing right (lying face
+down, head to the right). The machine fixes the hips, the line of the torso and where
+the hands go; the pose moves only the knee or the ankle. A separate rig, so adding it
+changed no other guide's drawing.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `knee` | knee bend, 0 straight; the shin turns clockwise from the thigh, sitting or lying | 0 to 130 | 0 |
+| `heel` | how far the heel rises about the ball of the foot; negative drops it into a stretch | -30 to 45 | 0 |
+
+| equipment | kind | what moves |
+| --- | --- | --- |
+| `leg-press-v1` | press | Seated leg press: back pad reclined 28°, an upright footplate on a floor rail, weight stack behind the seat. The knee bend sets the hip-to-ankle distance; the plate follows the soles. |
+| `leg-press-45-v1` | press | Plate-loaded sled on a 45° rail, seat reclined 62°, plates on the sled, safety stops fixed on the rail at the deepest usable bend. With `heel` (leg press calf raise) the knees stay put and the balls of the feet push the plate. |
+| `hack-squat-v1` | hack | Feet fixed on the platform; the hips slide along the carriage's rail (32° back from vertical) to wherever the knee bend puts them; back pad and shoulder pads ride with the body; hands on the handles. |
+| `leg-curl-v1` | knee | Seated: thigh pad over the knees, back pad, the roller behind the heels on a lever from the knee pivot. |
+| `lying-leg-curl-v1` | knee | Face down on the pad, knees just past its end at the pivot, roller behind the heels, hands on the handles under the front. |
+| `band-leg-curl-v1` | knee | Face down on the floor, propped on the forearms; a band from a low anchor behind the feet round the ankles; feet pointed so the toes stay off the floor. |
+| `leg-extension-v1` | knee | Seated with a back pad and stack; the roller on the front of the shins above the ankles. |
+| `bench-leg-extension-v1` | knee | Home gym: sitting at the end of a bench, hands on the bench behind; same roller. |
+| `calf-machine-v1` | calf | Standing calf machine: balls of the feet on the block's edge, shoulder pads on a carriage from the frame, hands on handles. The body rises with the ankles. |
+| `seated-calf-v1` | calf | Seated calf machine: footplate under the balls of the feet, the pad on the lower thighs rising with the knees, hands on the pad. |
+| `calf-block-v1` | calf | A step under the balls of the feet. Standing, with `dumbbell-pair-v1` or nothing; seated on `flat-bench-v1`, with `dumbbell-pair-v1` resting across the knees, or `dumbbell-v1` for the single-leg version (near foot on the step, far foot flat on the floor). |
+
+Contacts: the soles on the footplate or platform, the roller on the shins, the ball
+of each working foot on its edge, the hands on their handles, pad or bench; on the
+floor, the knees, forearms and toes stay out of it. Feet are drawn together from the
+side; stance width is in the written cue.
 
 ### `seated-side-v1`
 

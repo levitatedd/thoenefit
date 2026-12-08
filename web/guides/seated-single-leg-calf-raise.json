@@ -1,0 +1,67 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-single-leg-calf-raise",
+  "title": "Seated single-leg calf raise",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "flat-bench-v1",
+    "calf-block-v1",
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "One foot on a step, a dumbbell on that knee, heel lowered.",
+      "joints": {
+        "heel": -14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Rise as high as you can.",
+      "joints": {
+        "heel": 30
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower into a stretch. Switch legs after the set.",
+      "joints": {
+        "heel": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared one-leg setup and range with the catalog cue and references.",
+      "Checked only the near leg moves; the other foot stays flat on the floor."
+    ],
+    "references": [
+      "https://www.bodybuilding.com/exercises/dumbbell-seated-one-leg-calf-raise",
+      "https://www.muscleandstrength.com/exercises/one-leg-seated-calf-raise.html"
+    ],
+    "limitations": [
+      "Shown with the near leg working; the other side is the mirror."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

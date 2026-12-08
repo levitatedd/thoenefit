@@ -621,6 +621,46 @@
           "hip": 0,
           "knee": 0
         }
+      },
+      "legs-side-v1": {
+        "use": "Leg machines and calf raises (#325): leg presses, hack squat, seated, lying and band leg curls, leg extensions, standing and seated calf raises. The machine fixes the hips and torso; knee bends the knee, heel raises the heel about the ball of the foot.",
+        "sample": "web/guides/leg-press.json",
+        "camera": "side",
+        "equipment": [
+          "leg-press-v1",
+          "leg-press-45-v1",
+          "hack-squat-v1",
+          "leg-curl-v1",
+          "lying-leg-curl-v1",
+          "band-leg-curl-v1",
+          "leg-extension-v1",
+          "bench-leg-extension-v1",
+          "calf-machine-v1",
+          "seated-calf-v1",
+          "calf-block-v1",
+          "flat-bench-v1",
+          "dumbbell-pair-v1",
+          "dumbbell-v1"
+        ],
+        "joints": {
+          "knee": [
+            0,
+            130
+          ],
+          "heel": [
+            -30,
+            45
+          ]
+        },
+        "defaults": {
+          "knee": 0,
+          "heel": 0
+        },
+        "samples": [
+          "web/guides/leg-press.json",
+          "web/guides/leg-curl.json",
+          "web/guides/machine-calf-raise.json"
+        ]
       }
     },
     "check": [

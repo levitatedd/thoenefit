@@ -89,6 +89,16 @@
         "https://www.exercise.com/exercises/resistance-band-lateral-raise"
       ]
     },
+    "band-leg-curl": {
+      "revision": "5e706d7b2e8b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://acefitness.org/resources/everyone/exercise-library/131/prone-lying-hamstrings-curl",
+        "https://www.puregym.com/exercises/legs/hamstring-exercises/hamstring-curls/banded-hamstring-curl/"
+      ]
+    },
     "band-pull-apart": {
       "revision": "ed3a21ef9c56",
       "validated": "2026-12-08",
@@ -397,6 +407,16 @@
         "https://exrx.net/WeightExercises/LatissimusDorsi/CBBentoverPullover"
       ]
     },
+    "calf-raise": {
+      "revision": "c3a2a076176c",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/standing-machine-calf-raise",
+        "https://sweat.com/exercises/standing-calf-raises"
+      ]
+    },
     "chest-supported-row": {
       "revision": "83192be25718",
       "validated": "2026-12-08",
@@ -488,6 +508,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/"
+      ]
+    },
+    "dumbbell-calf-raise": {
+      "revision": "4cc943e311d5",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://sweat.com/exercises/standing-dumbbell-calf-raise",
+        "https://www.bodybuilding.com/exercises/standing-dumbbell-calf-raise"
       ]
     },
     "dumbbell-curl": {
@@ -749,6 +779,16 @@
         "https://www.nasm.org/resource-center/exercise-library/goblet-squat"
       ]
     },
+    "hack-squat": {
+      "revision": "b5bbdc9d2da0",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://barbend.com/hack-squat",
+        "https://www.healthline.com/health/fitness-exercise/hack-squat"
+      ]
+    },
     "hammer-curl": {
       "revision": "b3d0e074fd68",
       "validated": "2026-12-08",
@@ -816,6 +856,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://bretcontreras.com/how-to-hip-thrust/"
+      ]
+    },
+    "home-gym-leg-extension": {
+      "revision": "61244a0e0a55",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.topendsports.com/fitness/strength/seated-leg-extension.htm",
+        "https://www.bowflex.com/blog/how-to-do-a-proper-leg-extension.html"
       ]
     },
     "home-gym-rope-pushdown": {
@@ -952,6 +1002,46 @@
         "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/"
       ]
     },
+    "leg-curl": {
+      "revision": "f1c2af7c9e11",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl",
+        "https://www.muscleandstrength.com/exercises/seated-leg-curl"
+      ]
+    },
+    "leg-extension": {
+      "revision": "ff0a5d471c7f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.topendsports.com/fitness/strength/seated-leg-extension.htm",
+        "https://livestrong.com/article/13777315-leg-extensions-exercise-guide"
+      ]
+    },
+    "leg-press": {
+      "revision": "fa60effafbb2",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.strengthlog.com/leg-press",
+        "https://www.nasm.org/resource-center/exercise-library/leg-press"
+      ]
+    },
+    "leg-press-calf-raise": {
+      "revision": "0188fe52a65b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.strengthlog.com/calf-raise-in-leg-press/",
+        "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
+      ]
+    },
     "low-to-high-cable-fly": {
       "revision": "6b78003e859a",
       "validated": "2026-12-08",
@@ -962,6 +1052,16 @@
         "https://www.muscleandstrength.com/node/3815"
       ]
     },
+    "lying-leg-curl": {
+      "revision": "b229c6d2f740",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.strengthlog.com/lying-leg-curl/",
+        "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl"
+      ]
+    },
     "machine-biceps-curl": {
       "revision": "2955187c084f",
       "validated": "2026-12-08",
@@ -970,6 +1070,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/184/seated-biceps-curl/",
         "https://www.jefit.com/exercises/278/bicep-curl-machine"
+      ]
+    },
+    "machine-calf-raise": {
+      "revision": "6d039adcf956",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/standing-machine-calf-raise",
+        "https://www.bodybuilding.com/exercises/standing-calf-raises"
       ]
     },
     "machine-chest-press": {
@@ -1138,6 +1248,16 @@
         "https://www.catalystathletics.com/exercise/867/Pendlay-Row/"
       ]
     },
+    "plate-loaded-leg-press": {
+      "revision": "efde67a215bd",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.skelcore.com/guides/45-degree-leg-press-mastering-form-angles",
+        "https://www.strengthlog.com/leg-press"
+      ]
+    },
     "reverse-dumbbell-curl": {
       "revision": "893eda7d0d3a",
       "validated": "2026-12-08",
@@ -1242,6 +1362,26 @@
         "https://www.acefitness.org/resources/everyone/exercise-library/48/seated-row/"
       ]
     },
+    "seated-calf-raise": {
+      "revision": "6439ba5c67e0",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/seated-calf-raise",
+        "https://legionathletics.com/seated-calf-raise"
+      ]
+    },
+    "seated-dumbbell-calf-raise": {
+      "revision": "ab00087d2e06",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html",
+        "https://betterme.world/articles/seated-calf-raise-dumbbell/"
+      ]
+    },
     "seated-dumbbell-curl": {
       "revision": "567752f42175",
       "validated": "2026-12-08",
@@ -1268,6 +1408,16 @@
       "references": [
         "https://www.bodybuilding.com/exercises/seated-bent-over-rear-delt-raise",
         "https://www.exercise.com/exercises/seated-bent-over-rear-delt-raise/"
+      ]
+    },
+    "seated-single-leg-calf-raise": {
+      "revision": "9265d9128f4b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose and in-between frames (anatomy, contacts, machine geometry, range of motion, transitions); captions match the catalog cue; exercise-specific references checked; format, contact and loop checks pass.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/dumbbell-seated-one-leg-calf-raise",
+        "https://www.muscleandstrength.com/exercises/one-leg-seated-calf-raise.html"
       ]
     },
     "shotgun-row": {
