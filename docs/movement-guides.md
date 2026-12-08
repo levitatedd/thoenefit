@@ -151,6 +151,19 @@ A forward lunge moves the near foot (`front`); a reverse lunge moves the far foo
 Samples: `dumbbell-reverse-lunge`, `dumbbell-lunge`, `bulgarian-split-squat`,
 `dumbbell-step-up`, `smith-machine-split-squat`.
 
+#### Cables and bands in front (#323)
+
+- `cable-high-v1` stands a cable column just ahead of the first pose's hands, its pulley
+  overhead; `band-high-v1` is the same with a band from a post. Without a `grip` the
+  hands hold a rope together and `spread` (0 to 1) parts its ends; with a `grip` (width
+  and palms, as for a barbell) they hold a short straight bar.
+- Guides whose arms go past 120 degrees of `shoulder` (overhead extensions) are framed
+  to fit.
+- On `standing-front-v1`, `cable-side-v1` hangs a single handle in the near hand from a
+  high pulley off the far side, so the cable crosses in front of the body; the far arm
+  hangs relaxed. Samples: `single-arm-cable-side-extension`,
+  `cable-lateral-triceps-extension`.
+
 #### Rows, shrugs and machines on the standing rig (#319)
 
 - `torso` goes to 90 (back parallel to the floor) and `shoulder` to -180 to 180, so a
