@@ -93,6 +93,19 @@
     "seated-back-extension-machine": "f7a37f632b18f62062f202eff6014e6eab0b6a576d610088335d69b53ded43de",
     "romanian-deadlift": "38d56f9551fc4c0d74a45dfebe7cde15dea40035b8272fca49a86b613c23b82f",
     "barbell-good-morning": "f28dec04389bd3c3aa90e1257d7f0371a4ac15f70b8c1909db85a84d42ccf829",
-    "stiff-legged-good-morning": "bce8ba4a259c26a73b26d506c3104d377668a37c28c3e57b0435d679bca555e3"
+    "stiff-legged-good-morning": "bce8ba4a259c26a73b26d506c3104d377668a37c28c3e57b0435d679bca555e3",
+    "front-squat": "ef7cc784e87be8a8b00901d3397824d5e6f4f87a18febc08555e25395a8b506b",
+    "kettlebell-goblet-squat": "a66abff2c981c6f6441b75c33d70679f686d9a91dfdecc592f0fb6051650a9f6",
+    "smith-squat": "70d8f97737f3c5d60370be3bf96ff2d267c0f65c1eeb2dfd7656066f28f368ac",
+    "dumbbell-reverse-lunge": "fd478819153055b0a178f065fb46d5f3260ccdc454bbc2c50e037ef5ff03c5b4",
+    "bulgarian-split-squat": "5bffa9426de635b522f89b188aa813f41c36419c8aa9baef9542e0b40abb7c2e",
+    "barbell-lunge": "bb4c31e4cc8abd81e30b744985b6f239571ab2d3ca7cc776cc7258c12ed58f0f",
+    "dumbbell-step-up": "b6f7604d2db1da6e344a0e9afd98101846b324ee20d9193528c4f0f81415a932",
+    "dumbbell-lunge": "afe629aaecdfeffa81b2b73cfb4c4f3b1c62373c7d6638bdfb7863218b0983c6",
+    "dumbbell-sumo-squat": "50db87734395d8304df19f6e024be0e6375cfba6082dfa88238a4cf26e4b4e88",
+    "dumbbell-squat": "95aa6fddf7afe8727a624c24c73ef0ae9b9423001bc9cb90d03b00d7774a7d26",
+    "smith-machine-split-squat": "b03cc14fbe996639e7009ee3cf113c711f000bc695c8b83338f2e46f0daabaf9",
+    "barbell-forward-lunge": "7a5b9398712687170795cab42f39fa80205e33263124e9fb04c5f1048cfc1d58",
+    "single-arm-overhead-kettlebell-squat": "a882ef4b63df65e43e37be762dfcad4626670659ccbc6dabd968a45be6342d19"
   }
 }

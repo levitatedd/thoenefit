@@ -1,0 +1,111 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-step-up",
+  "title": "Dumbbell step-up",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [
+    "dumbbell-v1",
+    "step-box-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "plant",
+      "label": "Foot up",
+      "description": "Hold a dumbbell at your side and plant your whole front foot on the step.",
+      "hold_ms": 700,
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "drop": 4,
+        "hipx": 2,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 4,
+        "back": -8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "drive",
+      "label": "Stand up",
+      "description": "Stand up using the top leg, without pushing off the floor.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 8,
+        "rearLift": 8,
+        "toes": 20,
+        "drop": -11,
+        "hipx": 18,
+        "torso": 12,
+        "shoulder": -12,
+        "elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stand tall on the step.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 28,
+        "rearLift": 36,
+        "drop": -34,
+        "hipx": 30,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Step the back foot down and lower yourself slowly.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 6,
+        "rearLift": 10,
+        "toes": 25,
+        "drop": -14,
+        "hipx": 16,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Whole front foot planted on a box; the body rises over the top leg while the trailing foot leaves the floor without pushing, both feet meet on top, then the trailing foot steps down under control.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/hip-exercises/",
+      "https://www.strengthlog.com/strength-training-exercises-at-home/"
+    ],
+    "limitations": [
+      "One side is shown; count reps per side.",
+      "The free arm hangs relaxed."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -32,7 +32,7 @@ export const RIGS = {
  * Equipment a guide can list. Each draws itself from the pose: held weights at
  * their hands, benches under the body. Which rigs support each is in RIGS3D.
  */
-export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1'];
+export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1'];
 
 const rad = (d) => (d * Math.PI) / 180;
 const down = (a, l) => [Math.sin(rad(a)) * l, Math.cos(rad(a)) * l];
@@ -274,8 +274,11 @@ export function problems(guide, { slugs = null } = {}) {
     if ((guide.equipment || []).filter((e) => ['barbell-v1', 'dumbbell-v1'].includes(e)).length !== 1) out.push('hold exactly one load on the hips: barbell-v1 or dumbbell-v1');
   }
   if (guide.rig === 'standing-front-v1') {
-    const loads = (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1'].includes(e));
-    if (loads.length !== 1) out.push('hold exactly one load: dumbbell-v1, dumbbell-pair-v1 or barbell-v1');
+    const loads = (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1'].includes(e));
+    if (loads.length !== 1) out.push('hold exactly one load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or dumbbell-goblet-v1');
+    const wideOnly = ['width', 'turnout', 'drop'];
+    if (guide.stance !== 'wide' && (guide.poses || []).some((p) => p.joints && wideOnly.some((k) => k in p.joints))) out.push(`${wideOnly.join(', ')} need "stance": "wide"`);
+    if (guide.stance === 'wide' && (guide.poses || []).some((p) => p.joints && 'knee' in p.joints)) out.push('a wide stance places the hips with drop: knee is not used');
   }
   if (guide.rig === 'seated-bench-v1') {
     const seatSup = (guide.equipment || []).filter((e) => ['flat-bench-v1', 'incline-bench-v1', 'preacher-bench-v1', 'back-extension-v1'].includes(e));
@@ -289,7 +292,12 @@ export function problems(guide, { slugs = null } = {}) {
   }
   if (guide.rig === 'supine-bench-v1' && ['dumbbell-v1', 'dumbbell-pair-v1'].every((e) => (guide.equipment || []).includes(e))) out.push('use one dumbbell (dumbbell-v1) or a pair (dumbbell-pair-v1), not both');
   if (guide.rig === 'supine-bench-v1' && (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'dumbbell-goblet-v1', 'ez-bar-v1'].includes(e)).length !== 1) out.push('hold exactly one load: dumbbell-v1, dumbbell-pair-v1, dumbbell-goblet-v1 or ez-bar-v1');
-  if ((guide.equipment || []).includes('smith-v1') && !(guide.equipment || []).includes('barbell-v1')) out.push('smith-v1 needs barbell-v1: the rails carry the bar');
+  if (guide.stance !== undefined && !((guide.rig === 'grounded-side-v1' && guide.stance === 'split') || (guide.rig === 'standing-front-v1' && guide.stance === 'wide'))) out.push('stance can be "split" on the grounded-side-v1 rig or "wide" on the standing-front-v1 rig');
+  const splitOnly = ['front', 'back', 'lift', 'rearLift', 'toes', 'laces', 'drop', 'hipx'];
+  if (guide.rig === 'grounded-side-v1' && guide.stance === 'split' && (guide.poses || []).some((p) => p.joints && ['shin', 'knee', 'stagger'].some((k) => k in p.joints))) out.push('a split stance places the feet and hips (front, back, drop, hipx): shin, knee and stagger are not used');
+  if (guide.rig === 'grounded-side-v1' && guide.stance !== 'split' && (guide.poses || []).some((p) => p.joints && splitOnly.some((k) => k in p.joints))) out.push(`${splitOnly.join(', ')} need "stance": "split"`);
+  if (['step-box-v1', 'flat-bench-v1'].some((e) => (guide.equipment || []).includes(e)) && guide.rig === 'grounded-side-v1' && guide.stance !== 'split') out.push('the step box and rear-foot bench need "stance": "split"');
+  if ((guide.equipment || []).includes('smith-v1') && !(guide.equipment || []).some((e) => e === 'barbell-v1' || e === 'barbell-back-v1')) out.push('smith-v1 needs barbell-v1 or barbell-back-v1: the rails carry the bar');
   if ((guide.equipment || []).includes('thigh-brace-v1') && !['dumbbell-v1', 'kettlebell-v1'].some((e) => (guide.equipment || []).includes(e))) out.push('thigh-brace-v1 braces the free hand: use it with one dumbbell or kettlebell');
   const dumbbellGrip = DUMBBELL_GRIPS[guide.rig] && (guide.equipment || []).some((e) => e === 'dumbbell-pair-v1' || e === 'dumbbell-v1') && !(guide.equipment || []).includes('barbell-v1');
   if (guide.grip !== undefined && dumbbellGrip) {
@@ -390,14 +398,22 @@ export const RIGS3D = {
     // runs on Smith machine rails (#319).
     // kettlebell-two-hand-v1: one bell swung in both hands; cable-low-v1: a rope from a
     // low pulley behind, between the legs (#326).
-    equipment: ['dumbbell-goblet-v1', 'dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'barbell-back-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'incline-bench-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1'],
+    // Split stance (#324): a guide with "stance": "split" places each foot instead of
+    // building up from planted ankles. front/back: where the near and far feet are;
+    // lift/rearLift: how high (a step box, a bench); toes: the rear heel lifted, the ball
+    // of the foot staying put; laces: the rear foot laid top-down on a bench; drop and
+    // hipx: where the hips are, below and ahead of standing. step-box-v1: a box under the
+    // near foot; flat-bench-v1: a bench under the rear foot. kettlebell-goblet-v1: one
+    // kettlebell held by the horns at the chest.
+    equipment: ['dumbbell-goblet-v1', 'dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'barbell-back-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'incline-bench-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'step-box-v1', 'flat-bench-v1', 'kettlebell-goblet-v1'],
     // Barbells and a dumbbell in each hand reach much further (overhead, the plates):
     // those guides are framed to fit their own whole loop instead.
     views: { 'barbell-v1': 'fit', 'barbell-back-v1': 'fit', 'dumbbell-pair-v1': 'fit', 'dumbbell-v1': 'fit', 'ez-bar-v1': 'fit', 'kettlebell-v1': 'fit', 'kettlebell-two-hand-v1': 'fit', 'cable-low-v1': 'fit' },
     // torso to 90 for rows with the back parallel to the floor; shrug lifts the shoulders;
     // stagger puts the far foot forward (#319).
-    limits: { shin: [-10, 45], knee: [0, 150], torso: [-10, 90], shoulder: [-180, 180], elbow: [0, 160], supination: [0, 1], shrug: [0, 6], stagger: [0, 30] },
-    defaults: { shin: 0, knee: 0, torso: 0, shoulder: 0, elbow: 0, supination: 0, shrug: 0, stagger: 0 },
+    limits: { shin: [-10, 45], knee: [0, 150], torso: [-10, 90], shoulder: [-180, 180], elbow: [0, 170], supination: [0, 1], shrug: [0, 6], stagger: [0, 30], front: [-20, 80], back: [-90, 40], lift: [0, 50], rearLift: [0, 50], toes: [0, 70], laces: [0, 1], drop: [-50, 50], hipx: [-50, 60] },
+    defaults: { shin: 0, knee: 0, torso: 0, shoulder: 0, elbow: 0, supination: 0, shrug: 0, stagger: 0, front: 0, back: 0, lift: 0, rearLift: 0, toes: 0, laces: 0, drop: 0, hipx: 0 },
+    fitWhen: ['front', 'back', 'lift', 'rearLift', 'hipx'],
     arrowAt: 'hip',
     arrowDx: -24, // behind the hips, clear of the thighs
     shadow: 40,
@@ -465,14 +481,16 @@ export const RIGS3D = {
     camera: 'front-three-quarter',
     viewBox: [40, 20, 170, 216],
     origin: [118, 224],
-    equipment: ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1'],
-    views: { 'dumbbell-v1': 'fit', 'dumbbell-pair-v1': 'fit', 'barbell-v1': 'fit' },
+    // "stance": "wide" (#324): width spreads the feet, turnout turns the toes out, drop
+    // lowers the hips. dumbbell-goblet-v1: one dumbbell hanging from both hands.
+    equipment: ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'dumbbell-goblet-v1'],
+    views: { 'dumbbell-v1': 'fit', 'dumbbell-pair-v1': 'fit', 'barbell-v1': 'fit', 'dumbbell-goblet-v1': 'fit' },
     limits: {
-      torso: [-10, 45], knee: [0, 30],
-    near_flex: [-40, 180], near_abduct: [0, 180], near_rotate: [-90, 90], near_elbow: [0, 150], near_palm: [0, 1],
-    far_flex: [-40, 180], far_abduct: [0, 180], far_rotate: [-90, 90], far_elbow: [0, 150], far_palm: [0, 1],
+      torso: [-10, 45], knee: [0, 30], width: [0, 30], turnout: [0, 45], drop: [0, 50],
+    near_flex: [-40, 180], near_abduct: [-30, 180], near_rotate: [-90, 90], near_elbow: [0, 150], near_palm: [0, 1],
+    far_flex: [-40, 180], far_abduct: [-30, 180], far_rotate: [-90, 90], far_elbow: [0, 150], far_palm: [0, 1],
     },
-    defaults: { torso: 0, knee: 0, near_flex: 0, near_abduct: 0, near_rotate: 0, near_elbow: 0, near_palm: 0, far_flex: 0, far_abduct: 0, far_rotate: 0, far_elbow: 0, far_palm: 0 },
+    defaults: { torso: 0, knee: 0, width: 0, turnout: 0, drop: 0, near_flex: 0, near_abduct: 0, near_rotate: 0, near_elbow: 0, near_palm: 0, far_flex: 0, far_abduct: 0, far_rotate: 0, far_elbow: 0, far_palm: 0 },
     arrowAt: 'nearHand',
     arrowDx: -22,
     arrowFit: true, // the framing makes room for the arrow beside the hand
@@ -709,21 +727,35 @@ const turnAbout = (v, axis, deg) => {
  * outward), then the elbow bends toward it. The dumbbell handle runs front to back
  * (palm 0, neutral) or across (palm 1), square to the forearm.
  */
-function frontPose(j, eq, P, contacts, held) {
+function frontPose(j, eq, P, contacts, held, guide) {
   const B = BODY;
   const t = rad(j.torso);
   const L = [1, 0, 0];
   const u = [0, Math.cos(t), Math.sin(t)];
   const f = [0, -Math.sin(t), Math.cos(t)];
   const legUp = (deg) => [0, Math.cos(rad(deg)), Math.sin(rad(deg))];
-  for (const [side, s] of [['near', -1], ['far', 1]]) {
-    const ankle = [s * FRONT.foot, 4, 0];
-    const knee = v3.add(ankle, v3.mul(legUp(j.knee * 0.5), B.shin));
-    const hip = v3.add(knee, v3.mul(legUp(j.knee * 0.5 - j.knee), B.thigh));
-    Object.assign(P, { [`${side}Ankle`]: ankle, [`${side}Knee`]: knee, [`${side}Hip`]: hip });
-    contacts.push({ name: `${side} foot on the floor`, at: ankle, target: [s * FRONT.foot, 4, 0] });
+  if (guide && guide.stance === 'wide') {
+    // Wide stance (#324): feet wide and turned out; the hips drop straight down and each
+    // knee bends out over its toes.
+    P.hip = [0, SPLIT.stand - j.drop, 0];
+    for (const [side, s] of [['near', -1], ['far', 1]]) {
+      const hip = v3.add(P.hip, [s * B.hipHalf, 0, 0]);
+      const foot = [s * (FRONT.foot + j.width), 4, 0];
+      const t = rad(j.turnout);
+      const leg = reach(hip, foot, B.thigh, B.shin, [s * Math.sin(t), 0, Math.cos(t)]);
+      Object.assign(P, { [`${side}Ankle`]: leg.end, [`${side}Knee`]: leg.mid, [`${side}Hip`]: hip });
+      contacts.push({ name: `${side} foot on the floor`, at: leg.end, target: foot });
+    }
+  } else {
+    for (const [side, s] of [['near', -1], ['far', 1]]) {
+      const ankle = [s * FRONT.foot, 4, 0];
+      const knee = v3.add(ankle, v3.mul(legUp(j.knee * 0.5), B.shin));
+      const hip = v3.add(knee, v3.mul(legUp(j.knee * 0.5 - j.knee), B.thigh));
+      Object.assign(P, { [`${side}Ankle`]: ankle, [`${side}Knee`]: knee, [`${side}Hip`]: hip });
+      contacts.push({ name: `${side} foot on the floor`, at: ankle, target: [s * FRONT.foot, 4, 0] });
+    }
+    P.hip = v3.mul(v3.add(P.nearHip, P.farHip), 0.5);
   }
-  P.hip = v3.mul(v3.add(P.nearHip, P.farHip), 0.5);
   P.shoulderC = v3.add(P.hip, v3.mul(u, B.torso));
   const single = eq.includes('dumbbell-v1');
   const arms = {};
@@ -752,13 +784,24 @@ function frontPose(j, eq, P, contacts, held) {
   if (eq.includes('barbell-v1')) {
     const mid = v3.mul(v3.add(P.nearHand, P.farHand), 0.5);
     held.push({ id: 'barbell-v1', hand: mid, center: mid, axis: v3.unit(v3.sub(P.farHand, P.nearHand)) });
+  } else if (eq.includes('dumbbell-goblet-v1')) {
+    // One dumbbell hanging upright from both hands at arm's length, the hands together
+    // over the top plate (#324). The arms are solved to it; their joints are not used.
+    const mid = v3.add(P.shoulderC, [0, -FRONT.hang, 7]);
+    for (const [side, s] of [['near', -1], ['far', 1]]) {
+      const grip = v3.add(mid, [s * 3.5, 0, 0]);
+      const arm = reach(P[`${side}Shoulder`], grip, B.upperArm, B.forearm, [s, 0, 0.4]);
+      Object.assign(P, { [`${side}Elbow`]: arm.mid, [`${side}Hand`]: arm.end });
+      contacts.push({ name: `${side} hand on the dumbbell`, at: arm.end, target: grip });
+    }
+    held.push({ id: 'dumbbell-goblet-v1', hand: mid, center: v3.add(mid, [0, -10, 3]), axis: [0, 1, 0] });
   } else if (eq.includes('dumbbell-pair-v1')) {
     for (const side of ['near', 'far']) held.push({ id: 'dumbbell-pair-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: arms[side] });
   } else if (single) {
     held.push({ id: 'dumbbell-v1', hand: P.nearHand, center: P.nearHand, axis: arms.near });
   }
 }
-const FRONT = { foot: 9 };
+const FRONT = { foot: 9, hang: 60 };
 
 // Hip thrust and glute bridge supports (#326).
 const THRUST = {
@@ -796,6 +839,26 @@ function thrustPose(j, eq, P, contacts, held) {
   else if (eq.includes('dumbbell-v1')) held.push({ id: 'dumbbell-v1', hand: center, center, axis: [0, 0, 1], loose: true, reach: 0 });
 }
 
+/** Split stance (#324): standing hip height, and the foot length to the ball of the foot. */
+const SPLIT = { stand: BODY.thigh + BODY.shin + 4, ball: 16, box: { back: 14, front: 26, half: 22 }, bench: { back: 44, front: 6, half: 14 } };
+/**
+ * Where each foot's ankle goes in a split stance, and how the foot is drawn: `dir` 1 for
+ * toes forward, -1 for toes back; `tilt` turns it toes-down, in degrees.
+ */
+function splitFeet(j) {
+  const near = { ankle: [j.front, 4 + j.lift, BODY.hipHalf], dir: 1, tilt: 0 };
+  let far;
+  if (j.laces) {
+    // The rear foot laid on a bench, top of the foot down and toes pointing back.
+    far = { ankle: [j.back, j.rearLift + 5, -BODY.hipHalf], dir: -1, tilt: -20 * j.laces };
+  } else {
+    // Heel up: the ball of the foot stays where it was and the ankle rises over it.
+    const a = rad(j.toes);
+    far = { ankle: [j.back + SPLIT.ball * (1 - Math.cos(a)), j.rearLift + 4 + SPLIT.ball * Math.sin(a), -BODY.hipHalf], dir: 1, tilt: j.toes };
+  }
+  return { near, far };
+}
+
 /** The chest pad of a chest-supported row (#319): along the first pose's torso, in front of it. */
 function chestPad(P0, first) {
   const along = up3(first.torso, 1);
@@ -810,13 +873,42 @@ function chestPad(P0, first) {
  */
 export function pose3d(rig, pose, guide) {
   const j = { ...rig.defaults, ...pose };
+  const eq0 = (guide && guide.equipment) || [];
+  if (rig === RIGS3D['grounded-side-v1'] && eq0.includes('smith-v1') && eq0.includes('barbell-back-v1') && guide.poses && guide.poses.length) {
+    // A Smith bar on the back (#324) only moves straight up and down, so the lean is not
+    // posed: it is whatever keeps the bar over the rails, set by the first pose.
+    const free = { ...guide, equipment: eq0.filter((e) => e !== 'smith-v1') };
+    const barX = (jj) => pose3d(rig, jj, free).held.find((h) => h.id === 'barbell-back-v1').center[0];
+    const want = barX({ ...rig.defaults, ...guide.poses[0].joints });
+    let lo = rig.limits.torso[0];
+    let hi = rig.limits.torso[1];
+    for (let k = 0; k < 50; k++) {
+      const m = (lo + hi) / 2;
+      if (barX({ ...j, torso: m }) < want) lo = m;
+      else hi = m;
+    }
+    j.torso = (lo + hi) / 2;
+  }
   const B = BODY;
   const eq = (guide && guide.equipment) || [];
   const P = {};
   const contacts = [];
   const held = [];
   const rests = [];
+  let feet = null;
   if (rig === RIGS3D['grounded-side-v1']) {
+   if (guide && guide.stance === 'split') {
+    // Split stance (#324): the hips are placed, then each leg is solved to its foot.
+    const F = splitFeet(j);
+    for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+      const hip = [j.hipx, SPLIT.stand - j.drop, z];
+      // The front knee bends forward; the rear knee points down, toward the floor.
+      const leg = reach(hip, F[side].ankle, B.thigh, B.shin, side === 'near' ? [1, 0.6, 0] : [0.3, -1, 0]);
+      Object.assign(P, { [`${side}Ankle`]: leg.end, [`${side}Knee`]: leg.mid, [`${side}Hip`]: hip });
+      contacts.push({ name: `${side} foot in place`, at: leg.end, target: F[side].ankle });
+    }
+    feet = { near: F.near, far: F.far };
+   } else {
     for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
       const ankle = [0, 4, z];
       const knee = v3.add(ankle, up3(j.shin, B.shin));
@@ -834,9 +926,11 @@ export function pose3d(rig, pose, guide) {
       const fc = contacts.find((c) => c.name === 'far foot on the floor');
       Object.assign(fc, { at: leg.end, target: farFoot });
     }
+   }
     P.hip = [P.nearHip[0], P.nearHip[1], 0];
     P.shoulderC = v3.add(P.hip, up3(j.torso, B.torso));
-    const goblet = eq.includes('dumbbell-goblet-v1');
+    // A goblet hold: one dumbbell, or a kettlebell by the horns (#324), at the chest.
+    const goblet = eq.includes('dumbbell-goblet-v1') || eq.includes('kettlebell-goblet-v1');
     // Both hands together on one handle: a two-hand kettlebell or a cable rope (#326).
     const together = eq.includes('kettlebell-two-hand-v1') || eq.includes('cable-low-v1');
     const bargrip = gripOf('grounded-side-v1', guide);
@@ -881,6 +975,10 @@ export function pose3d(rig, pose, guide) {
       } else {
         held.push({ id: 'cable-low-v1', hand: mid, center: mid, axis: f, reach: 0 });
       }
+    } else if (goblet && eq.includes('kettlebell-goblet-v1')) {
+      // The hands on the sides of the handle; the bell hangs below them against the chest.
+      const mid = v3.mul(v3.add(P.nearHand, P.farHand), 0.5);
+      held.push({ id: 'kettlebell-goblet-v1', hand: mid, center: v3.add(mid, [1, -10, 0]), axis: [0, 1, 0], reach: Math.hypot(1, 10) });
     } else if (goblet) {
       const mid = v3.mul(v3.add(P.nearHand, P.farHand), 0.5);
       held.push({ id: 'dumbbell-goblet-v1', hand: mid, center: v3.add(mid, [3, -10, 0]), axis: [0, 1, 0] });
@@ -957,6 +1055,10 @@ export function pose3d(rig, pose, guide) {
         }
         contacts.push({ name: 'bar on the Smith rails', at: [bar.center[0], 0, 0], target: [bar0.center[0], 0, 0] });
       }
+      // A bar on the back rides the rails too (#324): the body has to keep it over them.
+      const back = held.find((h) => h.id === 'barbell-back-v1');
+      const back0 = base.held.find((h) => h.id === 'barbell-back-v1');
+      if (eq.includes('smith-v1') && back && back0) contacts.push({ name: 'bar on the Smith rails', at: [back.center[0], 0, 0], target: [back0.center[0], 0, 0] });
       if (eq.includes('incline-bench-v1')) {
         const pad = chestPad(base.P, firstJ);
         for (const [label, pt3] of [['chest', v3.add(P.shoulderC, v3.mul(pad.front, 10))], ['stomach', v3.add(v3.add(P.hip, v3.mul(up3(j.torso, 1), 22)), v3.mul(pad.front, 10))]]) {
@@ -966,7 +1068,7 @@ export function pose3d(rig, pose, guide) {
       }
     }
   } else if (rig === RIGS3D['standing-front-v1']) {
-    frontPose(j, eq, P, contacts, held);
+    frontPose(j, eq, P, contacts, held, guide);
   } else if (rig === RIGS3D['hip-thrust-side-v1']) {
     thrustPose(j, eq, P, contacts, held);
   } else if (rig === RIGS3D['seated-bench-v1']) {
@@ -1155,7 +1257,7 @@ export function pose3d(rig, pose, guide) {
     throw new Error('not a shared-figure rig');
   }
   P.neck = v3.add(P.shoulderC, v3.mul(v3.unit(v3.sub(P.shoulderC, P.hip)), B.neck));
-  return { P, contacts, held, j, rests };
+  return { P, contacts, held, j, rests, feet };
 }
 
 function project(rig) {
@@ -1298,12 +1400,19 @@ function seatCorners(rig, guide) {
 function groundedFixtures(rig, guide) {
   const eq = guide.equipment || [];
   const first = guide.poses && guide.poses[0] && guide.poses[0].joints;
-  if (!first || !(eq.includes('smith-v1') || eq.includes('incline-bench-v1'))) return null;
+  if (!first || !['smith-v1', 'incline-bench-v1', 'step-box-v1', 'flat-bench-v1'].some((e) => eq.includes(e))) return null;
   const base = pose3d(rig, first, { ...guide, equipment: eq.filter((e) => e !== 'smith-v1' && e !== 'incline-bench-v1') });
-  const bar0 = base.held.find((h) => h.id === 'barbell-v1');
+  const bar0 = base.held.find((h) => h.id === 'barbell-v1' || h.id === 'barbell-back-v1');
+  const all = guide.poses.map((p) => ({ ...rig.defaults, ...p.joints }));
+  // The step box sits under the near foot where it steps highest; the bench under the
+  // rear foot where the first pose puts it (#324).
+  const top = all.reduce((a, b) => (b.lift > a.lift ? b : a), all[0]);
+  const j0 = { ...rig.defaults, ...first };
   return {
     railX: eq.includes('smith-v1') && bar0 ? bar0.center[0] : null,
     pad: eq.includes('incline-bench-v1') ? { ...chestPad(base.P, { ...rig.defaults, ...first }), hip: base.P.hip } : null,
+    box: eq.includes('step-box-v1') && top.lift > 0 ? { x: top.front, top: top.lift } : null,
+    bench: eq.includes('flat-bench-v1') && guide.stance === 'split' ? { x: j0.back, top: j0.rearLift } : null,
   };
 }
 const SMITH = { z: 52, top: 206 };
@@ -1329,6 +1438,16 @@ function groundedFixtureParts(rig, guide) {
     out += orientedBox(rig, [low[0] - 16, 0, -12], [X, Y, Z], [32, 4, 24], metal, '#454d56');
     out += orientedBox(rig, o, [along, front, Z], [56, 8, 28], padFill);
   }
+  if (fx.box) {
+    const b = SPLIT.box;
+    out += orientedBox(rig, [fx.box.x - b.back, 0, -b.half], [X, Y, Z], [b.back + b.front, fx.box.top, b.half * 2], padFill);
+  }
+  if (fx.bench) {
+    const b = SPLIT.bench;
+    const x0 = fx.bench.x - b.back;
+    for (const x of [x0 + 4, fx.bench.x + b.front - 8]) out += orientedBox(rig, [x, 0, -3], [X, Y, Z], [4, fx.bench.top - 6, 6], metal, '#454d56');
+    out += orientedBox(rig, [x0, fx.bench.top - 6, -b.half], [X, Y, Z], [b.back + b.front, 6, b.half * 2], padFill);
+  }
   return `<g class="g-bench">${out}</g>`;
 }
 function groundedFixtureCorners(rig, guide) {
@@ -1342,6 +1461,9 @@ function groundedFixtureCorners(rig, guide) {
     for (const u of [6, 62]) for (const w of [0, 8]) for (const z of [-14, 14]) out.push(S(v3.add(v3.add(v3.add(origin, v3.mul(along, u)), v3.mul(front, w)), [0, 0, z])));
     const low = v3.add(v3.add(origin, v3.mul(along, 20)), v3.mul(front, 8));
     out.push(S([low[0] - 16, 0, -12]), S([low[0] + 16, 0, 12]));
+  }
+  for (const [f, b] of [[fx.box, SPLIT.box], [fx.bench, SPLIT.bench]]) {
+    if (f) for (const x of [f.x - b.back, f.x + b.front]) for (const y of [0, f.top]) for (const z of [-b.half, b.half]) out.push(S([x, y, z]));
   }
   return out;
 }
@@ -1506,7 +1628,12 @@ function arrowStraight(p, dir, dx = 20) {
 }
 
 /** The pilot's foot outline, pointing forward (+1) or back (-1) from the ankle. */
-const footShape = (a, dir, fill) => shape(smooth([[-5, -3], [3, -4], [BODY.foot - 2, -1.5], [BODY.foot, 2.5], [2, 3], [-6, 2.5]].map(([x, y]) => [a[0] + dir * x, a[1] + y])), fill);
+const footShape = (a, dir, fill, tilt = 0) => {
+  // tilt turns the foot toes-down about the ankle, in degrees (a lifted heel, #324).
+  const c = Math.cos(rad(tilt));
+  const n = Math.sin(rad(tilt));
+  return shape(smooth([[-5, -3], [3, -4], [BODY.foot - 2, -1.5], [BODY.foot, 2.5], [2, 3], [-6, 2.5]].map(([x, y]) => [a[0] + dir * (x * c - y * n), a[1] + x * n + y * c])), fill);
+};
 const fistAt = (elbow, hand, fill) => {
   const [n] = normal(elbow, hand);
   return shape(smooth([off(hand, n, 4.6), off(along(elbow, hand, 1.12), n, 2.6), off(along(elbow, hand, 1.12), n, -2.6), off(hand, n, -4.6), off(along(elbow, hand, 0.9), n, -3.4), off(along(elbow, hand, 0.9), n, 3.4)]), fill);
@@ -1515,7 +1642,7 @@ const fistAt = (elbow, hand, fill) => {
 function render3d(guide, pose, { id, arrowDir, label }) {
   if (guide.rig === 'standing-front-v1') return renderFront(guide, pose, { id, arrowDir, label });
   const rig = RIGS3D[guide.rig];
-  const { P, held } = pose3d(rig, pose, guide);
+  const { P, held, feet } = pose3d(rig, pose, guide);
   const S = project(rig);
   const s = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, S(v)]));
   const [vx, vy, vw, vh] = viewBoxOf(rig, guide);
@@ -1535,7 +1662,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
   const leg = (side, fill) => [
     shape(limbPath(s[`${side}Hip`], s[`${side}Knee`], side === 'far' ? 7 : 7.5, side === 'far' ? 5.2 : 5.4, { bulgeL: 0.9, bulgeR: 1.2 }), fill),
     shape(limbPath(s[`${side}Knee`], s[`${side}Ankle`], side === 'far' ? 5 : 5.3, side === 'far' ? 3.2 : 3.4, { bulgeL: 0.5, bulgeR: 1.6, at: 0.3 }), fill),
-    footShape(s[`${side}Ankle`], footDir(side), fill),
+    footShape(s[`${side}Ankle`], feet ? feet[side].dir : footDir(side), fill, feet ? feet[side].tilt : 0),
     ball(s[`${side}Ankle`], 3, fill),
     ball(s[`${side}Knee`], 4.6, fill),
   ].join('');
@@ -1559,6 +1686,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
   };
   const goblet = held.find((h) => h.id === 'dumbbell-goblet-v1');
   const swingBell = held.find((h) => h.id === 'kettlebell-two-hand-v1');
+  const kbGoblet = held.find((h) => h.id === 'kettlebell-goblet-v1');
   const cable = held.find((h) => h.id === 'cable-low-v1');
   const loose = held.find((h) => h.loose);
   const nearGripZ = bar ? Math.abs(P.nearHand[2] - bar.center[2]) : 0;
@@ -1566,7 +1694,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     `<defs><linearGradient id="${id}-mint" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#b4ffdc"/><stop offset="0.45" stop-color="#6ef3b4"/><stop offset="1" stop-color="#2fd98a"/></linearGradient><linearGradient id="${id}-far" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#5fd6a0"/><stop offset="1" stop-color="#1e9a62"/></linearGradient></defs>`,
     `<ellipse class="g-ground" cx="${r1(shadowX(s))}" cy="${r1(rig.origin[1] + 1)}" rx="${rig.shadow}" ry="3" fill="${C.ground}"/>`,
     guide.rig === 'grounded-side-v1' ? groundedFixtureParts(rig, guide) : '',
-    guide.rig === 'seated-bench-v1' ? seatParts(rig, guide) : eq.includes('flat-bench-v1') ? benchParts(rig, guide.rig === 'hinge-bench-side-v1' ? HINGE.bench : guide.rig === 'hip-thrust-side-v1' ? THRUST.bench.box : SUPINE.bench) : '',
+    guide.rig === 'seated-bench-v1' ? seatParts(rig, guide) : eq.includes('flat-bench-v1') && guide.rig !== 'grounded-side-v1' ? benchParts(rig, guide.rig === 'hinge-bench-side-v1' ? HINGE.bench : guide.rig === 'hip-thrust-side-v1' ? THRUST.bench.box : SUPINE.bench) : '',
     guide.rig === 'seated-bench-v1' && eq.includes('back-extension-v1') ? backExtensionParts(rig, P) : '',
     eq.includes('cable-low-v1') ? cableLowParts(rig, 'back') : '',
     eq.includes('incline-bench-v1') && guide.rig.startsWith('supine-') ? inclineBenchParts(rig) : '',
@@ -1590,6 +1718,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     arm('near', mint),
     // A goblet hold sits in front of the arm, cupped by the fists drawn over it.
     goblet ? dumbbell3d(rig, goblet.center, goblet.axis, { half: 9, plate: 8 }) : '',
+    kbGoblet ? kettlebell3d(rig, kbGoblet) : '',
     loose ? dumbbell3d(rig, loose.center, loose.axis, { half: 9 }) : '',
     weights('near'),
     // The bar passes through the near hand, and the near plates are closer to the
@@ -1623,11 +1752,15 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
   const f = [0, -Math.sin(t), Math.cos(t)];
   const body = (x, y, z = 0) => S(v3.add(P.hip, v3.add([x, 0, 0], v3.add(v3.mul(u, y), v3.mul(f, z)))));
   const outline = (pts, z = 0) => smooth(pts.map(([x, y]) => body(x, y, z)));
+  // Toes turned out in a wide stance (#324).
+  const ct = Math.cos(rad(j.turnout));
+  const st = Math.sin(rad(j.turnout));
+  const hang = held.find((h) => h.id === 'dumbbell-goblet-v1');
   const leg = (side, fill) => [
     shape(limbPath(s[`${side}Hip`], s[`${side}Knee`], 7.5, 5.4, { bulgeL: 1, bulgeR: 1 }), fill),
     shape(limbPath(s[`${side}Knee`], s[`${side}Ankle`], 5.3, 3.4, { bulgeL: 1, bulgeR: 1, at: 0.3 }), fill),
     // A foot pointing toward the camera.
-    shape(smooth([[-4.5, 0, -3], [4.5, 0, -3], [5, 0, 10], [0, 0, 17], [-5, 0, 10]].map(([x, y, z]) => S(v3.add(P[`${side}Ankle`], [x, y - 2, z])))), fill),
+    shape(smooth([[-4.5, 0, -3], [4.5, 0, -3], [5, 0, 10], [0, 0, 17], [-5, 0, 10]].map(([x, y, z]) => S(v3.add(P[`${side}Ankle`], [x * ct + (side === 'near' ? -1 : 1) * z * st, y - 2, z * ct - (side === 'near' ? -1 : 1) * x * st])))), fill),
     ball(s[`${side}Knee`], 4.6, fill),
   ].join('');
   const arm = (side, fill) => [
@@ -1670,6 +1803,8 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
     shape(limbPath(body(0, 54), body(0, 62), 4.5, 4), mint),
     shape(smooth(Array.from({ length: 12 }, (_, k) => { const a = (k / 12) * Math.PI * 2; return body(Math.cos(a) * 8, 72 + Math.sin(a) * 10.5); })), mint),
     barParts(),
+    // The hanging dumbbell is in front of the hips, under the hands that hold it.
+    hang ? dumbbell3d(rig, hang.center, hang.axis, { half: 9, plate: 8 }) : '',
     ...before.map(armWith),
     arrowDir ? arrowStraight(s[rig.arrowAt] || s.hip, arrowDir, rig.arrowDx ?? 20) : '',
   ];
@@ -1751,7 +1886,7 @@ export function checkLoop(guide, steps = 10, measuring = false) {
         pts.push([S(v3.add(P.hip, [-16, -10, 0])), 4], [S(v3.add(P.nearAnkle, [7, 11, 14])), 6]);
       }
       if (guide.rig === 'seated-bench-v1') for (const c of seatCorners(rig, guide)) pts.push([c, 1]);
-      else if ((guide.equipment || []).includes('flat-bench-v1')) for (const c of benchCorners(rig, guide.rig === 'hinge-bench-side-v1' ? HINGE.bench : guide.rig === 'hip-thrust-side-v1' ? THRUST.bench.box : SUPINE.bench)) pts.push([c, 1]);
+      else if ((guide.equipment || []).includes('flat-bench-v1') && guide.rig !== 'grounded-side-v1') for (const c of benchCorners(rig, guide.rig === 'hinge-bench-side-v1' ? HINGE.bench : guide.rig === 'hip-thrust-side-v1' ? THRUST.bench.box : SUPINE.bench)) pts.push([c, 1]);
       if ((guide.equipment || []).includes('incline-bench-v1') && guide.rig.startsWith('supine-')) for (const c of inclineBenchCorners(rig)) pts.push([c, 1]);
       const sx = shadowX(Object.fromEntries(Object.entries(P).map(([k, v]) => [k, S(v)])));
       if (rig.arrowFit && P[rig.arrowAt]) {

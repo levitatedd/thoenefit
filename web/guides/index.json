@@ -80,6 +80,19 @@
     "seated-back-extension-machine": "seated-back-extension-machine.json",
     "romanian-deadlift": "romanian-deadlift.json",
     "barbell-good-morning": "barbell-good-morning.json",
-    "stiff-legged-good-morning": "stiff-legged-good-morning.json"
+    "stiff-legged-good-morning": "stiff-legged-good-morning.json",
+    "front-squat": "front-squat.json",
+    "kettlebell-goblet-squat": "kettlebell-goblet-squat.json",
+    "smith-squat": "smith-squat.json",
+    "dumbbell-reverse-lunge": "dumbbell-reverse-lunge.json",
+    "bulgarian-split-squat": "bulgarian-split-squat.json",
+    "barbell-lunge": "barbell-lunge.json",
+    "dumbbell-step-up": "dumbbell-step-up.json",
+    "dumbbell-lunge": "dumbbell-lunge.json",
+    "dumbbell-sumo-squat": "dumbbell-sumo-squat.json",
+    "dumbbell-squat": "dumbbell-squat.json",
+    "smith-machine-split-squat": "smith-machine-split-squat.json",
+    "barbell-forward-lunge": "barbell-forward-lunge.json",
+    "single-arm-overhead-kettlebell-squat": "single-arm-overhead-kettlebell-squat.json"
   }
 }
