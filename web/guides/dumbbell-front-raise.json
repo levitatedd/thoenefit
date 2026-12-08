@@ -1,0 +1,60 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-front-raise",
+  "title": "Dumbbell front raise",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "thigh",
+      "label": "Thigh",
+      "description": "Stand tall with one dumbbell in front of your thigh, palm facing you and elbow slightly bent.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 10,
+        "supination": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise forward to shoulder height without leaning back, then lower slowly and repeat on the other side.",
+      "joints": {
+        "shoulder": 90,
+        "elbow": 10,
+        "supination": 1
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for dumbbell-front-raise.",
+      "Checked the pronated thigh start, slight fixed elbow bend, shoulder-height endpoint and stable torso.",
+      "Adapted ACE's two-dumbbell demonstration to the catalog's single working arm."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/54/front-raise/"
+    ],
+    "limitations": [
+      "The side-on rig cannot depict the small external rotation described in ACE's optional shoulder-height technique.",
+      "Working repetitions only; setup, pickup and putting weights away are not animated."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

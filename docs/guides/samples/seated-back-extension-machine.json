@@ -1,0 +1,57 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-back-extension-machine",
+  "title": "Seated back extension machine",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "equipment": [
+    "back-extension-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "forward",
+      "label": "Forward",
+      "description": "Rig sample: forward position.",
+      "joints": {
+        "torso": 32,
+        "shoulder": 40,
+        "elbow": 140
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "upright",
+      "label": "Upright",
+      "description": "Rig sample: upright position.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 40,
+        "elbow": 140
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "sample",
+    "checked": "2026-11-28",
+    "checked_by": "Claude, rig sample for #326 (not final poses)",
+    "checks": [
+      "Proves the setup: supports, contacts, load and fit through the loop."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/"
+    ],
+    "limitations": [
+      "Rig sample only. Final poses, descriptions and references are authored and reviewed separately."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

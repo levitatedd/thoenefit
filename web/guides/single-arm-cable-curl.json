@@ -1,0 +1,88 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "single-arm-cable-curl",
+  "title": "Single-arm cable curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-low-front-v1",
+    "single-handle-v1"
+  ],
+  "timing": {
+    "move_ms": 950,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Arm long",
+      "description": "Hold the low pulley handle in one hand, elbow at your side.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl it toward your shoulder with your elbow fixed.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 75
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Finish near your shoulder.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 8,
+        "elbow": 135
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly against the cable, then switch sides.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 70
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Single handle on a low pulley in the near hand; the upper arm stays fixed while the forearm curls to the shoulder. The free arm hangs relaxed.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/node/3737",
+      "https://catalystathletics.com/exercise/887/Single-Arm-Cable-Curl/"
+    ],
+    "limitations": [
+      "Side view shows the working arm; the written cue covers counting reps per side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

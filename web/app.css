@@ -2840,7 +2840,7 @@ button.setup-note {
 /* Movement guide review (#277) */
 .review-counts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin: 12px 0 16px;
 }
@@ -2943,10 +2943,22 @@ button.setup-note {
   color: var(--ink);
 }
 
+.status-pill.validated {
+  background: transparent;
+  color: var(--mint);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
 .status-pill.revise {
   background: transparent;
   color: var(--yellow);
   box-shadow: inset 0 0 0 1px currentColor;
+}
+
+@media (min-width: 560px) {
+  .review-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* Flagging a guide (#282) */
@@ -3002,4 +3014,10 @@ button.setup-note {
   font: 700 13px/22px var(--body);
   text-align: center;
   vertical-align: 2px;
+}
+
+/* Agent check (#305): long reference links wrap instead of widening the page. */
+[data-agent-check],
+.review-refs {
+  overflow-wrap: anywhere;
 }

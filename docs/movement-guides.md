@@ -20,9 +20,9 @@ dumbbell curl is the pilot (#259) and the reference for every guide after it.
   until the next deploy clears the saved copies. Nothing is preloaded, so the
   size of the library never slows the app down.
 
-Asset creators write **JSON only**: no SVG drawing, no images. New equipment or a
-new rig (for example lying on a bench) is added to `web/js/guides.js` by Claude
-first, then becomes available to guides.
+Guides are **JSON only**: no SVG drawing, no images. New equipment or a new rig (for
+example lying on a bench) is added to `web/js/guides.js` first, with a sample, then
+becomes available to guides. Claude does both (#305).
 
 ## Rigs at a glance
 
@@ -34,8 +34,11 @@ first, then becomes available to guides.
 | `hinge-bench-side-v1` | hinged over a bench, braced on one hand and knee | `side-three-quarter` | `flat-bench-v1`, `dumbbell-v1` | `docs/guides/samples/one-arm-dumbbell-row.json` |
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
-| `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
-| `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `supine-barbell-v1` | lying face up on a flat, incline or decline bench with a barbell, free or on a Smith machine | `front-three-quarter` | `flat-bench-v1`, `incline-bench-v1` or `decline-bench-v1`, `barbell-v1`, optional `smith-v1` | `docs/guides/samples/barbell-bench-press.json` |
+| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated) | `front-three-quarter` or `side-front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
+| `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` a pressing machine (#318) or a row machine (#321) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
+| `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -68,7 +71,7 @@ Joint angles, in degrees:
 | `wrist` | tilt of what is held; 0 is in line with the forearm | -30 to 30 |
 | `hip` | thigh from straight down; positive forward | -30 to 100 |
 | `knee` | bend; 0 is a straight leg | 0 to 140 |
-| `supination` | grip turn: 0 palm facing the thigh, 1 palm up | 0 to 1 |
+| `supination` | grip turn: 0 palm facing the thigh, 1 palm up, -1 palm down (drawn like palm up; turning between them shows the dumbbell rotating, #368) | -1 to 1 |
 
 A joint left out of a pose is 0. The near arm (the one shown working) holds the
 equipment.
@@ -121,6 +124,107 @@ viewBox `44 40 168 196`, origin (118, 224). Arrows sit 24 units behind the hips.
 Arm angles follow the torso, so a hold at the chest stays at the chest as the
 torso leans. Contacts: near and far foot on the floor.
 
+With one dumbbell (`dumbbell-v1`) the near arm works and the far arm hangs relaxed at
+the side, still through the loop (#315); the guide is framed to fit, so a press
+overhead isn't cut off. Sample: `single-arm-dumbbell-press`.
+
+#### Lunges, split squats and step-ups on the standing rig (#324)
+
+A guide with `"stance": "split"` places each foot instead of building the legs up
+from planted ankles (`shin`, `knee` and `stagger` are not used):
+
+- `front` and `back` are where the near and far feet are (0 is under the hips).
+- `lift` raises the near foot (a step, or mid-stride); `rearLift` raises the far foot
+  (mid-stride, or onto a bench).
+- `toes` lifts the rear heel in degrees, the ball of the foot staying put; `laces` (0
+  or 1) lays the rear foot top-down on a bench with the toes pointing back.
+- `drop` lowers the hips from standing height (negative raises them, standing on a
+  step) and `hipx` moves them forward. Both legs are solved to their feet: the front
+  knee bends forward, the rear knee points down.
+- `step-box-v1` draws a box under the near foot where it steps highest;
+  `flat-bench-v1` draws a bench under the rear foot where the first pose puts it.
+- `kettlebell-goblet-v1` holds one kettlebell by the horns at the chest.
+- `smith-v1` also works with `barbell-back-v1`: the lean is solved so the bar stays
+  over the rails, so the `torso` value is only a starting point.
+
+A forward lunge moves the near foot (`front`); a reverse lunge moves the far foot
+(`back`). Add a pose mid-stride with the moving foot lifted so it doesn't slide.
+Samples: `dumbbell-reverse-lunge`, `dumbbell-lunge`, `bulgarian-split-squat`,
+`dumbbell-step-up`, `smith-machine-split-squat`.
+
+#### Cables and bands in front (#323)
+
+- `cable-high-v1` stands a cable column just ahead of the first pose's hands, its pulley
+  overhead; `band-high-v1` is the same with a band from a post. Without a `grip` the
+  hands hold a rope together and `spread` (0 to 1) parts its ends; with a `grip` (width
+  and palms, as for a barbell) they hold a short straight bar.
+- Guides whose arms go past 120 degrees of `shoulder` (overhead extensions) are framed
+  to fit.
+- On `standing-front-v1`, `cable-side-v1` hangs a single handle in the near hand from a
+  high pulley off the far side, so the cable crosses in front of the body; the far arm
+  hangs relaxed. Samples: `single-arm-cable-side-extension`,
+  `cable-lateral-triceps-extension`.
+- If a later pose takes the hands more than 5 units further forward than the first
+  (the kneeling band pulldown), the high anchor stands ahead of that furthest point
+  instead (#321).
+- `cable-mid-v1` and `band-mid-v1` (#321) anchor the cable or band level with the first
+  pose's hands, 56 ahead of them: a waist- or chest-height row. Sample: `band-row`.
+- `single-handle-v1` with any of these puts one handle in the near hand; the far arm
+  hangs. Samples: `standing-cable-row`, `shotgun-row`.
+- In a split stance the low pulley (`cable-low-front-v1`) stands further out, at x 96,
+  clear of the front foot (#321). For a one-arm row, put the far foot forward
+  (`back` positive, `front` negative): the foot opposite the working arm.
+- `"stance": "kneel"` (#321) kneels tall: knees on the floor under the hips, shins flat
+  behind and feet laid top down; only `hipx` moves the hips forward or back over the
+  knees. Sample: `band-pulldown`.
+
+#### Rows, shrugs and machines on the standing rig (#319)
+
+- `torso` goes to 90 (back parallel to the floor) and `shoulder` to -180 to 180, so a
+  row can pull the elbows back past the torso.
+- `shrug` (0 to 6) lifts both shoulders along the spine; the arms and load rise with them.
+- `stagger` (0 to 30) puts the far foot forward; the near leg sets the hips and the far
+  leg is solved to its foot. With one dumbbell or kettlebell, `thigh-brace-v1` braces
+  the free hand on top of the front thigh (`free hand on the thigh` contact).
+- `incline-bench-v1` on this rig is a chest pad along the first pose's torso (chest-
+  supported rows): `chest on the pad` and `stomach on the pad` contacts report the
+  torso leaving it.
+- `smith-v1` (with `barbell-v1`) stands Smith rails at the first pose's bar. The rails
+  only let the bar move straight up and down: the arm joints set its height and the
+  arms are solved to hold it on the rails, so the path is vertical at every frame.
+
+Samples: `barbell-row`, `reverse-grip-barbell-row`, `pendlay-row` (bar on the floor at
+the start), `dumbbell-bent-over-row`, `one-arm-unsupported-dumbbell-row`,
+`kettlebell-row`, `chest-supported-row`, `barbell-shrug`, `dumbbell-shrug`,
+`smith-machine-bent-over-row`, `smith-machine-behind-the-back-shrug`.
+
+#### Hinges, swings and pull-throughs (#326)
+
+- `kettlebell-two-hand-v1`: one kettlebell held by both hands together, hanging 12 beyond
+  the hands along the line of the forearms, so it follows the arms through a swing
+  (between the thighs on the backswing, out in front at the float). The checks report
+  the bell sinking into the floor.
+- `cable-low-v1`: a cable column behind the figure (x −72) with a low pulley; both hands
+  hold a rope between the legs and the cable runs from the pulley to the hands. Pull the
+  arms back (`shoulder` about −100 with the torso at 60) to take the hands through the legs.
+- `kettlebell-v1` hanging at the side works as a suitcase deadlift: at the bottom, the bell
+  centre about 9 up rests on the floor.
+- `smith-v1` works for stiff-legged deadlifts: keep the hinge reachable from the rails
+  (the bar can't move forward), for example `torso` 60, `knee` 14 with `shoulder` −20.
+
+Samples: `kettlebell-swing`, `kettlebell-suitcase-deadlift`, `cable-pull-through`,
+`smith-machine-stiff-legged-deadlift`. Romanian deadlifts and good mornings already
+work with `barbell-v1`, `barbell-back-v1` or `dumbbell-pair-v1` (see `dumbbell-rdl`,
+`deadlift`, `back-squat`).
+
+`kettlebell-v1` (#316) is one kettlebell for the rack and press: the handle in the near
+hand and the bell resting on the back of the forearm just below the wrist (9 behind,
+5 down), drawn as a bell with its handle; the free arm hangs relaxed. With the forearm
+pointing down (rows, carries, swings) the bell hangs 12 beyond the hand along the arm
+instead (#319), moving smoothly between the two. Sample: `kettlebell-press`.
+Other samples on this rig for #316: `barbell-front-raise`, `dumbbell-front-raise`,
+`biceps-curl-to-shoulder-press`, `dumbbell-squat-to-shoulder-press`.
+
 With `barbell-v1` the bar runs through both hands (shoulder width apart). With
 `barbell-back-v1` the bar sits across the upper back below the neck and the arms
 are solved to hold it with a wide grip, so `shoulder` and `elbow` are not used;
@@ -141,7 +245,7 @@ A guide with `barbell-v1` held in the hands can set how the bar is gripped (#262
 | rig | `width` (half the distance between the hands) | `palms` |
 | --- | --- | --- |
 | `grounded-side-v1` | `shoulder` (13, the usual grip) or `wide` (24: the forearms angle out so the hands sit outside the shoulders) | `up` or `down` |
-| `supine-barbell-v1` | `standard` (26, the usual bench grip) or `shoulder` (15, a close grip) | `down` or `up` |
+| `supine-barbell-v1` | `standard` (26, the usual bench grip), `medium` (19, a little wider than the shoulders) or `shoulder` (15, a close grip) | `down` or `up` |
 
 `width` moves the hands, and each hand has a contact at its own grip point on the
 bar, checked through the whole loop. `palms` records the grip for the review and
@@ -167,6 +271,171 @@ moves on a fixed path from the lower chest to over the shoulders; the arms follo
 
 Contacts: back and hips on the bench, both feet on the floor, both hands on the bar.
 
+Smith and decline (#318): with `smith-v1` the bar runs straight up the rails from the
+chest point (`press` 0) to 43 higher (`press` 1), and the rails stand at the bar either
+side. `decline-bench-v1` lies the body 18 degrees head-down, the knees hooked over the
+high end and the ankles under its rollers (contact "foot under the rollers"). Samples:
+`smith-bench-press`, `smith-machine-decline-press`.
+
+### `standing-front-v1`
+
+Standing, facing the camera, seen through the `front-three-quarter` camera (#362). For
+arms that move out of the side view's plane: lateral raises, upright rows, rotations
+and cross-body curls. The figure's right side (the near side, `near_` joints) is at -x,
+on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean forward from straight up | -10 to 90 | 0 |
+| `knee` | a soft bend; the shin tips forward by half of it | 0 to 30 | 0 |
+| `stride` | split stance only: how far apart the feet are front to back | 0 to 40 | 0 |
+| `near_flex`, `far_flex` | upper arm from hanging (0) forward: 90 straight ahead, 180 overhead | -40 to 180 | 0 |
+| `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead; negative brings it across the body | -30 to 180 | 0 |
+| `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
+| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. The forearm bends forward from a hanging arm, turned by flex, abduct and rotate | 0 to 150 | 0 |
+| `near_palm`, `far_palm` | dumbbell handle: 0 front to back (neutral), 1 across (palms forward, up or toward the face) | 0 to 1 | 0 |
+
+The arm is turned in that order: flex (forward about the shoulder line), then abduct
+(out about the line through the chest), then rotate. Loads, exactly one:
+`dumbbell-v1` (the near hand; the far arm hangs relaxed), `dumbbell-pair-v1`, or
+`barbell-v1` (the bar runs between the hands; keep both arms the same so it stays
+level). The body (pelvis, waist, chest, head) is drawn in the frontal plane; arms
+behind the body are drawn before it. Samples: `dumbbell-lateral-raise`,
+`lateral-to-front-raise` (with a middle pose that keeps the arms at shoulder height),
+`barbell-upright-row`, `cuban-rotation`, `arnold-press`, `cross-body-hammer-curl`,
+`no-money-curl`.
+
+Wide-stance squats (#324): with `"stance": "wide"` the feet are set wide and turned out
+and the hips drop straight down, each knee bending out over its toes (`knee` is not
+used). `width` (0 to 30) adds to the feet's half-spacing, `turnout` (0 to 45) turns the
+toes out in degrees, and `drop` (0 to 50) lowers the hips. `dumbbell-goblet-v1` hangs
+one dumbbell upright from both hands at arm's length in front of the hips; the arms are
+solved to it, so their joints are not used. Sample: `dumbbell-sumo-squat`.
+
+Cable crossover (#322): `cable-crossover-v1` puts a column on each side (x ±96) with its
+pulley just above the shoulders (y 156) and a handle in each hand; each cable runs from
+its pulley to the hand on that side. Pose both arms. For curls with the upper arms level
+out to the sides, use `abduct` about 88 and `rotate` 90, so bending the elbow lifts the
+forearm toward the ear. The arrow sits inside the near hand, clear of the column.
+Sample: `overhead-cable-curl`.
+
+Flies and rear delts (#317):
+
+- `"stance": "split"` sets the feet `stride` apart front to back and drops the hips by
+  `drop`; `knee` is not used. `"stance": "seated"` sits the figure on a bench end
+  (`flat-bench-v1`) or a machine seat (`pec-deck-v1`, `pec-deck-reverse-v1`), knees
+  apart and feet on the floor; it needs exactly one of those three.
+- `cable-crossover-v1` and `cable-crossover-low-v1` (pulleys at y 18) hang a handle in
+  each hand; in a split stance the columns stand a little behind the chest. With
+  `"cables": "crossed"` each hand holds the opposite cable (rear-delt flies).
+  `cable-crossover-high-v1` (#321) has the pulleys at the top (y 186).
+- `"stance": "kneel"` (#321) kneels tall between the columns: knees on the floor, shins
+  back away from the camera; `knee` is not used. Sample: `cable-crossover-pulldown`.
+- `cable-side-low-v1` is one low pulley on the far side, its cable crossing in front
+  of the body to the near hand (one-arm lateral raise).
+- `band-behind-v1` anchors a band behind the chest; `band-hands-v1` stretches a band
+  between the hands; `band-floor-v1` runs a band from under each foot.
+- `pec-deck-v1` (back pad) and `pec-deck-reverse-v1` (chest pad) draw a frame, two
+  levers on vertical axles and upright handles. The lever carries the arm: it keeps
+  its first-pose shape and swings about the upright by the change in `flex`, so each
+  handle stays on its lever's circle. Only `flex` changes between poses.
+- `cable-face-v1` puts a pulley at eye level in front with a rope to both hands.
+- `"camera": "side-front-three-quarter"` turns the view 40 degrees so hip hinges
+  (bent-over and seated rear-delt raises) read; the body is drawn as solid shapes.
+
+Samples: `cable-fly`, `pec-deck`, `face-pull`, `bent-over-reverse-fly`.
+
+### `seated-bench-v1`
+
+Seated on a bench facing right, seen from the side (#320). Hips on the seat at (0, 52),
+feet planted at (40, 4, ±10); the upper body and arms work as on `grounded-side-v1`
+(arm angles from the line of the torso). Guides are framed to fit their loop.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean from straight up; positive forward, negative back against a pad | -60 to 45 | 0 |
+| `shoulder` | upper arm from the line of the torso; positive forward | -90 to 180 | 0 |
+| `elbow` | bend; 0 is a straight arm | 0 to 160 | 0 |
+| `supination` | one dumbbell: 0 palm in (handle front to back), 1 palm up | 0 to 1 | 0 |
+| `wrist` | only with `"rest": "thighs"`: the hand bent up (positive) or down (negative) from the line of the forearm | -70 to 70 | 0 |
+
+`equipment` names exactly one support and one load:
+
+| support | what it is | what the checks hold |
+| --- | --- | --- |
+| `flat-bench-v1` | a flat bench running back from the hips, no backrest | hips on the bench, feet on the floor |
+| `incline-bench-v1` | a seat and a back pad at the torso angle of the **first pose** (for example `torso` -45 for a 45-degree bench) | `back on the pad`: changing the torso later lifts the back off the pad and is reported |
+| `preacher-bench-v1` | a sloped pad under the upper arms as they are in the **first pose** | each elbow and upper arm `on the preacher pad`: moving the upper arms off it is reported |
+
+Loads: `dumbbell-v1` (near hand; the free arm hangs relaxed), `dumbbell-pair-v1`,
+`barbell-v1` (straight-bar grips as on `grounded-side-v1`) or `ez-bar-v1`. A
+concentration curl braces the elbow at the inner thigh; in the side view that is the
+elbow touching the thigh (axis to axis about 12) with the upper arm still. Samples:
+`seated-dumbbell-curl`, `concentration-curl`, `incline-dumbbell-curl`,
+`incline-hammer-curl`, `ez-bar-preacher-curl`, and for seated presses against a nearly
+upright pad (`torso` about -8): `seated-dumbbell-press`, `seated-barbell-shoulder-press`.
+
+`back-extension-v1` (#326) is a seated back extension machine and the only support with
+no load: a pad behind the upper back on a lever that follows the torso, and a roller in
+front of the shins. The arms are free (cross them over the chest with `shoulder` about
+40 and `elbow` about 140). Sample: `seated-back-extension-machine`.
+
+`triceps-machine-v1` (#318) is the same machine for triceps extensions: the arms straighten
+against the handle (sample `machine-triceps-extension`). `smith-v1` (#318) puts a barbell on
+Smith rails: the bar stays where the first pose holds it front to back, the arm angles set
+its height and the arms are solved to it (sample `smith-machine-shoulder-press`).
+
+`curl-machine-v1` (#322) is a biceps curl machine, also with no other load: the preacher
+pad under the upper arms as they are in the first pose, a lever each side pivoting at the
+elbows, and a handle across between the hands. The checks hold the upper arms on the pad
+and the elbows on the pivot. A steeper upper arm (`shoulder` about 30 with `torso` 15)
+reads as a machine preacher curl; a flatter one (`shoulder` about 62) as a seated machine
+curl. Samples: `machine-preacher-curl`, `machine-biceps-curl`.
+
+Wrist curls (#322): with `"rest": "thighs"` on `flat-bench-v1` with `dumbbell-v1`, each
+forearm lies along the top of its thigh with the wrist just past the knee. The lean is
+solved so the upper arm reaches the elbow, and only `wrist` is posed (`torso`, `shoulder`,
+`elbow` and `supination` are refused). The dumbbell is a light one with small plates so
+the hand stays visible, and the framing shows the end of the bench, not all of it. The
+side view cannot show which way the palm faces, so the captions say it. Samples:
+`palms-up-dumbbell-wrist-curl`, `palms-down-dumbbell-wrist-curl`.
+
+### `hip-thrust-side-v1`
+
+Upper back on a support, feet planted, one load across the hips held by both hands
+(#326). Seen from the side, head to the left.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `hips` | the line from the shoulders to the hips, in degrees: 0 level with the shoulders, negative hips down | -45 to 40 | 0 |
+
+`equipment` names exactly one support and one load:
+
+- `flat-bench-v1`: shoulders on the edge of a bench (hip thrusts). The top is `hips` 0 (a
+  straight line from shoulders to knees); about -32 is the bottom.
+- `floor-v1`: shoulders on the floor (glute bridges). `hips` 0 is the hips on the floor;
+  about 24 is the top.
+- `barbell-v1` lies across the hips, both hands on the bar; at the bottom of a bridge
+  the plates rest on the floor. `dumbbell-v1` lies across the hips, held at both ends.
+
+The legs are solved to the feet and the arms to the load, so the contacts are the upper
+back on the support, both feet on the floor and both hands on the load. Samples:
+`barbell-hip-thrust`, `hip-thrust`, `dumbbell-hip-thrust`, `barbell-glute-bridge`.
+
+### EZ bar and dumbbell grips (#320)
+
+`ez-bar-v1` (on `grounded-side-v1` and `seated-bench-v1`) is drawn with its bends and
+the usual plates. `"grip": { "width": "standard" }` puts the hands on the outer angled
+parts (15 either side), `"close"` on the inner bends (9); both sit on the bar line and
+each hand has a contact on the bar. `palms` is `up` or `down`, described not drawn.
+Samples: `ez-bar-curl`, `close-grip-ez-bar-curl`.
+
+Paired dumbbells on `grounded-side-v1` and `seated-bench-v1` take
+`"grip": { "palms": "neutral" }` (handles front to back, square to the forearm: a
+hammer grip) or `"across"` (the usual palms-up handle). One dumbbell uses `supination`
+instead. A waiter curl is the standing two-hand upright hold (`dumbbell-goblet-v1`)
+curled from the thighs: sample `waiter-curl`.
+
 ### `seated-side-v1`
 
 Seated on a machine seat facing right, hips at (0, 52, 0) on the seat; the legs
@@ -183,9 +452,57 @@ moves along the machine's own path, so the cable and pulley line up at every fra
 | `lat-pulldown-v1` | floor at (42, 4), thighs under the pad | from overhead (8, 160) to the upper chest (16, 98) | wide bar, hands 32 either side |
 | `seated-row-v1` | footplate at (64, 22) | from arms long (64, 82) to the stomach (18, 72) | close V handle, hands 4 either side |
 
+Lat pulldown grips (#321): `"grip": { "width": ..., "palms": ... }` with width
+`standard` (32), `wide` (40), `shoulder` (15) or `close` (a V handle, 4), and palms
+`down`, `up` or `neutral`. Palms show only in the caption from the side. With
+`single-handle-v1` the near hand holds one handle, pulled toward the near shoulder,
+and the far hand rests on the thigh. Samples: `wide-grip-lat-pulldown`,
+`close-grip-v-bar-pulldown`, `reverse-grip-pulldown`, `single-arm-lat-pulldown`.
+
 Contacts: hips on the seat, both feet on the floor or footplate, both hands on the
 handle. Leaning back too far at full reach puts the handle out of reach, and the
 checks say so.
+
+Pressing machines (#318) have no cable: each handle is on a lever, so it moves on an
+arc about the lever's pivot, from its start to its end (`pull` 0 to 1). A back pad is
+set along the first pose's torso, and the back stays on it (keep `torso` the same in
+every pose). Stack machines draw a weight stack behind the seat; plate-loaded ones carry
+plates on each lever. All have the feet on the floor at (42, 4).
+
+| equipment | pivot | handle from, to | grip |
+| --- | --- | --- | --- |
+| `chest-press-v1`, `lever-chest-press-v1` | above and behind the head (-6, 196) | mid-chest (22, 100) to arms almost straight (54, 116) | 19 |
+| `lever-incline-press-v1` | (-40, 186); use `torso` about -20 | upper chest (8, 108) up and forward to (34.5, 133) | 19 |
+| `lever-decline-press-v1` | above the front (90, 170) | lower chest (18, 98) down and forward to (45, 79) | 19 |
+| `shoulder-press-v1`, `lever-shoulder-press-v1` | behind the seat (-56, 130) | ear height (4, 120) to overhead (-7, 166) | 22 |
+| `dip-machine-v1` | in front (56, 70) | beside the ribs (-4, 78) down to the hips (0.7, 45) | 20 |
+| `row-machine-v1`, `lever-row-v1` | high in front (75, 200) | arms long (60, 82) back to the lower chest (29, 90) | 16 |
+
+The rows (#321) have a chest pad instead of a back pad: it sits along the first pose's
+torso, in front of the chest, on an arm from the machine's upright, and the chest stays
+on it. Their weight stack stands in front of the machine.
+
+Samples: `machine-chest-press`, `hammer-strength-incline-press`, `machine-shoulder-press`,
+`machine-triceps-dip`, `machine-row`, `hammer-strength-iso-row`.
+
+### `support-side-v1`
+
+Held up by the hands (#318), seen from the side, facing right. The body is posed from
+the hips and then moved as a whole so the hands sit on the fixed handles, so the hands
+never drift. `assisted-dip-v1` is the assisted dip machine: dip handles at (0, 124), 22
+either side, on a tall frame behind, and an assist pad under the knees on a lever that
+rides with them. The feet hang behind the pad and must stay off the floor.
+`assisted-pullup-v1` (#321) is the same machine with the handles at the top of the
+frame, (10, 206), 24 either side, for the assisted pull-up.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean forward from straight up | -20 to 60 | 0 |
+| `shoulder`, `elbow` | the arm, as on `grounded-side-v1`: shoulder from the line of the torso (negative behind), elbow bend | -90 to 180, 0 to 150 | 0 |
+| `hip` | thighs forward from straight down | -20 to 120 | 0 |
+| `knee` | shins back from the line of the thighs; 90 kneels | 0 to 150 | 0 |
+
+Samples: `assisted-dip`, `assisted-pull-up`.
 
 ### `supine-bench-v1`
 
@@ -196,11 +513,45 @@ posed on its own with a `near_` or `far_` joint. viewBox `18 70 240 166`, origin
 
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
-| `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench) | 0 to 95 | 0 |
-| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical | 0 to 130 | 0 |
+| `near_shoulder`, `far_shoulder` | upper arm from pointing straight up (0) out to the side (90 is level with the bench). Below 0 brings the arm in across the chest (squeeze press); past 95 the upper arm reaches the floor in a floor press | -25 to 110 | 0 |
+| `near_elbow`, `far_elbow` | bend; 0 is a straight arm. With elbow equal to shoulder the forearm is vertical; past it the forearm points in toward the chest (Tate press) | 0 to 160 | 0 |
 | `near_tuck`, `far_tuck` | upper arm swung from square to the body towards the hips | 0 to 70 | 0 |
+| `near_over`, `far_over` | the whole arm turned back over the head, about the line across the shoulders: 0 pointing up, about 100 behind the head (pullovers, #319) | 0 to 160 | 0 |
+| `near_fold`, `far_fold` | the forearm bent back toward the head from the upper arm (PJR pullover) | 0 to 150 | 0 |
+| `near_sweep`, `far_sweep` | the whole arm turned about the line out of the chest, toward the hips (positive) or the head (negative). With `shoulder` about 85 and straight arms, the arms sweep from beside the hips to over the head (around the world, #316) | -90 to 90 | 0 |
 
-Contacts: back and hips on the bench, near and far foot on the floor.
+Contacts: back and hips on the support, near and far foot on the floor.
+
+#### Supports, one dumbbell and grips (#315)
+
+Every lying guide (`supine-bench-v1`, `supine-barbell-v1`) names exactly one support in
+`equipment`. The body is placed in the support's frame (hips, the line to the head, and
+out of the chest), and the arms, tuck and bar path follow that frame, so the same joint
+values mean the same thing on every support. Flat-bench guides draw exactly as before.
+
+| support | body | feet | picture |
+| --- | --- | --- | --- |
+| `flat-bench-v1` | hips (0, 49), back level | (44, 4, ±9) | fixed viewBox |
+| `incline-bench-v1` | hips on the seat at (0, 52), back along a 30-degree pad | (42, 4, ±10) | framed to fit the loop |
+| `floor-v1` (supine-bench-v1 only) | hips (0, 10) on the floor, knees bent | (30, 4, ±10) | framed to fit the loop |
+
+On the floor, elbows and hands can rest on it but not sink into it: the checks report
+`the near elbow goes N units into the floor`. A floor-press bottom with the upper arms
+on the floor is about `shoulder` 106, `elbow` 106, `tuck` 40.
+
+Pullovers (#319) hold one dumbbell in both hands (`dumbbell-goblet-v1`, handle along the
+forearms) or an EZ bar (`ez-bar-v1`, with `grip.width` `standard` or `close`, hands on its
+bends). Bring the hands together with `shoulder` just below 0. Samples:
+`dumbbell-pullover`, `ez-bar-pullover`, `ez-bar-pjr-pullover`.
+
+`dumbbell-v1` instead of `dumbbell-pair-v1` puts one dumbbell in the near hand; the far
+arm is still posed (for example resting on the floor beside the body). Use one or the
+other, not both. A dumbbell grip is `"grip": { "palms": "neutral" }` (palms facing each
+other, handles along the body) or `"across"` (the usual angle). Samples:
+`dumbbell-floor-press`, `one-arm-dumbbell-floor-press`, `incline-dumbbell-press`,
+`incline-barbell-press`, `dumbbell-squeeze-press` (neutral, dumbbells kept together),
+`alternating-dumbbell-bench-press` (one arm still), `tate-press` (elbows flared, dumbbells
+to the chest) and `reverse-grip-bench-press` (`medium`, palms up) in `docs/guides/samples/`.
 
 ### `hinge-bench-side-v1`
 
@@ -222,14 +573,21 @@ so. Contacts: far knee and far hand on the bench, near foot on the floor.
 
 | id | rigs | where it sits |
 | --- | --- | --- |
-| `dumbbell-v1` | `standing-side-v1`, `grounded-side-v1`, `hinge-bench-side-v1` | Centred on the near hand. Standing: handle square to the forearm and turned by `supination`. Hinge rig: neutral grip, handle along x (front to back). |
+| `dumbbell-v1` | `standing-side-v1`, `grounded-side-v1`, `hinge-bench-side-v1`, `hip-thrust-side-v1` | Centred on the near hand. Standing: handle square to the forearm and turned by `supination`. Hinge rig: neutral grip, handle along x (front to back). Hip thrust: across the hips, held at both ends. |
 | `dumbbell-goblet-v1` | `grounded-side-v1` | One dumbbell held upright at the chest by both hands: the forearms angle in so the hands meet, and the dumbbell's centre is the middle of the hands + (3, −10, 0). |
 | `dumbbell-pair-v1` | `supine-bench-v1` | One dumbbell in each hand, handle along z (across the body), each moving only with its own arm. |
 | `dumbbell-pair-v1` on `grounded-side-v1` | `grounded-side-v1` | One dumbbell in each hand, handle across the body (palms facing the thighs). |
-| `barbell-v1` | `grounded-side-v1`, `supine-barbell-v1` | Bar along z through the middle of the hands; bumper plates at 34 to 44 either side. |
+| `barbell-v1` | `grounded-side-v1`, `supine-barbell-v1`, `hip-thrust-side-v1` | Bar along z through the middle of the hands; bumper plates at 34 to 44 either side. |
 | `barbell-back-v1` | `grounded-side-v1` | Bar on the upper back, 7 behind and 3 below the shoulder line; hands solved to it. |
 | `lat-pulldown-v1`, `seated-row-v1` | `seated-side-v1` | The machine: frame, seat, pad or footplate, pulley, cable and handle, all fixed. |
-| `flat-bench-v1` | `supine-bench-v1`, `hinge-bench-side-v1`, `supine-barbell-v1` | Fixed. Supine: x −118 to 16, z −13 to 13, pad top 39. Hinge: x −62 to 64, z −27 to 3, pad top 44. 7-unit pad on two legs. |
+| `row-machine-v1`, `lever-row-v1` | `seated-side-v1` | Row machines (#321): handles on levers hanging from a pivot high in front, a chest pad, and a weight stack or plates. |
+| `cable-mid-v1`, `band-mid-v1` | `grounded-side-v1` | A cable column or band post 56 ahead of the first pose's hands, the pulley or hook level with them (#321). |
+| `assisted-pullup-v1` | `support-side-v1` | The assisted dip machine's frame and knee pad, with handles at the top (#321). |
+| `cable-crossover-high-v1` | `standing-front-v1` | A column each side with its pulley at the top, y 186 (#321). |
+| `kettlebell-two-hand-v1` | `grounded-side-v1` | One kettlebell in both hands: the hands meet and the bell hangs 12 beyond them along the forearms. |
+| `cable-low-v1` | `grounded-side-v1` | Cable column and low pulley at x −72 behind the figure; the rope is at the middle of the hands. |
+| `back-extension-v1` | `seated-bench-v1` | Seat, a pad behind the upper back on a lever that turns with the torso, and a shin roller. No load. |
+| `flat-bench-v1` | `supine-bench-v1`, `hinge-bench-side-v1`, `supine-barbell-v1`, `hip-thrust-side-v1` | Fixed. Supine: x −118 to 16, z −13 to 13, pad top 39. Hinge: x −62 to 64, z −27 to 3, pad top 44. 7-unit pad on two legs. |
 
 The weights are always placed from the hand in the same frame, so they can't lag
 or float; the checks confirm the gap is 0.
@@ -287,6 +645,50 @@ Then add the exercise to `web/guides/index.json`.
 A guide is complete only after both the asset review and the in-app check pass.
 Generated pictures are never the authority on form; the references are.
 
+## Checking a batch
+
+Check a batch of guides together with one command (#305):
+
+```sh
+node docs/guides/batch.mjs barbell-row dumbbell-bent-over-row
+node docs/guides/batch.mjs --manifest batch.json
+```
+
+A manifest names the batch and records exercises that can't be drawn yet:
+
+```json
+{
+  "batch": "#315 curls",
+  "slugs": ["barbell-curl", "reverse-grip-barbell-curl", "zottman-curl"],
+  "blocked": { "zottman-curl": "grip turns over mid-rep" }
+}
+```
+
+It refuses unknown or duplicate slugs. For every exercise it finds the guide (listed in
+`web/guides/index.json`, written but not listed, missing, or blocked) and runs the format,
+contact, grip and framing checks (`problems()`). It then regenerates the previews for the
+batch, which also refreshes `web/guides/renders.json` for the whole index (the `legacy`
+baseline is kept), and runs the full guide suite. The report lists each exercise, its sheet,
+any problems, the suite's result and coverage:
+
+```
+Movement guide batch: #315 curls
+Requested 3: 2 indexed, 0 not indexed, 0 missing, 1 blocked
+
+  ok    barbell-curl  indexed  docs/guides/barbell-curl/sheet.svg
+  ok    reverse-grip-barbell-curl  indexed  docs/guides/reverse-grip-barbell-curl/sheet.svg
+  BLOCK zottman-curl  blocked  (grip turns over mid-rep)
+
+Previews: generated
+Guide suite (tests/guides.test.mjs): passed (307 passed, 0 failed)
+Coverage: 18 of 271 built-in exercises have a guide in web/guides/index.json
+```
+
+It exits 1 when anything fails (a problem, a missing or unlisted guide, the previews or
+the suite) and 2 for a bad command line. Blocked exercises are reported, not failed. A pass
+is technical only: still compare the poses with the references and look at every sheet.
+The tests for the command itself are `node tests/guide-batch.test.mjs`.
+
 ## Review checklist
 
 - [ ] Slug is the exact built-in exercise; never a merely similar movement.
@@ -298,6 +700,7 @@ Generated pictures are never the authority on form; the references are.
 - [ ] Descriptions agree with the written cue and are one sentence each.
 - [ ] `node tests/guides.test.mjs` passes; previews regenerated.
 - [ ] Checked in the app at 320px and 402px.
+- [ ] Sheet and in-between frames inspected; validation recorded with `docs/guides/validate.mjs`.
 
 ## The player
 
@@ -316,15 +719,28 @@ Generated pictures are never the authority on form; the references are.
 
 ## Coverage
 
-| | |
-| --- | --- |
-| Guides | 5 (`dumbbell-curl` pilot; `goblet-squat`, `dumbbell-bench-press`, `one-arm-dumbbell-row`, `hammer-curl`) |
-| Rig samples (not shown in the app) | 11, one per setup, in `docs/guides/samples/` |
-| Built-in exercises | see `node tests/guides.test.mjs` (it counts them) |
-
-The full inventory and batches come next (#260). Don't call the library complete
-while exercises remain without a guide or a documented exclusion.
+`node docs/guides/batch.mjs` and `node docs/guides/validate.mjs --status` report coverage
+from `web/guides/index.json` and `web/guides/validations.json`; the batch issues under #262
+and #263 track each exercise. Don't keep a handwritten count here, and don't call the library
+complete while exercises remain without a guide or a documented exclusion.
 
 ## Render fingerprints and admin review
 
 Regenerate `web/guides/renders.json` with `node docs/guides/render-previews.mjs` after changing poses or renderer code. A targeted preview run also refreshes fingerprints for the full index. The fingerprint covers pose SVGs and sampled in-between frames. The fixed `legacy` entries preserve existing file-only review revisions for unchanged launch artwork. Changes to guide data or its rendered fingerprint return that guide to admin review.
+
+## Agent validation (#305)
+
+After inspecting a guide's rendered sheet and in-between frames against its references and
+written cue, record it:
+
+```sh
+node docs/guides/validate.mjs --checks "What was compared" <slug> [<slug> ...]
+node docs/guides/validate.mjs --status
+```
+
+`web/guides/validations.json` stores, per slug, the revision that was inspected (worked out
+exactly as `GuideReviews::guides()` does), the date, `by` (always the agent, ending in
+`(agent)`), the checks and the references. A guide whose current revision is recorded shows as
+**Agent validated** in the admin review and needs no action; it is not a Good decision. A
+flag, a reopen, or any change to the file or the drawing puts it back in Pending. See
+`docs/guide-revision-pipeline.md`.

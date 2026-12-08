@@ -1,0 +1,100 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "arnold-press",
+  "title": "Arnold press",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Start with the dumbbells at shoulder height and palms facing you.",
+      "joints": {
+        "near_flex": 80,
+        "far_flex": 80,
+        "near_elbow": 150,
+        "far_elbow": 150,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "turn",
+      "label": "Turn",
+      "description": "Open your elbows outward and turn your palms forward as you press.",
+      "joints": {
+        "near_flex": 30,
+        "far_flex": 30,
+        "near_abduct": 70,
+        "far_abduct": 70,
+        "near_elbow": 100,
+        "far_elbow": 100,
+        "near_rotate": 70,
+        "far_rotate": 70,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "overhead",
+      "label": "Overhead",
+      "description": "Finish overhead with a steady torso.",
+      "joints": {
+        "near_abduct": 168,
+        "far_abduct": 168,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Reverse the turn as you lower the dumbbells back to your shoulders.",
+      "joints": {
+        "near_flex": 30,
+        "far_flex": 30,
+        "near_abduct": 70,
+        "far_abduct": 70,
+        "near_elbow": 100,
+        "far_elbow": 100,
+        "near_rotate": 70,
+        "far_rotate": 70,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked elbows traveling from front to sides as the weights press overhead and the return reverses the same path."
+    ],
+    "references": [
+      "https://www.strengthlog.com/arnold-press/"
+    ],
+    "limitations": [
+      "The rig shows the shoulder rotation and handle axis; finger and palm facing are cued in text."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -17,6 +17,8 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const v3sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const v3unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 const v3mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
 // Built-in exercise slugs, straight from the catalog.
@@ -29,6 +31,18 @@ check('the index has the expected format', index.format === 'thoenefit-movement-
 const manifest = JSON.parse(read('web/guides/renders.json'));
 check('render fingerprints match every indexed guide', JSON.stringify(manifest.renders) === JSON.stringify(renderHashes(root, index.guides)), 'Run node docs/guides/render-previews.mjs');
 check('legacy render fingerprints are valid', manifest.legacy && Object.values(manifest.legacy).every((hash) => /^[0-9a-f]{64}$/.test(hash)));
+
+// Agent validations (#305): agent-only records against current-format revisions, for indexed guides.
+{
+  const v = JSON.parse(read('web/guides/validations.json'));
+  const recs = Object.entries(v.guides || {});
+  check('agent validations have the expected format', v.format === 'thoenefit-guide-validations' && v.version === 1 && typeof v.guides === 'object');
+  check('every agent validation is for an indexed guide', recs.every(([slug]) => Object.hasOwn(index.guides, slug)), recs.filter(([slug]) => !Object.hasOwn(index.guides, slug)).map(([s]) => s).join(', '));
+  check('every agent validation names the agent, a date, its checks and a revision, never a person\'s decision', recs.every(([, r]) => /^[0-9a-f]{12}$/.test(r.revision) && /^\d{4}-\d{2}-\d{2}$/.test(r.validated) && /\(agent\)$/.test(r.by) && typeof r.checks === 'string' && r.checks.length > 20 && !('decision' in r)));
+  const { status } = await import('../docs/guides/validate.mjs');
+  const st = status();
+  console.log(`  info  agent-validated at the current version: ${st.validated.length} of ${Object.keys(index.guides).length}${st.stale.length ? `; changed since validation: ${st.stale.join(', ')}` : ''}${st.missing.length ? `; never validated: ${st.missing.join(', ')}` : ''}`);
+}
 
 for (const [slug, file] of Object.entries(index.guides)) {
   console.log(`Guide ${slug}`);
@@ -103,7 +117,9 @@ for (const g of [...samples, ...shipped]) {
       for (const side of ['near', 'far']) {
         worst = Math.max(worst,
           Math.abs(dist3(P[`${side}Hip`], P[`${side}Knee`]) - 44), Math.abs(dist3(P[`${side}Knee`], P[`${side}Ankle`]) - 44),
-          Math.abs(dist3(P[`${side}Shoulder`], P[`${side}Elbow`]) - 34), Math.abs(dist3(P[`${side}Elbow`], P[`${side}Hand`]) - 30));
+          Math.abs(dist3(P[`${side}Shoulder`], P[`${side}Elbow`]) - 34), Math.abs(dist3(P[`${side}Elbow`], P[`${side}Wrist`] || P[`${side}Hand`]) - 30),
+          // With a wrist (#322), the hand stays a hand's length past it.
+          P[`${side}Wrist`] ? Math.abs(dist3(P[`${side}Wrist`], P[`${side}Hand`]) - 8) : 0);
       }
       worst = Math.max(worst, Math.abs(dist3(P.hip, P.shoulderC) - 54));
     }
@@ -141,7 +157,7 @@ console.log('What each new setup has to show');
   check('row: a torso too upright for the far hand to reach the bench is reported', problems(upright, { slugs }).some((e) => /far hand on the bench drifts/.test(e)), problems(upright, { slugs }).join('; '));
   const wrongCam = structuredClone(sq);
   wrongCam.camera = 'side-three-quarter';
-  wrongCam.equipment = ['flat-bench-v1'];
+  wrongCam.equipment = ['preacher-bench-v1'];
   const errs = problems(wrongCam, { slugs });
   check('the wrong camera or equipment for a rig is reported', errs.some((e) => /camera must be "side"/.test(e)) && errs.some((e) => /not available on the grounded-side-v1 rig/.test(e)), errs.join('; '));
 }
@@ -281,7 +297,246 @@ console.log('Straight-bar grips (#262)');
     && bad({ width: 'shoulder', palms: 'sideways' }).some((e) => /palms must be/.test(e))
     && bad({ width: 'shoulder', palms: 'up', thumbs: 'out' }).some((e) => /only width and palms/.test(e))
     && bad({ width: 'shoulder', palms: 'up' }, JSON.parse(read('web/guides/hammer-curl.json'))).some((e) => /only for a barbell/.test(e)));
-  check('the grip table covers the standing and bench barbell rigs', Object.keys(GRIPS).join() === 'grounded-side-v1,supine-barbell-v1');
+  check('the grip table covers the standing, seated and bench barbell rigs', Object.keys(GRIPS).join() === 'grounded-side-v1,seated-bench-v1,supine-barbell-v1');
+}
+
+console.log('Dumbbell plate in front of the hand as the palm turns (#355)');
+{
+  const curl = JSON.parse(read('web/guides/dumbbell-curl.json'));
+  const turned = curl.poses.filter((p) => (p.joints.supination ?? 0) > 0);
+  const fistBeforePlate = (svg) => { const plate = svg.indexOf('class="g-dumbbell-near"'); return plate > 0 && svg.lastIndexOf('class="g-body"', plate) > svg.indexOf('class="g-dumbbell"'); };
+  check(`curl: once the palm turns, the near plate is drawn over the fist (${turned.length} poses)`, turned.length >= 2 && turned.every((p) => fistBeforePlate(render(curl, p.joints, { id: 'd' }))));
+  check('curl: with the palm facing the thigh the dumbbell is drawn whole, behind the fist, as before', curl.poses.filter((p) => !(p.joints.supination > 0)).every((p) => !render(curl, p.joints, { id: 'd' }).includes('g-dumbbell-near')));
+  const hammer = JSON.parse(read('web/guides/hammer-curl.json'));
+  check('the hammer curl (palm never turns) renders exactly as its committed previews', hammer.poses.every((p) => `${render(hammer, p.joints, { id: `hammer-curl-${p.id}`, arrowDir: p.arrow, label: `${hammer.title}, ${p.label}: ${p.description}` })}\n` === read(`docs/guides/hammer-curl/${p.id}.svg`)));
+}
+
+console.log('Bench and floor presses (#315)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const deg = (v) => (Math.atan2(v[1], -v[0]) * 180) / Math.PI;
+  const floor = sample('dumbbell-floor-press');
+  check('floor press: back and hips on the floor, feet planted, knees up', frames(floor).every(({ P, contacts }) => ['back on the floor', 'hips on the floor', 'near foot on the floor', 'far foot on the floor'].every((n) => contacts.some((c) => c.name === n && dist3(c.at, c.target) < 1e-9)) && P.nearKnee[1] > 40));
+  check('floor press: at the bottom the upper arms rest on the floor, not in it', (() => { const { P } = at(floor, 'bottom'); return [P.nearElbow, P.farElbow].every((e) => e[1] >= 4 && e[1] < 6); })() && checkLoop(floor).sink === 0);
+  const sunk = structuredClone(floor);
+  Object.assign(sunk.poses[1].joints, { near_shoulder: 110, near_tuck: 20 });
+  check('floor press: an elbow pushed into the floor is reported', problems(sunk, { slugs }).some((e) => /near elbow goes .* into the floor/.test(e)), problems(sunk, { slugs }).join('; '));
+  const one = sample('one-arm-dumbbell-floor-press');
+  check('one dumbbell: only the near hand holds it, and the far arm rests on the floor', frames(one).every(({ P, held }) => held.length === 1 && held[0].id === 'dumbbell-v1' && held[0].hand === P.nearHand && P.farHand[1] >= 4 && P.farHand[1] < 10));
+  const inc = sample('incline-dumbbell-press');
+  check('incline: the back lies along a 30-degree bench, hips on the seat, feet planted, the bench drawn', frames(inc).every(({ P, contacts }) => Math.abs(deg(v3sub(P.shoulderC, P.hip)) - 30) < 1e-9 && contacts.filter((c) => /on the bench|on the floor/.test(c.name)).every((c) => dist3(c.at, c.target) < 1e-9)) && render(inc, inc.poses[0].joints, { id: 'i' }).includes('g-bench'));
+  const incBar = sample('incline-barbell-press');
+  check('incline barbell: both hands on the bar from the upper chest to lockout over the shoulders', frames(incBar).every(({ contacts }) => contacts.filter((c) => /hand on the bar/.test(c.name)).length === 2 && contacts.every((c) => dist3(c.at, c.target) < 0.05)) && (() => { const top = at(incBar, 'top'); return top.held[0].center[1] - top.P.shoulderC[1] > 45; })());
+  const squeeze = sample('dumbbell-squeeze-press');
+  check('squeeze press: palms facing, handles along the body, dumbbells pressed together the whole way', frames(squeeze).every(({ P, held }) => held.length === 2 && held.every((h) => Math.abs(h.axis[0]) > 0.99) && Math.abs(Math.abs(P.nearHand[2] - P.farHand[2]) - 17) < 2));
+  const alt = sample('alternating-dumbbell-bench-press');
+  check('alternating press: each arm lowers on its own while the other stays up', (() => { const a = at(alt, 'top'); const b = at(alt, 'near'); const c = at(alt, 'far'); return dist3(a.P.farHand, b.P.farHand) < 1e-9 && dist3(a.P.nearHand, c.P.nearHand) < 1e-9 && a.P.nearHand[1] - b.P.nearHand[1] > 20 && a.P.farHand[1] - c.P.farHand[1] > 20; })());
+  const tate = sample('tate-press');
+  check('Tate press: elbows flared out wider than the dumbbells, which come down to the chest', (() => { const { P } = at(tate, 'chest'); return Math.abs(P.nearElbow[2]) > Math.abs(P.nearHand[2]) + 15 && P.nearHand[1] - P.nearShoulder[1] < 20; })());
+  const rev = sample('reverse-grip-bench-press');
+  check('reverse-grip bench: palms up, a little wider than shoulder width (38 apart)', rev.grip.palms === 'up' && Math.abs(dist3(at(rev, 'top').P.nearHand, at(rev, 'top').P.farHand) - 38) < 1e-6);
+  const sap = sample('single-arm-dumbbell-press');
+  check('single-arm standing press: one dumbbell, pressed overhead, the free arm hanging still at the side', (() => { const fr = frames(sap); const r = at(sap, 'rack'); const o = at(sap, 'overhead'); return fr.every(({ held, P }) => held.length === 1 && dist3(P.farHand, fr[0].P.farHand) < 1e-9 && P.farHand[1] < P.hip[1] + 5) && o.P.nearHand[1] > o.P.shoulderC[1] + 55 && Math.abs(r.P.nearHand[1] - r.P.shoulderC[1]) < 15; })());
+  const twoSupports = { ...inc, equipment: ['incline-bench-v1', 'flat-bench-v1', 'dumbbell-pair-v1'] };
+  check('a lying guide needs exactly one support, and one dumbbell or a pair', problems(twoSupports, { slugs }).some((e) => /exactly one support/.test(e)) && problems({ ...one, equipment: ['floor-v1', 'dumbbell-v1', 'dumbbell-pair-v1'] }, { slugs }).some((e) => /not both/.test(e)));
+  check('a dumbbell grip takes only palms "across" or "neutral"', problems({ ...squeeze, grip: { palms: 'up' } }, { slugs }).some((e) => /dumbbell grip palms/.test(e)) && problems({ ...squeeze, grip: { palms: 'neutral', width: 'wide' } }, { slugs }).some((e) => /only palms/.test(e)));
+}
+
+console.log('Seated, incline and preacher curls, and the EZ bar (#320)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const holds = (g, names) => frames(g).every(({ contacts }) => names.every((n) => contacts.some((c) => c.name === n && dist3(c.at, c.target) < 1e-9)));
+  const seated = sample('seated-dumbbell-curl');
+  check('seated curl: hips on the bench, feet planted, a dumbbell in each hand, torso upright', holds(seated, ['hips on the bench', 'near foot on the floor', 'far foot on the floor']) && frames(seated).every(({ held }) => held.length === 2) && seated.poses.every((p) => (p.joints.torso ?? 0) === 0));
+  const inc = sample('incline-dumbbell-curl');
+  check('incline curl: the back stays on the 45-degree pad, the arm hangs straight down behind the torso line at the start', holds(inc, ['back on the pad', 'hips on the bench']) && (() => { const { P } = at(inc, 'setup'); return Math.abs(P.nearElbow[0] - P.nearShoulder[0]) < 1e-9 && P.nearShoulder[0] < P.hip[0] - 30; })());
+  const leaves = structuredClone(inc);
+  leaves.poses[1].joints.torso = -30;
+  check('incline: sitting up off the pad is reported', problems(leaves, { slugs }).some((e) => /back on the pad drifts/.test(e)), problems(leaves, { slugs }).join('; '));
+  const hammer = sample('incline-hammer-curl');
+  check('incline hammer: the neutral grip stays neutral (handle front to back) the whole way; the incline curl turns palm up', frames(hammer).every(({ held }) => Math.abs(held[0].axis[2]) < 0.01) && frames(inc).every(({ held }) => held[0].axis[2] > 0.99));
+  const preacher = sample('ez-bar-preacher-curl');
+  check('preacher: both upper arms stay on the pad while the elbows bend', holds(preacher, ['near elbow on the preacher pad', 'near upper arm on the preacher pad', 'far elbow on the preacher pad', 'far upper arm on the preacher pad']) && at(preacher, 'top').P.nearHand[1] > at(preacher, 'bottom').P.nearHand[1] + 30);
+  const lifted = structuredClone(preacher);
+  lifted.poses[1].joints.shoulder = 60;
+  check('preacher: lifting the upper arms off the pad is reported', problems(lifted, { slugs }).some((e) => /on the preacher pad drifts/.test(e)), problems(lifted, { slugs }).join('; '));
+  check('preacher: the pad is drawn', render(preacher, preacher.poses[0].joints, { id: 'p' }).includes('g-bench'));
+  const conc = sample('concentration-curl');
+  const toThigh = (P) => { const a = P.nearHip; const b = P.nearKnee; const ab = [b[0] - a[0], b[1] - a[1]]; const t = Math.max(0, Math.min(1, ((P.nearElbow[0] - a[0]) * ab[0] + (P.nearElbow[1] - a[1]) * ab[1]) / (ab[0] ** 2 + ab[1] ** 2))); return Math.hypot(P.nearElbow[0] - (a[0] + ab[0] * t), P.nearElbow[1] - (a[1] + ab[1] * t)); };
+  check('concentration curl: leaning forward with the elbow braced at the thigh (arm and thigh touching in the side view) and the upper arm still', conc.poses.every((p) => p.joints.torso >= 25) && frames(conc).every(({ P }) => toThigh(P) < 13) && dist3(at(conc, 'bottom').P.nearElbow, at(conc, 'top').P.nearElbow) < 1e-9);
+  const ez = sample('ez-bar-curl');
+  const ezClose = sample('close-grip-ez-bar-curl');
+  const gap = (g) => dist3(at(g, 'setup').P.nearHand, at(g, 'setup').P.farHand);
+  check('EZ bar: hands on the outer bends (30 apart) or the inner bends (18 apart), both on the bar the whole way', Math.abs(gap(ez) - 30) < 1e-6 && Math.abs(gap(ezClose) - 18) < 1e-6 && holds(ez, ['near hand on the bar', 'far hand on the bar']) && holds(ezClose, ['near hand on the bar', 'far hand on the bar']));
+  check('EZ bar: drawn bent, with the plates in front of the near hand', (() => { const svg = render(ez, ez.poses[0].joints, { id: 'e' }); return svg.includes('g-ez') && svg.includes('<polyline') && svg.lastIndexOf('g-metal') > svg.indexOf('g-fist'); })());
+  check('EZ bar on the seated rig needs one support and one load', problems({ ...preacher, equipment: ['preacher-bench-v1', 'flat-bench-v1', 'ez-bar-v1'] }, { slugs }).some((e) => /exactly one support/.test(e)) && problems({ ...preacher, equipment: ['preacher-bench-v1', 'ez-bar-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+  check('an EZ bar grip is "standard" or "close"', problems({ ...ez, grip: { width: 'wide', palms: 'up' } }, { slugs }).some((e) => /EZ bar grip width/.test(e)));
+  const waiter = sample('waiter-curl');
+  check('waiter curl: one dumbbell held upright under both palms, curled from the thighs toward the chin', frames(waiter).every(({ P, held }) => held.length === 1 && held[0].axis.join() === '0,1,0' && dist3(P.nearHand, P.farHand) < 8 && held[0].center[1] < held[0].hand[1]) && at(waiter, 'top').P.nearHand[1] > at(waiter, 'setup').P.nearHand[1] + 40);
+  const neutralPair = { ...seated, grip: { palms: 'neutral' } };
+  check('a neutral grip turns paired dumbbells front to back, square to the forearm, on the seated and standing rigs', frames(neutralPair).every(({ held }) => held.every((h) => Math.abs(h.axis[2]) < 1e-9)) && frames({ ...neutralPair, rig: 'grounded-side-v1', equipment: ['dumbbell-pair-v1'] }).every(({ held }) => held.every((h) => Math.abs(h.axis[2]) < 1e-9)));
+}
+
+console.log('Overhead presses, raises and the kettlebell (#316)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const kb = sample('kettlebell-press');
+  check('kettlebell: one bell, its handle in the near hand and the bell resting behind the forearm, the free arm still', frames(kb).every(({ P, held }) => {
+    const h = held[0];
+    const f = v3unit(v3sub(P.nearHand, P.nearElbow));
+    const back = [-f[1], f[0], 0];
+    const rel = v3sub(h.center, P.nearHand);
+    return held.length === 1 && h.id === 'kettlebell-v1' && h.hand === P.nearHand && rel[0] * back[0] + rel[1] * back[1] > 8 && Math.abs(dist3(h.center, h.hand) - Math.hypot(9, 5)) < 1e-9;
+  }) && (() => { const fr = frames(kb); return fr.every(({ P }) => dist3(P.farHand, fr[0].P.farHand) < 1e-9); })());
+  check('kettlebell: drawn as a bell with a handle, not as a dumbbell, and pressed from the shoulder to overhead', (() => { const svg = render(kb, kb.poses[0].joints, { id: 'k' }); return svg.includes('g-kettlebell') && !svg.includes('g-dumbbell'); })() && at(kb, 'overhead').P.nearHand[1] > at(kb, 'overhead').P.shoulderC[1] + 55 && Math.abs(at(kb, 'rack').P.nearHand[1] - at(kb, 'rack').P.shoulderC[1]) < 15);
+  for (const slug of ['seated-dumbbell-press', 'seated-barbell-shoulder-press']) {
+    const g = sample(slug);
+    check(`${slug}: back on a nearly upright pad and feet planted the whole way, pressing from the shoulders to overhead`, frames(g).every(({ contacts }) => ['back on the pad', 'hips on the bench', 'near foot on the floor', 'far foot on the floor'].every((n) => contacts.some((c) => c.name === n && dist3(c.at, c.target) < 1e-9))) && g.poses.every((p) => p.joints.torso >= -15 && p.joints.torso < 0) && at(g, 'overhead').P.nearHand[1] > at(g, 'overhead').P.shoulderC[1] + 55);
+  }
+  for (const slug of ['barbell-front-raise', 'dumbbell-front-raise']) {
+    const g = sample(slug);
+    const top = at(g, 'raise').P;
+    check(`${slug}: nearly straight arms raised forward to shoulder height`, g.poses.every((p) => p.joints.elbow <= 15) && Math.abs(top.nearHand[1] - top.nearShoulder[1]) < 8 && top.nearHand[0] > top.nearShoulder[0] + 55);
+  }
+  const ctp = sample('biceps-curl-to-shoulder-press');
+  check('curl to press: from the sides, curled to the shoulders, then pressed overhead', at(ctp, 'sides').P.nearHand[1] < at(ctp, 'sides').P.hip[1] + 10 && Math.abs(at(ctp, 'curl').P.nearHand[1] - at(ctp, 'curl').P.shoulderC[1]) < 15 && at(ctp, 'press').P.nearHand[1] > at(ctp, 'press').P.shoulderC[1] + 55);
+  const stp = sample('dumbbell-squat-to-shoulder-press');
+  check('squat to press: feet planted, dumbbells at the shoulders in the squat, overhead at the top', frames(stp).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 1e-9)) && at(stp, 'squat').P.hip[1] < at(stp, 'rack').P.hip[1] - 25 && Math.abs(at(stp, 'squat').P.nearHand[1] - at(stp, 'squat').P.shoulderC[1]) < 15 && at(stp, 'press').P.nearHand[1] > at(stp, 'press').P.shoulderC[1] + 55);
+  const atw = sample('around-the-world');
+  check('around the world: lying on the bench, nearly straight arms sweep from the hips to over the head and back', (() => { const h = at(atw, 'hips').P; const o = at(atw, 'overhead').P; return h.nearHand[0] > h.hip[0] - 15 && o.nearHand[0] < o.shoulderC[0] - 25 && atw.poses.every((p) => p.joints.near_elbow <= 15 && p.joints.near_elbow === p.joints.far_elbow); })() && frames(atw).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 1e-9)));
+}
+
+console.log('Standing front rig: arms out of the side plane (#362)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g).P;
+  const lr = sample('dumbbell-lateral-raise');
+  check('lateral raise: the dumbbell goes out to the side to shoulder height, the free arm stays down', (() => { const t = at(lr, 'raise'); return Math.abs(t.nearHand[1] - t.nearShoulder[1]) < 10 && t.nearShoulder[0] - t.nearHand[0] > 55 && Math.abs(t.nearHand[2]) < 15; })() && (() => { const fr = frames(lr); return fr.every(({ P, held }) => held.length === 1 && held[0].hand === P.nearHand && dist3(P.farHand, fr[0].P.farHand) < 1e-9); })());
+  const ltf = sample('lateral-to-front-raise');
+  check('lateral to front: out to the sides, then around to the front at shoulder height', (() => { const l = at(ltf, 'lateral'); const a = at(ltf, 'across'); const f = at(ltf, 'front'); return l.nearShoulder[0] - l.nearHand[0] > 55 && f.nearHand[2] > 55 && Math.abs(f.nearHand[0] - f.nearShoulder[0]) < 12 && [l, a, f].every((p) => Math.abs(p.nearHand[1] - p.nearShoulder[1]) < 10); })());
+  const ur = sample('barbell-upright-row');
+  check('upright row: a level bar across both hands, pulled to mid-chest with the elbows above the hands', frames(ur).every(({ held, P }) => Math.abs(held[0].axis[0]) > 0.999 && dist3(held[0].center, v3mid(P.nearHand, P.farHand)) < 1e-9) && (() => { const t = at(ur, 'top'); return t.nearElbow[1] > t.nearHand[1] + 4 && Math.abs(t.nearHand[1] - (t.shoulderC[1] - 16)) < 4 && Math.abs(t.nearHand[0] + 13) < 2; })());
+  const cuban = sample('cuban-rotation');
+  check('Cuban rotation: upper arms held out at shoulder height while the forearms turn from down to up', (() => { const d = at(cuban, 'down'); const u2 = at(cuban, 'up'); return dist3(d.nearElbow, u2.nearElbow) < 1e-9 && Math.abs(d.nearElbow[1] - d.nearShoulder[1]) < 3 && d.nearHand[1] < d.nearElbow[1] - 25 && u2.nearHand[1] > u2.nearElbow[1] + 25; })());
+  const arnold = sample('arnold-press');
+  check('Arnold press: elbows start in front, move out to the sides, and finish overhead', (() => { const st = at(arnold, 'start'); const tu = at(arnold, 'turn'); const ov = at(arnold, 'overhead'); return st.nearElbow[2] > 20 && Math.abs(tu.nearElbow[0] - tu.shoulderC[0]) > 30 && ov.nearHand[1] > ov.shoulderC[1] + 55; })());
+  const cross = sample('cross-body-hammer-curl');
+  check('cross-body hammer curl: the upper arm stays at the side while the dumbbell curls across toward the opposite shoulder', (() => { const s0 = at(cross, 'setup'); const t = at(cross, 'top'); return dist3(s0.nearElbow, t.nearElbow) < 1e-9 && t.nearHand[0] > -6 && t.nearHand[1] > t.nearElbow[1] + 15; })() && frames(cross).every(({ held }) => held[0].id === 'dumbbell-v1'));
+  const nm = sample('no-money-curl');
+  check('no-money curl: elbows bent at the sides, the forearms rotate outward without curling', (() => { const i = at(nm, 'in'); const o = at(nm, 'out'); return dist3(i.nearElbow, o.nearElbow) < 1e-9 && i.nearHand[0] - o.nearHand[0] > 20 && Math.abs(i.nearHand[1] - o.nearHand[1]) < 1e-6 && o.farHand[0] - i.farHand[0] > 20; })());
+  check('the front figure is drawn facing the camera, with its own body and no side-view parts', (() => { const svg = render(cuban, cuban.poses[0].joints, { id: 'f' }); return svg.startsWith('<svg') && !/style=|NaN/.test(svg) && (svg.match(/class="g-body"/g) || []).length >= 10; })());
+  check('the front rig holds exactly one load', problems({ ...lr, equipment: ['dumbbell-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+}
+
+console.log('Rows, pullovers and shrugs (#319)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const holdAll = (g) => frames(g).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 0.05));
+  const row = sample('barbell-row');
+  check('barbell row: hinged near parallel, the bar hangs then comes up toward the lower ribs', row.poses.every((p) => p.joints.torso >= 75) && at(row, 'pull').held[0].center[1] - at(row, 'reach').held[0].center[1] > 20);
+  const pendlay = sample('pendlay-row');
+  check('Pendlay row: the bar starts on the floor (plates resting, not sunk)', Math.abs(at(pendlay, 'floor').held[0].center[1] - 20) < 1.5 && checkLoop(pendlay).floor <= 0.5);
+  const unsup = sample('one-arm-unsupported-dumbbell-row');
+  check('unsupported one-arm row: staggered feet, the free hand braced on the front thigh, one dumbbell rowed', holdAll(unsup) && frames(unsup).every(({ contacts, P }) => contacts.some((c) => c.name === 'free hand on the thigh') && P.farAnkle[0] > P.nearAnkle[0] + 10) && at(unsup, 'pull').P.nearHand[1] - at(unsup, 'reach').P.nearHand[1] > 15);
+  const kbRow = sample('kettlebell-row');
+  check('kettlebell row: the bell hangs from the hand while rowing, never on the floor', frames(kbRow).every(({ P, held }) => held[0].id === 'kettlebell-v1' && held[0].center[1] < P.nearHand[1] && Math.abs(dist3(held[0].center, held[0].hand) - 12) < 1e-6));
+  const kbPress = JSON.parse(read('web/guides/kettlebell-press.json'));
+  check('kettlebell press: the bell still rests on the back of the forearm, as shipped', frames(kbPress).every(({ held }) => Math.abs(dist3(held[0].center, held[0].hand) - Math.hypot(9, 5)) < 1e-9));
+  const chest = sample('chest-supported-row');
+  check('chest-supported row: chest and stomach stay on the pad while both dumbbells row', holdAll(chest) && frames(chest).every(({ contacts }) => ['chest on the pad', 'stomach on the pad'].every((n) => contacts.some((c) => c.name === n))) && render(chest, chest.poses[0].joints, { id: 'c' }).includes('g-bench'));
+  const lift = structuredClone(chest);
+  lift.poses[1].joints.torso = 30;
+  check('chest-supported row: lifting the chest off the pad is reported', problems(lift, { slugs }).some((e) => /on the pad drifts/.test(e)));
+  const shrug = sample('barbell-shrug');
+  check('shrugs: the shoulders rise straight up and the bar with them, arms straight', (() => { const a = at(shrug, 'hold'); const b = at(shrug, 'shrug'); return Math.abs(b.P.nearShoulder[1] - a.P.nearShoulder[1] - 6) < 1e-9 && Math.abs(b.held[0].center[1] - a.held[0].center[1] - 6) < 1e-6 && dist3(a.P.shoulderC, b.P.shoulderC) < 1e-9; })());
+  for (const slug of ['smith-machine-bent-over-row', 'smith-machine-behind-the-back-shrug']) {
+    const g = sample(slug);
+    const fr = frames(g);
+    check(`${slug}: the bar stays on the Smith rails (straight up and down) with both hands on it`, holdAll(g) && fr.every(({ held }) => Math.abs(held[0].center[0] - fr[0].held[0].center[0]) < 1e-9) && render(g, g.poses[0].joints, { id: 's' }).includes('g-bench'));
+  }
+  check('behind-the-back shrug: the bar is behind the thighs', (() => { const { P, held } = at(sample('smith-machine-behind-the-back-shrug'), 'hold'); return held[0].center[0] < P.nearKnee[0] - 5; })());
+  const pull = sample('dumbbell-pullover');
+  check('dumbbell pullover: one dumbbell in both hands, from over the chest to behind the head in an arc', frames(pull).every(({ held }) => held.length === 1 && held[0].id === 'dumbbell-goblet-v1') && (() => { const o = at(pull, 'over').P; const s2 = at(pull, 'stretch').P; return o.nearHand[1] > o.shoulderC[1] + 50 && s2.nearHand[0] < s2.shoulderC[0] - 40 && Math.abs(dist3(s2.nearHand, s2.nearShoulder) - dist3(o.nearHand, o.nearShoulder)) < 1e-6; })());
+  for (const [slug, half] of [['ez-bar-pullover', 15], ['ez-bar-pjr-pullover', 9]]) {
+    const g = sample(slug);
+    check(`${slug}: hands on the EZ bar's ${half === 15 ? 'outer' : 'inner'} bends the whole way`, holdAll(g) && frames(g).every(({ P }) => Math.abs(P.nearHand[2] - half) < 0.05));
+  }
+  check('PJR pullover: elbows bend and the upper arms move back, the bar going behind the head', (() => { const b = at(sample('ez-bar-pjr-pullover'), 'behind').P; return b.nearElbow[1] > b.nearHand[1] && b.nearHand[0] < b.shoulderC[0] - 10; })());
+  check('the brace, rails and loads are validated', problems({ ...unsup, equipment: ['dumbbell-pair-v1', 'thigh-brace-v1'] }, { slugs }).some((e) => /thigh-brace-v1/.test(e)) && problems({ ...shrug, equipment: ['dumbbell-pair-v1', 'smith-v1'] }, { slugs }).some((e) => /smith-v1 needs barbell-v1/.test(e)) && problems({ ...pull, equipment: ['flat-bench-v1', 'dumbbell-goblet-v1', 'ez-bar-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+}
+
+console.log('Hinges, swings, thrusts and bridges (#326)');
+{
+  const sample = (slug) => JSON.parse(read(`docs/guides/samples/${slug}.json`));
+  const frames = (g) => {
+    const rig = RIGS3D[g.rig];
+    const out = [];
+    for (let k = 0; k < g.poses.length; k++) for (let i = 0; i < 10; i++) out.push(pose3d(rig, between(rig, g.poses[k].joints, g.poses[(k + 1) % g.poses.length].joints, ease(i / 10)), g));
+    return out;
+  };
+  const at = (g, id) => pose3d(RIGS3D[g.rig], g.poses.find((p) => p.id === id).joints, g);
+  const holdAll = (g) => frames(g).every(({ contacts }) => contacts.every((c) => dist3(c.at, c.target) < 0.05));
+  const all = ['kettlebell-swing', 'kettlebell-suitcase-deadlift', 'cable-pull-through', 'smith-machine-stiff-legged-deadlift', 'barbell-hip-thrust', 'hip-thrust', 'dumbbell-hip-thrust', 'barbell-glute-bridge', 'seated-back-extension-machine'];
+  check('every #326 rig sample passes the guide checks', all.every((slug) => problems(sample(slug), { slugs }).length === 0), all.map((slug) => problems(sample(slug), { slugs }).join('; ')).filter(Boolean).join(' | '));
+
+  const swing = sample('kettlebell-swing');
+  check('kettlebell swing: one bell in both hands, hanging on along the line of the arms, never in the floor', frames(swing).every(({ P, held }) => held.length === 1 && held[0].id === 'kettlebell-two-hand-v1' && Math.abs(P.nearHand[2] - P.farHand[2]) < 7
+    && (() => { const mid = v3mid(P.nearHand, P.farHand); const arm = v3unit(v3sub(mid, v3mid(P.nearElbow, P.farElbow))); const f = v3unit(v3sub(held[0].center, mid)); return Math.abs(dist3(held[0].center, mid) - 12) < 1e-6 && f[0] * arm[0] + f[1] * arm[1] + f[2] * arm[2] > 0.999; })()) && checkLoop(swing).floor <= 0.5);
+  check('kettlebell swing: the bell goes back between the thighs, then floats to about chest height', (() => { const b = at(swing, 'back'); const f = at(swing, 'float'); return b.held[0].center[0] < b.P.nearKnee[0] + 4 && Math.abs(b.held[0].center[2]) < 1 && Math.abs(f.held[0].center[1] - f.P.shoulderC[1]) < 12; })());
+  const suitcase = sample('kettlebell-suitcase-deadlift');
+  check('suitcase deadlift: the bell hangs at the side and rests on the floor at the bottom, not in it', (() => { const b = at(suitcase, 'bottom'); return b.held[0].id === 'kettlebell-v1' && Math.abs(b.held[0].center[1] - 9) < 1.5 && b.held[0].center[2] > 8 && checkLoop(suitcase).floor <= 0.5; })());
+  const pull = sample('cable-pull-through');
+  check('cable pull-through: both hands on one rope between the legs, the cable running back to a low pulley', frames(pull).every(({ P, held }) => held.length === 1 && held[0].id === 'cable-low-v1' && Math.abs(held[0].center[2]) < 1 && held[0].center[0] > -60) && render(pull, pull.poses[0].joints, { id: 'p' }).includes('g-cable') && at(pull, 'hinge').held[0].center[0] < at(pull, 'hinge').P.nearKnee[0]);
+  const sldl = sample('smith-machine-stiff-legged-deadlift');
+  check('Smith stiff-legged deadlift: hinged with soft knees, the bar straight up and down on the rails with both hands on it', holdAll(sldl) && (() => { const fr = frames(sldl); return fr.every(({ held }) => Math.abs(held[0].center[0] - fr[0].held[0].center[0]) < 1e-9); })() && sldl.poses.every((p) => p.joints.knee <= 20) && at(sldl, 'hinge').P.shoulderC[1] < at(sldl, 'top').P.shoulderC[1] - 20);
+
+  for (const slug of ['barbell-hip-thrust', 'hip-thrust', 'dumbbell-hip-thrust']) {
+    const g = sample(slug);
+    check(`${slug}: upper back on the bench, feet planted, hands on the load, hips rising to level with the shoulders`, holdAll(g) && frames(g).every(({ contacts }) => contacts.some((c) => c.name === 'upper back on the bench')) && (() => { const b = at(g, 'bottom'); const t = at(g, 'top'); return Math.abs(t.P.hip[1] - t.P.nearShoulder[1]) < 2 && t.P.hip[1] - b.P.hip[1] > 20 && render(g, g.poses[0].joints, { id: 'h' }).includes('g-bench'); })());
+  }
+  check('dumbbell hip thrust: one dumbbell across the hips', frames(sample('dumbbell-hip-thrust')).every(({ held, P }) => held.length === 1 && held[0].id === 'dumbbell-v1' && held[0].center[1] > P.hip[1]));
+  const bridge = sample('barbell-glute-bridge');
+  check('glute bridge: shoulders on the floor, the bar resting on the hips, plates on (not in) the floor at the bottom', holdAll(bridge) && frames(bridge).every(({ contacts }) => contacts.some((c) => c.name === 'upper back on the floor')) && at(bridge, 'top').P.hip[1] - at(bridge, 'bottom').P.hip[1] > 15 && checkLoop(bridge).floor <= 0.5);
+  const thrustOnly = sample('barbell-hip-thrust');
+  check('the thrust rig wants one support and one load', problems({ ...thrustOnly, equipment: ['flat-bench-v1', 'floor-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one support/.test(e)) && problems({ ...thrustOnly, equipment: ['flat-bench-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+
+  const backExt = sample('seated-back-extension-machine');
+  check('seated back extension: the pad stays on the upper back from forward to upright, no load', holdAll(backExt) && frames(backExt).every(({ contacts, held }) => held.length === 0 && contacts.some((c) => c.name === 'upper back on the pad')) && backExt.poses[0].joints.torso > backExt.poses[1].joints.torso + 30 && render(backExt, backExt.poses[0].joints, { id: 'b' }).includes('g-machine'));
+  check('the back extension machine refuses a load', problems({ ...backExt, equipment: ['back-extension-v1', 'dumbbell-v1'] }, { slugs }).some((e) => /takes no load/.test(e)));
 }
 
 console.log('Format checks catch mistakes');

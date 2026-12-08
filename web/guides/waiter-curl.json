@@ -1,0 +1,58 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "waiter-curl",
+  "title": "Waiter curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-goblet-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 550
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Hold one dumbbell upright at your thighs with both palms under its top plate.",
+      "joints": {
+        "shoulder": 0,
+        "elbow": 12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Curl toward your chin while keeping the top plate level like a tray, then lower slowly.",
+      "joints": {
+        "shoulder": 14,
+        "elbow": 128
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for waiter-curl.",
+      "Checked the two-hand under-plate support, upright dumbbell, level top plate, braced torso and controlled curl."
+    ],
+    "references": [
+      "https://powerliftingtechnique.com/waiter-curls/",
+      "https://fitnessvolt.com/waiter-curl/"
+    ],
+    "limitations": [
+      "The shared goblet hold approximates palms beneath the plate without individual finger detail.",
+      "The loop shows working repetitions rather than getting into or out of the setup."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "batch": "#322",
+  "slugs": [
+    "band-curl",
+    "cable-curl",
+    "palms-down-dumbbell-wrist-curl",
+    "palms-up-dumbbell-wrist-curl",
+    "overhead-cable-curl",
+    "machine-preacher-curl",
+    "machine-biceps-curl",
+    "single-arm-cable-curl",
+    "reverse-dumbbell-curl",
+    "incline-ez-bar-curl"
+  ],
+  "blocked": {}
+}

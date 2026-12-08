@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-squat-to-shoulder-press",
+  "title": "Dumbbell squat to shoulder press",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "rack",
+      "label": "Rack",
+      "description": "Stand with feet planted and dumbbells held at your shoulders, keeping your trunk braced.",
+      "joints": {
+        "shin": 2,
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 40,
+        "elbow": 140
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "squat",
+      "label": "Squat",
+      "description": "Squat with the weights at your shoulders, then stand and press overhead in one motion.",
+      "joints": {
+        "shin": 30,
+        "knee": 110,
+        "torso": 30,
+        "shoulder": 12,
+        "elbow": 145
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Finish standing with the weights overhead, then lower them back to your shoulders.",
+      "joints": {
+        "shin": 0,
+        "knee": 2,
+        "torso": 0,
+        "shoulder": 176,
+        "elbow": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for dumbbell-squat-to-shoulder-press.",
+      "Checked the shoulder rack during the squat and simultaneous leg extension and overhead press on the ascent.",
+      "Kept planted-foot contacts and used a neutral grip as shown in ACE's dumbbell squat-to-press."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/357/squat-to-overhead-press/"
+    ],
+    "limitations": [
+      "The simplified squat depth is approximate; the loop has no jump or leg re-dip.",
+      "Working repetitions only; setup, pickup and putting weights away are not animated."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  },
+  "grip": {
+    "palms": "neutral"
+  }
+}

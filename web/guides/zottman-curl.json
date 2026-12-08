@@ -1,0 +1,99 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "zottman-curl",
+  "title": "Zottman curl",
+  "rig": "standing-side-v1",
+  "camera": "Side view of the working arm, figure facing right",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 550
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "description": "Stand with one dumbbell at your side, palm forward and upper arm still.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 4,
+        "supination": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Curl toward your shoulder with your palm facing up, keeping your wrist straight and upper arm still.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 130,
+        "supination": 1
+      },
+      "arrow": null
+    },
+    {
+      "id": "turn",
+      "label": "Turn down",
+      "description": "At the top, rotate the dumbbell so your palm faces down without moving your upper arm.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 130,
+        "supination": -1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly with your palm down, keeping your upper arm beside your ribs.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 70,
+        "supination": -1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Turn up",
+      "description": "At the bottom, rotate your palm forward again before the next curl, then switch sides after your reps.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 4,
+        "supination": -1
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and asset checks; owner admin review pending)",
+    "checks": [
+      "Compared with the exact Catalog.php cue for zottman-curl.",
+      "Checked palm-forward ascent, a distinct top turn phase, slow palm-down descent and reset at the bottom against the catalog and Catalyst.",
+      "Upper arm, wrist and torso remain fixed; the text identifies the palm-down phase the rig cannot distinguish."
+    ],
+    "references": [
+      "https://www.catalystathletics.com/exercise/915/Zottman-Curl/"
+    ],
+    "limitations": [
+      "One side is shown; repeat with the other arm.",
+      "The loop shows working repetitions rather than getting into or out of the setup.",
+      "Palm up and palm down look alike from the side, so the turn is shown as the dumbbell rotating through a neutral grip at the top and bottom; the labels and descriptions say which way the palm faces."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js; no third-party images or generated frames.",
+    "license": "Part of ThoeneFit"
+  }
+}

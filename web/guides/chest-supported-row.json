@@ -1,0 +1,68 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "chest-supported-row",
+  "title": "Chest-supported dumbbell row",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-pair-v1",
+    "incline-bench-v1"
+  ],
+  "grip": {
+    "palms": "neutral"
+  },
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Keep your chest on the incline pad with both arms hanging straight.",
+      "joints": {
+        "torso": 50,
+        "knee": 10,
+        "shin": 5,
+        "shoulder": -50,
+        "elbow": 0
+      },
+      "arrow": "up",
+      "hold_ms": 400
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Row toward your hips, hold the squeeze, and let your arms straighten again.",
+      "joints": {
+        "torso": 50,
+        "knee": 10,
+        "shin": 5,
+        "shoulder": -140,
+        "elbow": 90
+      },
+      "arrow": "down",
+      "hold_ms": 850
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked pad contact throughout and matched the pulling direction to the catalog."
+    ],
+    "references": [
+      "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/"
+    ],
+    "limitations": [
+      "The loop shows the working repetition with a simplified figure."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

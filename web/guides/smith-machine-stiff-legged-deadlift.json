@@ -1,0 +1,63 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-machine-stiff-legged-deadlift",
+  "title": "Smith machine stiff-legged deadlift",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stand close to the bar with your knees nearly straight.",
+      "joints": {
+        "torso": 0,
+        "knee": 4,
+        "shin": 2,
+        "shoulder": 0,
+        "elbow": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "hinge",
+      "label": "Hinge",
+      "description": "Hinge and slide the bar down your legs to a hamstring stretch, then squeeze your glutes to stand.",
+      "joints": {
+        "torso": 60,
+        "knee": 14,
+        "shin": 0,
+        "shoulder": -20,
+        "elbow": 0
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Used the reference for the hip hinge; checked the catalog\u2019s nearly straight knee and fixed rail path."
+    ],
+    "references": [
+      "https://catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/"
+    ],
+    "limitations": [
+      "The Smith rig shows the working range without hooks."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

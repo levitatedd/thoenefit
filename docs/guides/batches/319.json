@@ -1,0 +1,23 @@
+{
+  "batch": "#319",
+  "slugs": [
+    "barbell-row",
+    "reverse-grip-barbell-row",
+    "pendlay-row",
+    "dumbbell-bent-over-row",
+    "one-arm-unsupported-dumbbell-row",
+    "kettlebell-row",
+    "chest-supported-row",
+    "smith-machine-bent-over-row",
+    "barbell-shrug",
+    "dumbbell-shrug",
+    "smith-machine-behind-the-back-shrug",
+    "dumbbell-pullover",
+    "ez-bar-pullover",
+    "ez-bar-pjr-pullover",
+    "bird-dog-row"
+  ],
+  "blocked": {
+    "bird-dog-row": "Needs floor support for the free hand and knee with the opposite leg extended."
+  }
+}

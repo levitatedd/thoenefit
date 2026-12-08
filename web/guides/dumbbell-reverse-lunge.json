@@ -1,0 +1,115 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-reverse-lunge",
+  "title": "Dumbbell reverse lunge",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 350
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with one dumbbell hanging at your side and your feet under your hips.",
+      "hold_ms": 700,
+      "joints": {
+        "drop": 1,
+        "torso": 2,
+        "shoulder": -2,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "step",
+      "label": "Step back",
+      "description": "Step one foot back, landing on the ball of that foot.",
+      "joints": {
+        "back": -34,
+        "rearLift": 7,
+        "toes": 25,
+        "drop": 6,
+        "hipx": -4,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Bend both knees to lower your back knee toward the floor, with your front foot flat.",
+      "joints": {
+        "back": -68,
+        "toes": 52,
+        "drop": 33,
+        "hipx": -20,
+        "torso": 8,
+        "shoulder": -8,
+        "elbow": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "drive",
+      "label": "Push up",
+      "description": "Push through your front foot to rise.",
+      "joints": {
+        "back": -68,
+        "toes": 46,
+        "drop": 12,
+        "hipx": -12,
+        "torso": 6,
+        "shoulder": -6,
+        "elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Step in",
+      "description": "Bring the back foot forward to stand, then repeat on the other side.",
+      "joints": {
+        "back": -30,
+        "rearLift": 8,
+        "toes": 20,
+        "drop": 4,
+        "hipx": -4,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 4
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "One dumbbell at the side; the rear foot steps back onto the ball of the foot, both knees bend until the back knee hovers above the floor, then the front foot drives back to standing.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/reverse-dumbbell-lunge/",
+      "https://www.strengthlog.com/reverse-body-weight-lunges/"
+    ],
+    "limitations": [
+      "One side is shown; switch legs as the cue says.",
+      "The free arm hangs relaxed."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

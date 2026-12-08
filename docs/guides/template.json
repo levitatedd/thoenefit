@@ -36,14 +36,23 @@
             140
           ],
           "supination": [
-            0,
+            -1,
             1
           ]
         },
-        "sample": "web/guides/dumbbell-curl.json"
+        "sample": "web/guides/dumbbell-curl.json",
+        "defaults": {
+          "torso": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "wrist": 0,
+          "hip": 0,
+          "knee": 0,
+          "supination": 0
+        }
       },
       "grounded-side-v1": {
-        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back.",
+        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back. kettlebell-two-hand-v1: one kettlebell in both hands, hanging along the line of the arms (swings). cable-low-v1: a rope from a low pulley behind, both hands together (pull-throughs). \"stance\": \"split\" (#324): lunges, split squats and step-ups. front/back place the near and far feet, lift/rearLift raise them (step-box-v1 under the near foot, flat-bench-v1 under the rear foot), toes lifts the rear heel, laces lays the rear foot top-down on the bench, drop and hipx place the hips; shin, knee and stagger are not used. kettlebell-goblet-v1: a kettlebell by the horns at the chest. With smith-v1 and barbell-back-v1 the lean is solved to keep the bar on the rails. cable-high-v1 / band-high-v1 (#323): a high pulley or a band anchored high in front; a rope with the hands together (spread parts the ends) or, with a grip, a straight bar.",
         "sample": "docs/guides/samples/goblet-squat.json",
         "camera": "side",
         "equipment": [
@@ -51,7 +60,24 @@
           "dumbbell-v1",
           "dumbbell-pair-v1",
           "barbell-v1",
-          "barbell-back-v1"
+          "barbell-back-v1",
+          "ez-bar-v1",
+          "kettlebell-v1",
+          "thigh-brace-v1",
+          "incline-bench-v1",
+          "smith-v1",
+          "kettlebell-two-hand-v1",
+          "cable-low-v1",
+          "step-box-v1",
+          "flat-bench-v1",
+          "kettlebell-goblet-v1",
+          "cable-high-v1",
+          "band-high-v1",
+          "cable-low-front-v1",
+          "band-floor-v1",
+          "single-handle-v1",
+          "cable-mid-v1",
+          "band-mid-v1"
         ],
         "joints": {
           "shin": [
@@ -64,17 +90,61 @@
           ],
           "torso": [
             -10,
-            75
+            90
           ],
           "shoulder": [
-            -90,
+            -180,
             180
           ],
           "elbow": [
             0,
-            160
+            170
           ],
           "supination": [
+            0,
+            1
+          ],
+          "shrug": [
+            0,
+            6
+          ],
+          "stagger": [
+            0,
+            30
+          ],
+          "front": [
+            -20,
+            80
+          ],
+          "back": [
+            -90,
+            40
+          ],
+          "lift": [
+            0,
+            50
+          ],
+          "rearLift": [
+            0,
+            50
+          ],
+          "toes": [
+            0,
+            70
+          ],
+          "laces": [
+            0,
+            1
+          ],
+          "drop": [
+            -50,
+            50
+          ],
+          "hipx": [
+            -50,
+            60
+          ],
+          "spread": [
             0,
             1
           ]
@@ -85,7 +155,18 @@
           "torso": 0,
           "shoulder": 0,
           "elbow": 0,
-          "supination": 0
+          "supination": 0,
+          "shrug": 0,
+          "stagger": 0,
+          "front": 0,
+          "back": 0,
+          "lift": 0,
+          "rearLift": 0,
+          "toes": 0,
+          "laces": 0,
+          "drop": 0,
+          "hipx": 0,
+          "spread": 0
         },
         "samples": [
           "docs/guides/samples/goblet-squat.json",
@@ -93,51 +174,122 @@
           "docs/guides/samples/deadlift.json",
           "docs/guides/samples/back-squat.json",
           "docs/guides/samples/overhead-press.json",
-          "docs/guides/samples/dumbbell-rdl.json"
+          "docs/guides/samples/dumbbell-rdl.json",
+          "docs/guides/samples/ez-bar-curl.json",
+          "docs/guides/samples/close-grip-ez-bar-curl.json",
+          "docs/guides/samples/waiter-curl.json",
+          "docs/guides/samples/kettlebell-press.json",
+          "docs/guides/samples/barbell-front-raise.json",
+          "docs/guides/samples/dumbbell-front-raise.json",
+          "docs/guides/samples/biceps-curl-to-shoulder-press.json",
+          "docs/guides/samples/dumbbell-squat-to-shoulder-press.json",
+          "docs/guides/samples/barbell-row.json",
+          "docs/guides/samples/reverse-grip-barbell-row.json",
+          "docs/guides/samples/pendlay-row.json",
+          "docs/guides/samples/dumbbell-bent-over-row.json",
+          "docs/guides/samples/one-arm-unsupported-dumbbell-row.json",
+          "docs/guides/samples/kettlebell-row.json",
+          "docs/guides/samples/chest-supported-row.json",
+          "docs/guides/samples/barbell-shrug.json",
+          "docs/guides/samples/dumbbell-shrug.json",
+          "docs/guides/samples/smith-machine-bent-over-row.json",
+          "docs/guides/samples/smith-machine-behind-the-back-shrug.json",
+          "docs/guides/samples/kettlebell-swing.json",
+          "docs/guides/samples/kettlebell-suitcase-deadlift.json",
+          "docs/guides/samples/cable-pull-through.json",
+          "docs/guides/samples/smith-machine-stiff-legged-deadlift.json"
         ]
       },
       "supine-bench-v1": {
-        "use": "Lying face up on a flat bench, feet on the floor; each arm posed on its own.",
+        "use": "Lying face up with dumbbells, each arm posed on its own. Support: flat-bench-v1, incline-bench-v1 (30 degrees) or floor-v1. One dumbbell: dumbbell-v1 (near hand); a pair: dumbbell-pair-v1.",
         "sample": "docs/guides/samples/dumbbell-bench-press.json",
         "camera": "front-three-quarter",
         "equipment": [
           "flat-bench-v1",
-          "dumbbell-pair-v1"
+          "dumbbell-pair-v1",
+          "incline-bench-v1",
+          "floor-v1",
+          "dumbbell-v1",
+          "dumbbell-goblet-v1",
+          "ez-bar-v1"
         ],
         "joints": {
           "near_shoulder": [
-            0,
-            95
+            -25,
+            110
           ],
           "near_elbow": [
             0,
-            130
+            160
           ],
           "near_tuck": [
             0,
             70
           ],
-          "far_shoulder": [
+          "near_sweep": [
+            -90,
+            90
+          ],
+          "near_over": [
             0,
-            95
+            160
+          ],
+          "near_fold": [
+            0,
+            150
+          ],
+          "far_shoulder": [
+            -25,
+            110
           ],
           "far_elbow": [
             0,
-            130
+            160
           ],
           "far_tuck": [
             0,
             70
+          ],
+          "far_sweep": [
+            -90,
+            90
+          ],
+          "far_over": [
+            0,
+            160
+          ],
+          "far_fold": [
+            0,
+            150
           ]
         },
         "defaults": {
           "near_shoulder": 0,
           "near_elbow": 0,
           "near_tuck": 0,
+          "near_sweep": 0,
+          "near_over": 0,
+          "near_fold": 0,
           "far_shoulder": 0,
           "far_elbow": 0,
-          "far_tuck": 0
-        }
+          "far_tuck": 0,
+          "far_sweep": 0,
+          "far_over": 0,
+          "far_fold": 0
+        },
+        "samples": [
+          "docs/guides/samples/dumbbell-bench-press.json",
+          "docs/guides/samples/dumbbell-floor-press.json",
+          "docs/guides/samples/one-arm-dumbbell-floor-press.json",
+          "docs/guides/samples/incline-dumbbell-press.json",
+          "docs/guides/samples/dumbbell-squeeze-press.json",
+          "docs/guides/samples/alternating-dumbbell-bench-press.json",
+          "docs/guides/samples/tate-press.json",
+          "docs/guides/samples/around-the-world.json",
+          "docs/guides/samples/dumbbell-pullover.json",
+          "docs/guides/samples/ez-bar-pullover.json",
+          "docs/guides/samples/ez-bar-pjr-pullover.json"
+        ]
       },
       "hinge-bench-side-v1": {
         "use": "Hinged over a flat bench, far hand and knee on it, near foot on the floor; near arm works.",
@@ -173,7 +325,10 @@
         "camera": "front-three-quarter",
         "equipment": [
           "flat-bench-v1",
-          "barbell-v1"
+          "barbell-v1",
+          "incline-bench-v1",
+          "decline-bench-v1",
+          "smith-v1"
         ],
         "joints": {
           "press": [
@@ -188,15 +343,31 @@
         "defaults": {
           "press": 1,
           "tuck": 50
-        }
+        },
+        "samples": [
+          "docs/guides/samples/barbell-bench-press.json",
+          "docs/guides/samples/incline-barbell-press.json",
+          "docs/guides/samples/reverse-grip-bench-press.json",
+          "docs/guides/samples/close-grip-bench-press.json"
+        ]
       },
       "seated-side-v1": {
-        "use": "Seated at a cable machine (lat pulldown or seated row); the arms follow the handle (pull 0 arms long, 1 end of the pull).",
+        "use": "Seated at a cable or pressing machine: lat pulldown, seated row, chest, incline, decline and shoulder presses, triceps dip. The hands follow the handle (pull 0 start, 1 end); pressing handles ride their lever arc.",
         "sample": "docs/guides/samples/lat-pulldown.json",
         "camera": "side",
         "equipment": [
           "lat-pulldown-v1",
-          "seated-row-v1"
+          "single-handle-v1",
+          "row-machine-v1",
+          "lever-row-v1",
+          "seated-row-v1",
+          "chest-press-v1",
+          "lever-chest-press-v1",
+          "lever-incline-press-v1",
+          "lever-decline-press-v1",
+          "shoulder-press-v1",
+          "lever-shoulder-press-v1",
+          "dip-machine-v1"
         ],
         "joints": {
           "torso": [
@@ -216,6 +387,240 @@
           "docs/guides/samples/lat-pulldown.json",
           "docs/guides/samples/seated-cable-row.json"
         ]
+      },
+      "seated-bench-v1": {
+        "camera": "side",
+        "equipment": [
+          "flat-bench-v1",
+          "incline-bench-v1",
+          "preacher-bench-v1",
+          "dumbbell-v1",
+          "dumbbell-pair-v1",
+          "barbell-v1",
+          "ez-bar-v1",
+          "back-extension-v1",
+          "curl-machine-v1",
+          "triceps-machine-v1",
+          "smith-v1"
+        ],
+        "joints": {
+          "torso": [
+            -60,
+            45
+          ],
+          "shoulder": [
+            -90,
+            180
+          ],
+          "elbow": [
+            0,
+            160
+          ],
+          "supination": [
+            0,
+            1
+          ],
+          "wrist": [
+            -70,
+            70
+          ]
+        },
+        "defaults": {
+          "torso": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "supination": 0,
+          "wrist": 0
+        },
+        "use": "Seated on a bench: flat-bench-v1 (no back), incline-bench-v1 (back pad at the first pose's torso angle) or preacher-bench-v1 (pad under the upper arms of the first pose). Load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1. back-extension-v1: a machine pad behind the upper back that follows the torso; no load.",
+        "samples": [
+          "docs/guides/samples/seated-dumbbell-curl.json",
+          "docs/guides/samples/concentration-curl.json",
+          "docs/guides/samples/incline-dumbbell-curl.json",
+          "docs/guides/samples/incline-hammer-curl.json",
+          "docs/guides/samples/ez-bar-preacher-curl.json",
+          "docs/guides/samples/seated-dumbbell-press.json",
+          "docs/guides/samples/seated-barbell-shoulder-press.json",
+          "docs/guides/samples/seated-back-extension-machine.json"
+        ]
+      },
+      "standing-front-v1": {
+        "camera": "front-three-quarter",
+        "equipment": [
+          "dumbbell-v1",
+          "dumbbell-pair-v1",
+          "barbell-v1",
+          "dumbbell-goblet-v1",
+          "cable-side-v1",
+          "cable-crossover-v1",
+          "cable-crossover-low-v1",
+          "cable-crossover-high-v1",
+          "cable-side-low-v1",
+          "band-floor-v1",
+          "band-behind-v1",
+          "band-hands-v1",
+          "pec-deck-v1",
+          "pec-deck-reverse-v1",
+          "flat-bench-v1",
+          "cable-face-v1"
+        ],
+        "joints": {
+          "torso": [
+            -10,
+            90
+          ],
+          "knee": [
+            0,
+            30
+          ],
+          "width": [
+            0,
+            30
+          ],
+          "turnout": [
+            0,
+            45
+          ],
+          "drop": [
+            0,
+            50
+          ],
+          "stride": [
+            0,
+            40
+          ],
+          "near_flex": [
+            -40,
+            180
+          ],
+          "near_abduct": [
+            -30,
+            180
+          ],
+          "near_rotate": [
+            -90,
+            90
+          ],
+          "near_elbow": [
+            0,
+            150
+          ],
+          "near_palm": [
+            0,
+            1
+          ],
+          "far_flex": [
+            -40,
+            180
+          ],
+          "far_abduct": [
+            -30,
+            180
+          ],
+          "far_rotate": [
+            -90,
+            90
+          ],
+          "far_elbow": [
+            0,
+            150
+          ],
+          "far_palm": [
+            0,
+            1
+          ]
+        },
+        "defaults": {
+          "torso": 0,
+          "knee": 0,
+          "width": 0,
+          "turnout": 0,
+          "drop": 0,
+          "stride": 0,
+          "near_flex": 0,
+          "near_abduct": 0,
+          "near_rotate": 0,
+          "near_elbow": 0,
+          "near_palm": 0,
+          "far_flex": 0,
+          "far_abduct": 0,
+          "far_rotate": 0,
+          "far_elbow": 0,
+          "far_palm": 0
+        },
+        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load. \"stance\": \"wide\" (#324): width spreads the feet, turnout turns the toes out, drop lowers the hips (knee is not used). dumbbell-goblet-v1: one dumbbell hanging from both hands. cable-side-v1 (#323): one handle in the near hand from a high pulley on the far side, the cable crossing in front.",
+        "samples": [
+          "docs/guides/samples/dumbbell-lateral-raise.json",
+          "docs/guides/samples/lateral-to-front-raise.json",
+          "docs/guides/samples/barbell-upright-row.json",
+          "docs/guides/samples/cuban-rotation.json",
+          "docs/guides/samples/arnold-press.json",
+          "docs/guides/samples/cross-body-hammer-curl.json",
+          "docs/guides/samples/no-money-curl.json"
+        ]
+      },
+      "hip-thrust-side-v1": {
+        "camera": "side",
+        "equipment": [
+          "flat-bench-v1",
+          "floor-v1",
+          "barbell-v1",
+          "dumbbell-v1"
+        ],
+        "joints": {
+          "hips": [
+            -45,
+            40
+          ]
+        },
+        "defaults": {
+          "hips": 0
+        },
+        "use": "Upper back on a support (flat-bench-v1, or floor-v1 for bridges), feet planted, one load across the hips (barbell-v1 or dumbbell-v1) held by both hands. One joint: hips (0 = level with the shoulders on the bench; on the floor, 0 = on the floor and up to 40).",
+        "samples": [
+          "docs/guides/samples/barbell-hip-thrust.json",
+          "docs/guides/samples/hip-thrust.json",
+          "docs/guides/samples/dumbbell-hip-thrust.json",
+          "docs/guides/samples/barbell-glute-bridge.json"
+        ]
+      },
+      "support-side-v1": {
+        "use": "Held up by the hands on fixed handles: the body is posed from the hips (torso, shoulder, elbow, hip, knee) and hung from the handles. Assisted dip.",
+        "sample": "web/guides/assisted-dip.json",
+        "camera": "side",
+        "equipment": [
+          "assisted-dip-v1",
+          "assisted-pullup-v1"
+        ],
+        "joints": {
+          "torso": [
+            -20,
+            60
+          ],
+          "shoulder": [
+            -90,
+            180
+          ],
+          "elbow": [
+            0,
+            150
+          ],
+          "hip": [
+            -20,
+            120
+          ],
+          "knee": [
+            0,
+            150
+          ]
+        },
+        "defaults": {
+          "torso": 0,
+          "shoulder": 0,
+          "elbow": 0,
+          "hip": 0,
+          "knee": 0
+        }
       }
     },
     "check": [
@@ -237,6 +642,7 @@
       "supine-barbell-v1": {
         "width": [
           "standard",
+          "medium",
           "shoulder"
         ],
         "palms": [
@@ -252,7 +658,46 @@
         "docs/guides/samples/reverse-grip-barbell-curl.json",
         "docs/guides/samples/wide-grip-barbell-curl.json",
         "docs/guides/samples/close-grip-bench-press.json"
-      ]
+      ],
+      "dumbbells": {
+        "rigs": {
+          "supine-bench-v1": [
+            "across",
+            "neutral"
+          ],
+          "grounded-side-v1": [
+            "across",
+            "neutral"
+          ],
+          "seated-bench-v1": [
+            "across",
+            "neutral"
+          ]
+        },
+        "example": {
+          "palms": "neutral"
+        }
+      },
+      "seated-bench-v1": {
+        "width": [
+          "shoulder",
+          "wide"
+        ],
+        "palms": [
+          "up",
+          "down"
+        ]
+      },
+      "ez_bar": {
+        "width": [
+          "standard",
+          "close"
+        ],
+        "palms": [
+          "up",
+          "down"
+        ]
+      }
     }
   },
   "exercise": "built-in-exercise-slug",

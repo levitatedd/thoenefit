@@ -1,0 +1,82 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-machine-decline-press",
+  "title": "Smith machine decline press",
+  "rig": "supine-barbell-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "decline-bench-v1",
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Set a decline bench under the bar and start with arms extended.",
+      "hold_ms": 700,
+      "joints": {
+        "press": 1,
+        "tuck": 50
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower under control.",
+      "joints": {
+        "press": 0.5,
+        "tuck": 52
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "description": "Lower it to your lower chest.",
+      "joints": {
+        "press": 0,
+        "tuck": 55
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press it back up without locking out hard.",
+      "joints": {
+        "press": 0.5,
+        "tuck": 52
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Decline bench with the ankles under the rollers; the Smith bar runs straight down to the lower chest and back up without a hard lockout.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/decline-smith-machine-bench-press.html",
+      "https://www.bodybuilding.com/exercises/decline-smith-press"
+    ],
+    "limitations": [
+      "From the front three-quarter view the near rail and plates cover part of the chest.",
+      "The decline bench is simplified to a pad, legs and ankle rollers."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

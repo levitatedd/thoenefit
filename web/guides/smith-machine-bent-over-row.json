@@ -1,0 +1,66 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-machine-bent-over-row",
+  "title": "Smith machine bent-over row",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Hinge forward with a flat back and let the Smith bar hang in your hands.",
+      "joints": {
+        "torso": 85,
+        "knee": 40,
+        "shin": 8,
+        "shoulder": -85,
+        "elbow": 0
+      },
+      "arrow": "up",
+      "hold_ms": 400
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Bring the bar toward your lower ribs, squeeze, and lower without standing up.",
+      "joints": {
+        "torso": 85,
+        "knee": 40,
+        "shin": 8,
+        "shoulder": -175,
+        "elbow": 90
+      },
+      "arrow": "down",
+      "hold_ms": 850
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked that the rails constrain the bar to a vertical path while the hinge stays fixed."
+    ],
+    "references": [
+      "https://www.strengthlog.com/barbell-row/",
+      "https://www.strengthlog.com/smith-machine-exercises/"
+    ],
+    "limitations": [
+      "The Smith model shows rails but does not draw rack hooks."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

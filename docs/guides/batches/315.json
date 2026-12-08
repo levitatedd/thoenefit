@@ -1,0 +1,17 @@
+{
+  "batch": "#315 Bench and floor free-weight presses",
+  "slugs": [
+    "one-arm-dumbbell-floor-press",
+    "incline-dumbbell-press",
+    "incline-barbell-press",
+    "reverse-grip-bench-press",
+    "dumbbell-squeeze-press",
+    "alternating-dumbbell-bench-press",
+    "single-arm-dumbbell-press",
+    "dumbbell-floor-press",
+    "single-arm-dumbbell-floor-press",
+    "tate-press",
+    "close-grip-bench-press"
+  ],
+  "blocked": {}
+}

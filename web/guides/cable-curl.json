@@ -1,0 +1,92 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-curl",
+  "title": "Cable curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-low-front-v1"
+  ],
+  "grip": {
+    "width": "shoulder",
+    "palms": "up"
+  },
+  "timing": {
+    "move_ms": 950,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Arms long",
+      "description": "Stand facing the low pulley holding the straight bar, elbows pinned at your sides.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl the bar up without moving your elbows.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 75
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "At chest",
+      "description": "Finish with the bar at your chest.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 8,
+        "elbow": 135
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Resist the cable on the way down.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 70
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Straight bar on a low pulley in front of the feet, palms up, elbows beside the ribs; only the forearms travel from near-straight to the chest.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.healthline.com/health/fitness/cable-curl",
+      "https://www.garagegymreviews.com/cable-biceps-curl"
+    ],
+    "limitations": [
+      "The low pulley is drawn as a short column ahead of the feet; the attachment is a short straight bar.",
+      "Palm orientation is conveyed by the cue and grip metadata. The renderer does not draw individual finger or wrist orientation."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

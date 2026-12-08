@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "single-arm-lat-pulldown",
+  "title": "Single-arm lat pulldown",
+  "rig": "seated-side-v1",
+  "camera": "side",
+  "equipment": [
+    "lat-pulldown-v1",
+    "single-handle-v1"
+  ],
+  "timing": {
+    "move_ms": 1050,
+    "hold_ms": 450
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Thighs under the pad, hold one overhead handle with a long arm.",
+      "hold_ms": 750,
+      "joints": {
+        "torso": -6,
+        "pull": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Drive your elbow down beside your ribs.",
+      "joints": {
+        "torso": -8,
+        "pull": 0.5
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "shoulder",
+      "label": "Shoulder",
+      "description": "Bring the handle down beside your shoulder.",
+      "joints": {
+        "torso": -10,
+        "pull": 1
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Slowly extend your arm. Repeat on the other side.",
+      "joints": {
+        "torso": -8,
+        "pull": 0.5
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Thighs under the pad, one handle in the near hand; the elbow drives down beside the ribs and the handle reaches the shoulder without leaning back, the free hand resting on the thigh.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://barbend.com/single-arm-lat-pulldown/",
+      "https://www.puregym.com/exercises/back/lat-exercises/single-arm-lat-pulldown/"
+    ],
+    "limitations": [
+      "Only the near arm is shown working; the caption says to repeat on the other side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "hammer-strength-incline-press",
+  "title": "Hammer Strength incline press",
+  "rig": "seated-side-v1",
+  "camera": "side",
+  "equipment": [
+    "lever-incline-press-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "chest",
+      "label": "Upper chest",
+      "description": "Set the seat so the handles start at your upper chest.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": -20,
+        "pull": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press up and forward.",
+      "joints": {
+        "torso": -20,
+        "pull": 0.55
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "almost",
+      "label": "Arms long",
+      "description": "Press until your arms are almost straight.",
+      "joints": {
+        "torso": -20,
+        "pull": 1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Return slowly.",
+      "joints": {
+        "torso": -20,
+        "pull": 0.45
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Reclined seat; handles start at the upper chest and press up and forward on the lever arc until the arms are almost straight.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/hammerstrength-incline-chest-press",
+      "https://lifefitness.com/en-gb/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-incline-press"
+    ],
+    "limitations": [
+      "The machine is drawn generically (frame, pad, levers and handles); seat adjustments, lever shapes and handle styles vary between models."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

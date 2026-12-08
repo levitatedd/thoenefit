@@ -1,0 +1,91 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "band-straight-arm-pulldown",
+  "title": "Band straight-arm pulldown",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "band-high-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Set up",
+      "description": "Anchor the band overhead and reach up and forward with straight arms.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 80,
+        "elbow": 10,
+        "spread": 0.4
+      },
+      "arrow": null
+    },
+    {
+      "id": "sweep",
+      "label": "Sweep",
+      "description": "Sweep your hands down in an arc using your lats.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 42,
+        "elbow": 10,
+        "spread": 0.4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "thighs",
+      "label": "Thighs",
+      "description": "Bring your hands to your thighs, arms still straight.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 4,
+        "elbow": 10,
+        "spread": 0.4
+      },
+      "arrow": null
+    },
+    {
+      "id": "reset",
+      "label": "Reset",
+      "description": "Let your hands rise slowly against the band.",
+      "joints": {
+        "knee": 8,
+        "torso": 24,
+        "shoulder": 42,
+        "elbow": 10,
+        "spread": 0.4
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Band anchored high in front; with a slight hinge the hands sweep from eye level to the thighs with straight arms and rise slowly against the band.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.hingehealth.com/resources/articles/straight-arm-pulldown",
+      "https://www.trainwell.net/exercises/band-straight-arm-pulldown"
+    ],
+    "limitations": [
+      "The anchor is drawn as a post; a door anchor works the same way."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

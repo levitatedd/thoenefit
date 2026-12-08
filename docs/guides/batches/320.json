@@ -1,0 +1,24 @@
+{
+  "batch": "#320 Biceps curls with free weights",
+  "slugs": [
+    "ez-bar-curl",
+    "incline-dumbbell-curl",
+    "concentration-curl",
+    "zottman-curl",
+    "seated-dumbbell-curl",
+    "incline-hammer-curl",
+    "barbell-drag-curl",
+    "ez-bar-preacher-curl",
+    "waiter-curl",
+    "close-grip-ez-bar-curl",
+    "barbell-pause-curl",
+    "reverse-grip-barbell-curl",
+    "wide-grip-barbell-curl",
+    "cross-body-hammer-curl",
+    "no-money-curl"
+  ],
+  "blocked": {
+    "cross-body-hammer-curl": "#362: front/three-quarter standing rig with horizontal adduction.",
+    "no-money-curl": "#362: front/three-quarter standing rig with shoulder rotation."
+  }
+}

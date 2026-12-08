@@ -1,0 +1,26 @@
+{
+  "batch": "#316 Free-weight overhead presses and raises",
+  "slugs": [
+    "standing-dumbbell-press",
+    "seated-dumbbell-press",
+    "seated-barbell-shoulder-press",
+    "kettlebell-press",
+    "dumbbell-front-raise",
+    "barbell-front-raise",
+    "biceps-curl-to-shoulder-press",
+    "dumbbell-squat-to-shoulder-press",
+    "around-the-world",
+    "dumbbell-lateral-raise",
+    "lateral-to-front-raise",
+    "barbell-upright-row",
+    "cuban-rotation",
+    "arnold-press"
+  ],
+  "blocked": {
+    "dumbbell-lateral-raise": "#362: standing front/three-quarter rig with shoulder abduction.",
+    "lateral-to-front-raise": "#362: standing front/three-quarter rig with abduction and front raise.",
+    "barbell-upright-row": "#362: standing front/three-quarter rig with shoulder abduction.",
+    "cuban-rotation": "#362: shoulder abduction plus rotation.",
+    "arnold-press": "#362: elbows moving from front to side with palm rotation."
+  }
+}

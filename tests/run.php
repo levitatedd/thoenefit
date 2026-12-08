@@ -751,7 +751,7 @@ file_put_contents("$gr_gdir/index.json", json_encode(['guides' => ['dumbbell-cur
 $gr_gr = new \TF\GuideReviews($db, $gr_gdir);
 $gr_q = $gr_gr->queue();
 $gr_bySlug = fn($gr_q) => array_column($gr_q['guides'], null, 'slug');
-check('the queue lists guides that exist, all pending at first, never an exercise without a guide', array_keys($gr_bySlug($gr_q)) === ['dumbbell-curl', 'goblet-squat'] && $gr_q['counts'] === ['pending' => 2, 'good' => 0, 'revise' => 0]);
+check('the queue lists guides that exist, all pending at first, never an exercise without a guide', array_keys($gr_bySlug($gr_q)) === ['dumbbell-curl', 'goblet-squat'] && $gr_q['counts'] === ['pending' => 2, 'validated' => 0, 'good' => 0, 'revise' => 0]);
 check('each guide carries its exercise name, written cues and batch', $gr_bySlug($gr_q)['goblet-squat']['name'] === 'Dumbbell Goblet Squat' && $gr_bySlug($gr_q)['goblet-squat']['cues'] !== '' && $gr_bySlug($gr_q)['goblet-squat']['batch'] === 'common' && $gr_bySlug($gr_q)['dumbbell-curl']['batch'] === 'pilot');
 $gr_rev = $gr_bySlug($gr_q)['goblet-squat']['revision'];
 check('only the admin can see or decide', throws(fn() => $gr_gr->decide($samRow, 'goblet-squat', $gr_rev, 'good', '', ''), 403) && throws(fn() => $gr_gr->reopen($samRow, 'goblet-squat'), 403));
@@ -761,7 +761,7 @@ check('an unknown decision or a guide that does not exist is refused', throws(fn
 check('a decision for an old revision is refused', throws(fn() => $gr_gr->decide($adminRow, 'goblet-squat', 'abc', 'good', '', ''), 409));
 $gr_q = $gr_gr->decide($adminRow, 'goblet-squat', $gr_rev, 'revise', 'Go deeper at the bottom.', 'bottom');
 $gr_sq = $gr_bySlug($gr_q)['goblet-squat'];
-check('Needs revision is saved with the note, pose, admin and time, and the guide leaves the queue', $gr_sq['status'] === 'revise' && $gr_sq['decision']['note'] === 'Go deeper at the bottom.' && $gr_sq['decision']['pose'] === 'bottom' && $gr_sq['decision']['reviewer'] === 'Mike' && $gr_sq['decision']['at'] !== '' && $gr_q['counts'] === ['pending' => 1, 'good' => 0, 'revise' => 1]);
+check('Needs revision is saved with the note, pose, admin and time, and the guide leaves the queue', $gr_sq['status'] === 'revise' && $gr_sq['decision']['note'] === 'Go deeper at the bottom.' && $gr_sq['decision']['pose'] === 'bottom' && $gr_sq['decision']['reviewer'] === 'Mike' && $gr_sq['decision']['at'] !== '' && $gr_q['counts'] === ['pending' => 1, 'validated' => 0, 'good' => 0, 'revise' => 1]);
 $gr_q = $gr_gr->decide($adminRow, 'dumbbell-curl', $gr_bySlug($gr_q)['dumbbell-curl']['revision'], 'good', '', '');
 check('Mark good needs no note', $gr_bySlug($gr_q)['dumbbell-curl']['status'] === 'good' && $gr_q['counts']['pending'] === 0);
 $gr_q = $gr_gr->decide($adminRow, 'dumbbell-curl', $gr_bySlug($gr_q)['dumbbell-curl']['revision'], 'revise', 'Arrow overlaps the hand.', '');
@@ -809,6 +809,24 @@ check('the admin deciding resolves the flags for that version and keeps them', $
 file_put_contents("$gr_gdir/goblet-squat.json", $gr_guide('goblet-squat', ['upright', 'bottom']));
 $gr_f = $gr_flagged();
 check('a new version keeps earlier flags in its history without counting them as open', $gr_f['status'] === 'pending' && $gr_f['open_flags'] === 0 && count($gr_f['flags']) === 1);
+echo "Agent validation, exception-only review (#305)\n";
+$gr_av = fn(array $guides) => file_put_contents("$gr_gdir/validations.json", json_encode(['format' => 'thoenefit-guide-validations', 'version' => 1, 'guides' => $guides]));
+$gr_cur = $gr_bySlug($gr_gr->queue())['goblet-squat'];
+$gr_av(['goblet-squat' => ['revision' => $gr_cur['revision'], 'validated' => '2026-12-08', 'by' => 'Claude (agent)', 'checks' => 'Sheet and loop inspected.', 'references' => ['ACE']]]);
+$gr_v = $gr_bySlug($gr_gr->queue())['goblet-squat'];
+check('an agent validation of the current version needs nothing from the admin, and is not a Good decision', $gr_v['status'] === 'validated' && $gr_v['decision'] === null && $gr_v['agent']['by'] === 'Claude (agent)' && $gr_gr->queue()['counts']['validated'] === 1 && $gr_gr->queue()['counts']['good'] === 0);
+check('nothing is saved as a decision on the admin\'s behalf', (int) $db->val("SELECT COUNT(*) FROM guide_reviews WHERE slug='goblet-squat' AND revision=?", [$gr_v['revision']]) === 0);
+$gr_av(['goblet-squat' => ['revision' => 'old000000000', 'validated' => '2026-12-01', 'by' => 'Claude (agent)']]);
+check('a validation of an earlier version (changed artwork or poses) no longer counts', $gr_bySlug($gr_gr->queue())['goblet-squat']['status'] === 'pending' && $gr_bySlug($gr_gr->queue())['goblet-squat']['agent'] === null);
+$gr_av(['goblet-squat' => ['revision' => $gr_cur['revision'], 'validated' => '2026-12-08', 'by' => 'Claude (agent)']]);
+$gr_gr->flag($adminRow, 'goblet-squat', 'equipment', '', 'Grip looks off.', time() + 1);
+check('an open flag puts a validated guide in front of the admin', $gr_bySlug($gr_gr->queue())['goblet-squat']['status'] === 'pending');
+sleep(2);
+$gr_gr->decide($adminRow, 'goblet-squat', $gr_cur['revision'], 'revise', 'Agree, fix the grip.', '');
+check('a human decision on the version always wins over the agent check', $gr_bySlug($gr_gr->queue())['goblet-squat']['status'] === 'revise');
+$gr_gr->reopen($adminRow, 'goblet-squat');
+check('reopening asks for the admin again even when validated', $gr_bySlug($gr_gr->queue())['goblet-squat']['status'] === 'pending');
+@unlink("$gr_gdir/validations.json");
 echo "Needs revision opens a GitHub issue (#282)\n";
 $gr_calls = [];
 $gr_http = function (string $method, string $url, string $token, ?array $json) use (&$gr_calls) {

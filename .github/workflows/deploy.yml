@@ -39,6 +39,8 @@ jobs:
         run: node tests/guides.test.mjs
       - name: Movement guide revision scope checks
         run: node --test .github/scripts/guide-revision-scope.test.mjs
+      - name: Movement guide batch command checks
+        run: node tests/guide-batch.test.mjs
       - name: Install reminder checks
         run: node tests/install.test.mjs
       - name: Version number checks

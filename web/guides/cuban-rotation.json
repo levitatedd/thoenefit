@@ -1,0 +1,101 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cuban-rotation",
+  "title": "Cuban rotation",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 500
+  },
+  "poses": [
+    {
+      "id": "down",
+      "label": "Down",
+      "description": "Hold light dumbbells with elbows bent to 90 degrees and forearms pointing down.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_elbow": 90,
+        "far_elbow": 90,
+        "near_rotate": -88,
+        "far_rotate": -88,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "description": "Rotate your forearms upward with your upper arms held at shoulder height.",
+      "joints": {
+        "far_abduct": 88,
+        "far_elbow": 90,
+        "far_palm": 1,
+        "far_rotate": 0,
+        "near_abduct": 88,
+        "near_elbow": 90,
+        "near_palm": 1,
+        "near_rotate": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "up",
+      "label": "Up",
+      "description": "Stop within a comfortable range with your upper arms still.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_elbow": 90,
+        "far_elbow": 90,
+        "near_rotate": 88,
+        "far_rotate": 88,
+        "near_palm": 1,
+        "far_palm": 1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Rotate down slowly without dropping your elbows.",
+      "joints": {
+        "far_abduct": 88,
+        "far_elbow": 90,
+        "far_palm": 1,
+        "far_rotate": 0,
+        "near_abduct": 88,
+        "near_elbow": 90,
+        "near_palm": 1,
+        "near_rotate": 0
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-11-28",
+    "checked_by": "Codex (source and pose review)",
+    "checks": [
+      "Compared setup and working range with the catalog cue and linked coaching reference.",
+      "Checked fixed elbow angle and upper-arm height through rotation."
+    ],
+    "references": [
+      "https://fitnessvolt.com/24528/dumbbell-cuban-rotation",
+      "https://weighttraining.guide/exercises/dumbbell-cuban-rotation"
+    ],
+    "limitations": [
+      "The linked drill shows the external-rotation phase with a band; the catalog specifies dumbbells and omits the press."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

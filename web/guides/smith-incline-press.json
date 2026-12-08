@@ -1,0 +1,81 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-incline-press",
+  "title": "Smith machine incline press",
+  "rig": "supine-barbell-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "incline-bench-v1",
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Position the incline bench so the bar meets your upper chest. Start with arms extended.",
+      "hold_ms": 700,
+      "joints": {
+        "press": 1,
+        "tuck": 50
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly.",
+      "joints": {
+        "press": 0.5,
+        "tuck": 52
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "description": "Pause lightly at your upper chest.",
+      "joints": {
+        "press": 0,
+        "tuck": 55
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press without locking out hard.",
+      "joints": {
+        "press": 0.5,
+        "tuck": 52
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Incline bench under the Smith bar; the bar runs straight down the rails to the upper chest and back up.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/incline-smith-machine-bench-press.html",
+      "https://fitbod.me/exercises/smith-machine-incline-bench-press"
+    ],
+    "limitations": [
+      "From the front three-quarter view the near rail and plates cover part of the chest."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
