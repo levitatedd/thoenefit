@@ -1,0 +1,20 @@
+{
+  "batch": "#318",
+  "slugs": [
+    "machine-chest-press",
+    "smith-bench-press",
+    "smith-incline-press",
+    "machine-shoulder-press",
+    "hammer-strength-chest-press",
+    "smith-machine-close-grip-bench-press",
+    "hammer-strength-incline-press",
+    "hammer-strength-decline-press",
+    "smith-machine-shoulder-press",
+    "hammer-strength-shoulder-press",
+    "smith-machine-decline-press",
+    "assisted-dip",
+    "machine-triceps-dip",
+    "machine-triceps-extension"
+  ],
+  "blocked": {}
+}

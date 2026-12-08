@@ -30,6 +30,16 @@
         "https://fitnessvolt.com/dumbbell-around-the-world-exercise/"
       ]
     },
+    "assisted-dip": {
+      "revision": "32be9492b323",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/assisted-dips/",
+        "https://fitbod.me/exercises/assisted-dip"
+      ]
+    },
     "back-squat": {
       "revision": "b05b98b18180",
       "validated": "2026-12-08",
@@ -679,6 +689,46 @@
         "https://www.strengthlog.com/hammer-curl/"
       ]
     },
+    "hammer-strength-chest-press": {
+      "revision": "e77e9037d20d",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/chest-press-machine",
+        "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/"
+      ]
+    },
+    "hammer-strength-decline-press": {
+      "revision": "3a931cb7b2b3",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://lifefitness.com/en-us/catalog/strength-training/plate-loaded/iso-lateral-decline-chest-press",
+        "https://www.nasm.org/resource-center/exercise-library/chest-press-machine"
+      ]
+    },
+    "hammer-strength-incline-press": {
+      "revision": "f38192819b6f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://fitbod.me/exercises/hammerstrength-incline-chest-press",
+        "https://lifefitness.com/en-gb/catalog/strength-training/plate-loaded/plate-loaded-iso-lateral-incline-press"
+      ]
+    },
+    "hammer-strength-shoulder-press": {
+      "revision": "7d5d3692ed2a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://fitbod.me/exercises/hammerstrength-shoulder-press",
+        "https://www.strengthlog.com/machine-shoulder-press/"
+      ]
+    },
     "hip-thrust": {
       "revision": "c942731c74d3",
       "validated": "2026-12-08",
@@ -842,6 +892,16 @@
         "https://www.jefit.com/exercises/278/bicep-curl-machine"
       ]
     },
+    "machine-chest-press": {
+      "revision": "0027a1e609f6",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/chest-press-machine",
+        "https://www.acefitness.org/resources/everyone/exercise-library/188/seated-chest-press/"
+      ]
+    },
     "machine-preacher-curl": {
       "revision": "92e4d5edc8a3",
       "validated": "2026-12-08",
@@ -850,6 +910,36 @@
       "references": [
         "https://exrx.net/WeightExercises/Brachialis/LVPreacherCurl",
         "https://www.exercise.com/exercises/machine-preacher-curl/"
+      ]
+    },
+    "machine-shoulder-press": {
+      "revision": "82ec12ec15e1",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.strengthlog.com/machine-shoulder-press/",
+        "https://www.puregym.com/exercises/arms-and-shoulders/shoulder-press/shoulder-press-machine/"
+      ]
+    },
+    "machine-triceps-dip": {
+      "revision": "40cd0bf795e1",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/dip-machine",
+        "https://weighttraining.guide/exercises/machine-triceps-dip"
+      ]
+    },
+    "machine-triceps-extension": {
+      "revision": "6f26b7a84809",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://bodybuilding.com/exercises/machine-triceps-extension",
+        "https://fitbod.me/exercises/machine-tricep-extension"
       ]
     },
     "no-money-curl": {
@@ -1149,6 +1239,26 @@
         "https://www.strengthlog.com/how-to-build-big-triceps/"
       ]
     },
+    "smith-bench-press": {
+      "revision": "3e337b8d1cc2",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://ca.repfitness.com/blogs/training/smith-machine-bench-press",
+        "https://welltech.com/content/smith-machine-bench-press-is-it-right-for-you"
+      ]
+    },
+    "smith-incline-press": {
+      "revision": "f601ca8361b0",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/incline-smith-machine-bench-press.html",
+        "https://fitbod.me/exercises/smith-machine-incline-bench-press"
+      ]
+    },
     "smith-machine-behind-the-back-shrug": {
       "revision": "e8d87ec8eb6f",
       "validated": "2026-12-08",
@@ -1167,6 +1277,36 @@
       "references": [
         "https://www.strengthlog.com/barbell-row/",
         "https://www.strengthlog.com/smith-machine-exercises/"
+      ]
+    },
+    "smith-machine-close-grip-bench-press": {
+      "revision": "18c9089f5fce",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://ca.repfitness.com/blogs/training/smith-machine-bench-press",
+        "https://www.liftosaur.com/exercises/smith-decline-bench-press"
+      ]
+    },
+    "smith-machine-decline-press": {
+      "revision": "2fcffc532494",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/decline-smith-machine-bench-press.html",
+        "https://www.bodybuilding.com/exercises/decline-smith-press"
+      ]
+    },
+    "smith-machine-shoulder-press": {
+      "revision": "fc50e62d29dd",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and midpoint frame: anatomy, contacts, range of motion, equipment, transitions, framing; compared with the built-in cue and the listed references.",
+      "references": [
+        "https://at.repfitness.com/blogs/training/smith-machine-shoulder-press",
+        "https://fitbod.me/exercises/smith-machine-overhead-shoulder-press"
       ]
     },
     "smith-machine-split-squat": {

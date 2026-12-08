@@ -133,6 +133,20 @@
     "low-to-high-cable-fly": "low-to-high-cable-fly.json",
     "dumbbell-reverse-fly": "dumbbell-reverse-fly.json",
     "cable-rear-delt-fly": "cable-rear-delt-fly.json",
-    "seated-rear-delt-raise": "seated-rear-delt-raise.json"
+    "seated-rear-delt-raise": "seated-rear-delt-raise.json",
+    "machine-chest-press": "machine-chest-press.json",
+    "smith-bench-press": "smith-bench-press.json",
+    "smith-incline-press": "smith-incline-press.json",
+    "machine-shoulder-press": "machine-shoulder-press.json",
+    "hammer-strength-chest-press": "hammer-strength-chest-press.json",
+    "smith-machine-close-grip-bench-press": "smith-machine-close-grip-bench-press.json",
+    "hammer-strength-incline-press": "hammer-strength-incline-press.json",
+    "hammer-strength-decline-press": "hammer-strength-decline-press.json",
+    "smith-machine-shoulder-press": "smith-machine-shoulder-press.json",
+    "hammer-strength-shoulder-press": "hammer-strength-shoulder-press.json",
+    "smith-machine-decline-press": "smith-machine-decline-press.json",
+    "assisted-dip": "assisted-dip.json",
+    "machine-triceps-dip": "machine-triceps-dip.json",
+    "machine-triceps-extension": "machine-triceps-extension.json"
   }
 }

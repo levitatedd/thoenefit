@@ -146,6 +146,20 @@
     "low-to-high-cable-fly": "2469374577251597576d6f1f56f9cc24af5372ca0c6b54de8d9f1cb63f531d66",
     "dumbbell-reverse-fly": "cbe0f46b8c79d2332f31931b57638e446984b1063e54e8c63aed105c7143d7de",
     "cable-rear-delt-fly": "1f9c8481c2e03e15f3bcdf8d7744af453f6bdd6ed46681be7a2d5de53c72509a",
-    "seated-rear-delt-raise": "a0ae59bfd8ab009d6f3865fa69f8a3f14657701ef6ed7646d5737443e510c078"
+    "seated-rear-delt-raise": "a0ae59bfd8ab009d6f3865fa69f8a3f14657701ef6ed7646d5737443e510c078",
+    "machine-chest-press": "b4dfee74b2dc2503c8087b184cf0e9ed2c09b6269119b99e72f52a59c9dcf0eb",
+    "smith-bench-press": "d8df7cb29241d34e015c24b515d5edf7c85a04f615947dd35da6cf2a5d7c137f",
+    "smith-incline-press": "84d63c65bc04b0c9adf3a0513c85ad48539b63ca6b369b76ba4e1501d5925180",
+    "machine-shoulder-press": "13279c154cca1c36d74c8dc023c27bae0dac228ab8681c1cdfe3f5336170b2b4",
+    "hammer-strength-chest-press": "ab6574766c1362e8db97eaf496c227392c4b89e9d0744e3f825f58ec869267a4",
+    "smith-machine-close-grip-bench-press": "16a84c329544d90be265fbca5c3aa5dc8703bc5cd36124d044ad643839a4eb0a",
+    "hammer-strength-incline-press": "3fa3ce83c8ad7527550df56786f492559b1127aaae9cb43291a31982848a47fe",
+    "hammer-strength-decline-press": "d01c11e395b7d9063c0536acf1e1ff43c0882bf4d34771f42792855c4d1319c4",
+    "smith-machine-shoulder-press": "fff388eb5fd6748e7b48bf36424f047269058f813dc79f8ec97653e192ab3cdf",
+    "hammer-strength-shoulder-press": "8efdad2259d03881597f0f58afca53592c659ef17f26c427aadd12fa0b075aec",
+    "smith-machine-decline-press": "bc9148f88218072ab054283971659e01fe54bd9877ea38b27239373137f844c1",
+    "assisted-dip": "aeb63bc8a36cf68a83677d7b62e633690bd17a0bc6b69c37abde050819921ca5",
+    "machine-triceps-dip": "e31150cd5f8eedac9c2ee9991a3f4644e61513a4ccef8a3cf8559049db751a77",
+    "machine-triceps-extension": "a64bb2aa5f0c9e6ce97064cb186cc3d90637048a98871249553712c3fbb495bd"
   }
 }

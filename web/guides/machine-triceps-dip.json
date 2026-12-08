@@ -1,0 +1,79 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "machine-triceps-dip",
+  "title": "Machine triceps dip",
+  "rig": "seated-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dip-machine-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bent",
+      "label": "Elbows bent",
+      "description": "Sit with your back on the pad, hands on the handles beside you, elbows at about 90 degrees.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": 0,
+        "pull": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Press the handles down.",
+      "joints": {
+        "torso": 0,
+        "pull": 0.55
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "straight",
+      "label": "Straight",
+      "description": "Press until your arms are straight.",
+      "joints": {
+        "torso": 0,
+        "pull": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "rise",
+      "label": "Let rise",
+      "description": "Let the handles rise until your elbows reach about 90 degrees.",
+      "joints": {
+        "torso": 0,
+        "pull": 0.45
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated with the back on the pad, handles beside the body; elbows start at about 90 degrees and the handles press down until the arms are straight.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.bodybuilding.com/exercises/dip-machine",
+      "https://weighttraining.guide/exercises/machine-triceps-dip"
+    ],
+    "limitations": [
+      "The machine is drawn generically (frame, pad, levers and handles); seat adjustments, lever shapes and handle styles vary between models."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
