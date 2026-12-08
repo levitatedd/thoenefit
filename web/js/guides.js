@@ -32,7 +32,7 @@ export const RIGS = {
  * Equipment a guide can list. Each draws itself from the pose: held weights at
  * their hands, benches under the body. Which rigs support each is in RIGS3D.
  */
-export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'cable-face-v1', 'decline-bench-v1', 'chest-press-v1', 'lever-chest-press-v1', 'lever-incline-press-v1', 'lever-decline-press-v1', 'shoulder-press-v1', 'lever-shoulder-press-v1', 'dip-machine-v1', 'triceps-machine-v1', 'assisted-dip-v1', 'row-machine-v1', 'lever-row-v1', 'cable-mid-v1', 'band-mid-v1', 'assisted-pullup-v1', 'cable-crossover-high-v1'];
+export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'cable-face-v1', 'decline-bench-v1', 'chest-press-v1', 'lever-chest-press-v1', 'lever-incline-press-v1', 'lever-decline-press-v1', 'shoulder-press-v1', 'lever-shoulder-press-v1', 'dip-machine-v1', 'triceps-machine-v1', 'assisted-dip-v1', 'row-machine-v1', 'lever-row-v1', 'cable-mid-v1', 'band-mid-v1', 'assisted-pullup-v1', 'cable-crossover-high-v1', 'leg-press-v1', 'leg-press-45-v1', 'hack-squat-v1', 'leg-curl-v1', 'lying-leg-curl-v1', 'band-leg-curl-v1', 'leg-extension-v1', 'bench-leg-extension-v1', 'calf-machine-v1', 'seated-calf-v1', 'calf-block-v1'];
 
 const rad = (d) => (d * Math.PI) / 180;
 const down = (a, l) => [Math.sin(rad(a)) * l, Math.cos(rad(a)) * l];
@@ -299,6 +299,23 @@ export function problems(guide, { slugs = null } = {}) {
     const loads = (guide.equipment || []).filter((e) => ['dumbbell-v1', 'dumbbell-pair-v1', 'barbell-v1', 'ez-bar-v1'].includes(e));
     const machineOnly = ['back-extension-v1', ...ARM_MACHINES].find((e) => (guide.equipment || []).includes(e));
     if (machineOnly ? loads.length !== 0 : loads.length !== 1) out.push(machineOnly ? `the ${{ 'curl-machine-v1': 'curl', 'triceps-machine-v1': 'triceps' }[machineOnly] || 'back extension'} machine takes no load` : 'hold exactly one load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1');
+  }
+  if (guide.rig === 'legs-side-v1') {
+    // Leg machines and calf raises (#325).
+    const eq = guide.equipment || [];
+    const ms = eq.filter((e) => LEG_IDS.includes(e));
+    if (ms.length !== 1) out.push(`use exactly one leg machine or block: ${LEG_IDS.join(', ')}`);
+    else {
+      const id = ms[0];
+      const kind = LEGS[id].kind;
+      const has = (k) => (guide.poses || []).some((p) => p.joints && k in p.joints);
+      const loads = eq.filter((e) => ['dumbbell-pair-v1', 'dumbbell-v1'].includes(e));
+      const bench = eq.includes('flat-bench-v1');
+      if (bench && id !== 'calf-block-v1') out.push('flat-bench-v1 is only for a seated calf raise on calf-block-v1');
+      if (id === 'calf-block-v1' ? loads.length > 1 || (bench ? loads.length !== 1 : eq.includes('dumbbell-v1')) : loads.length) out.push(id === 'calf-block-v1' ? 'on calf-block-v1: standing, dumbbell-pair-v1 or nothing; seated on flat-bench-v1, dumbbell-pair-v1 or dumbbell-v1 (single leg)' : `${id} takes no dumbbells`);
+      if (kind === 'calf' && has('knee')) out.push('a calf raise moves the heel: knee is not used');
+      if ((kind === 'knee' || kind === 'hack') && has('heel')) out.push(`heel is for calf raises and the leg press calf raise; on ${id} only the knee moves`);
+    }
   }
   if (['supine-bench-v1', 'supine-barbell-v1'].includes(guide.rig)) {
     const sup = (guide.equipment || []).filter((e) => SUPPORTS.includes(e));
@@ -605,6 +622,21 @@ export const RIGS3D = {
     defaults: { torso: 0, pull: 0 },
     arrowAt: 'nearHand',
     shadow: 60,
+  },
+  // Leg machines and calf raises (#325), seen from the side: see LEGS. `knee` bends the
+  // knee (0 straight); `heel` raises the heel about the ball of the foot (negative drops
+  // it into a stretch). flat-bench-v1 with calf-block-v1 sits on a bench; dumbbell-pair-v1
+  // or dumbbell-v1 add the load (one dumbbell: the single-leg version, near leg).
+  'legs-side-v1': {
+    camera: 'side',
+    viewBox: [20, 20, 200, 216],
+    origin: [118, 224],
+    equipment: ['leg-press-v1', 'leg-press-45-v1', 'hack-squat-v1', 'leg-curl-v1', 'lying-leg-curl-v1', 'band-leg-curl-v1', 'leg-extension-v1', 'bench-leg-extension-v1', 'calf-machine-v1', 'seated-calf-v1', 'calf-block-v1', 'flat-bench-v1', 'dumbbell-pair-v1', 'dumbbell-v1'],
+    views: { 'leg-press-v1': 'fit', 'leg-press-45-v1': 'fit', 'hack-squat-v1': 'fit', 'leg-curl-v1': 'fit', 'lying-leg-curl-v1': 'fit', 'band-leg-curl-v1': 'fit', 'leg-extension-v1': 'fit', 'bench-leg-extension-v1': 'fit', 'calf-machine-v1': 'fit', 'seated-calf-v1': 'fit', 'calf-block-v1': 'fit' },
+    limits: { knee: [0, 130], heel: [-30, 45] },
+    defaults: { knee: 0, heel: 0 },
+    arrowAt: 'hip',
+    shadow: 56,
   },
 };
 
@@ -1106,6 +1138,7 @@ export function pose3d(rig, pose, guide) {
   const held = [];
   const rests = [];
   let feet = null;
+  let legs = null;
   if (rig === RIGS3D['grounded-side-v1']) {
    if (guide && guide.stance === 'split') {
     // Split stance (#324): the hips are placed, then each leg is solved to its foot.
@@ -1596,11 +1629,14 @@ export function pose3d(rig, pose, guide) {
     feet = { near: { dir: -1, tilt: Math.max(0, Math.min(90, tilt)) }, far: { dir: -1, tilt: Math.max(0, Math.min(90, tilt)) } };
     for (const side of ['near', 'far']) rests.push({ name: `${side} foot`, at: P[`${side}Ankle`] });
     held.push({ id: assistId, hand: P.nearHand, center: P.nearHand, axis: [0, 0, 1], knees: v3.mul(v3.add(P.nearKnee, P.farKnee), 0.5) });
+  } else if (rig === RIGS3D['legs-side-v1']) {
+    legs = legsPose(j, guide, P, contacts, held, rests);
+    feet = { near: { dir: 1, tilt: legs.tau.near - 90 }, far: { dir: 1, tilt: legs.tau.far - 90 } };
   } else {
     throw new Error('not a shared-figure rig');
   }
   P.neck = v3.add(P.shoulderC, v3.mul(v3.unit(v3.sub(P.shoulderC, P.hip)), B.neck));
-  return { P, contacts, held, j, rests, feet };
+  return { P, contacts, held, j, rests, feet, legs };
 }
 
 function project(rig) {
@@ -2233,6 +2269,456 @@ function arrowStraight(p, dir, dx = 20) {
   return `<g class="g-arrow" stroke="${C.arrow}"><path d="M${r1(x)} ${r1(y0)} L${r1(x)} ${r1(y1)}" fill="none" stroke-width="3" stroke-linecap="round"/><path d="M${r1(x - 5)} ${r1(y1 - h * 6)} L${r1(x)} ${r1(y1)} L${r1(x + 5)} ${r1(y1 - h * 6)}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
 
+// ---------------------------------------------------------------- leg machines (#325)
+//
+// The legs-side-v1 rig: seen from the side, facing right (or lying face down, head to
+// the right). Each machine fixes the hips and the line of the torso; the pose moves the
+// knee (`knee`, degrees of bend, 0 straight) or the ankle (`heel`, degrees the heel rises
+// about the ball of the foot; negative drops it into a stretch). Angles here use up3's
+// convention: 0 points up, 90 forward (+x), -90 back, 180 down; a knee bend turns the
+// shin clockwise from the line of the thigh, so the same rule serves sitting and lying.
+//
+// press: hips and torso fixed; the feet sit flat on a plate that slides along `track`
+//   (degrees above horizontal), `lift` above the line through the hips. The knee bend
+//   sets the hip-to-ankle distance and the plate follows the feet. With `heel` (the leg
+//   press calf raise) the knees stay put and the balls of the feet push the plate.
+// hack: feet fixed on the platform; the hips slide along the carriage's rail, parallel
+//   to the back pad, to wherever the knee bend puts them.
+// knee: hips and thighs fixed, the knee at the machine's pivot; the shin turns about it
+//   and a roller rides on the shin (behind the heels for a curl, in front for an
+//   extension). A band curl loops a band from a low anchor round the ankles.
+// calf: the ball of each foot stays on the edge of a block or footplate and the heel
+//   turns about it. Standing, the body rises with the ankles; seated, the knees do.
+const LEG_IDS = ['leg-press-v1', 'leg-press-45-v1', 'hack-squat-v1', 'leg-curl-v1', 'lying-leg-curl-v1', 'band-leg-curl-v1', 'leg-extension-v1', 'bench-leg-extension-v1', 'calf-machine-v1', 'seated-calf-v1', 'calf-block-v1'];
+const LEG_SOLE = 3; // the sole is this far from the ankle, on the foot's own axis
+const LEG_BALL = 16; // the ball of the foot, along the foot from the ankle
+const LEGS = {
+  // Seated (selectorized) leg press: back pad reclined, footplate upright ahead.
+  'leg-press-v1': { kind: 'press', hip: [0, 54], torso: -28, track: 0, lift: 12, pole: [0, 1, 0], seat: { x: [-16, 18], top: 46 }, plate: { half: 24, below: 12, above: 34 }, hands: 'seat', arrow: { at: 'nearKnee', dx: 24 } },
+  // Plate-loaded 45-degree sled: lying back, the sled runs up and away on rails.
+  'leg-press-45-v1': { kind: 'press', hip: [0, 34], torso: -62, track: 45, lift: 6, pole: [-0.7, 1, 0], seat: { x: [-12, 16], top: 26 }, plate: { half: 26, below: 14, above: 36 }, hands: 'seat', arrow: { at: 'nearKnee', dx: 22 } },
+  // Hack squat: feet a little forward on the platform, back on the carriage's pad.
+  'hack-squat-v1': { kind: 'hack', feet: 20, platform: 10, rail: -32, top: { knee: 6, lean: -14 }, pole: [1, 0.25, 0], arrow: { at: 'hip', dx: 34 } },
+  // Seated leg curl: thighs under a pad, the roller behind the heels.
+  'leg-curl-v1': { kind: 'knee', hip: [0, 56], torso: -14, thigh: 90, roller: 'behind', seat: { x: [-18, 36], top: 48 }, hands: 'seat', thighPad: true, back: true, arrow: { at: 'nearAnkle', dx: 26 } },
+  // Lying leg curl: face down, hips on the hump of the pad, knees just past its end.
+  'lying-leg-curl-v1': { kind: 'knee', hip: [0, 60], torso: 93, thigh: -91, roller: 'behind', bench: { x: [-40, 64], top: 48 }, hands: 'front', arrow: { at: 'nearAnkle', dx: -32 } },
+  // Band leg curl: face down on the floor on the forearms, a band from a low anchor
+  // round the ankles. The feet are pointed so the toes stay off the floor.
+  'band-leg-curl-v1': { kind: 'knee', hip: [0, 14], torso: 76, thigh: -84, roller: null, plantar: 72, anchor: [-104, 9], hands: 'floor', arrow: { at: 'nearAnkle', dx: 20 } },
+  // Leg extension: back pad, knees at the pivot, the roller on the front of the shins.
+  'leg-extension-v1': { kind: 'knee', hip: [0, 58], torso: -12, thigh: 90, roller: 'front', seat: { x: [-18, 38], top: 50 }, hands: 'seat', back: true, stack: true, arrow: { at: 'nearAnkle', dx: 24 } },
+  // A home gym bench with a leg attachment: no back pad, hands on the bench behind.
+  'bench-leg-extension-v1': { kind: 'knee', hip: [0, 58], torso: -6, thigh: 90, roller: 'front', seat: { x: [-80, 36], top: 50 }, hands: 'bench', arrow: { at: 'nearAnkle', dx: 24 } },
+  // Standing calf machine: shoulders under the pads, balls of the feet on the block.
+  'calf-machine-v1': { kind: 'calf', stand: true, block: { top: 12, ball: 16 }, pads: true, arrow: { at: 'hip', dx: -30 } },
+  // Seated calf raise: the pad on the lower thighs, balls of the feet on the footplate.
+  'seated-calf-v1': { kind: 'calf', hip: [0, 54], seatTop: 46, block: { top: 14, ball: 56 }, kneePad: true, arrow: { at: 'nearAnkle', dx: -30 } },
+  // A step or plate under the balls of the feet: standing (with dumbbells) or seated
+  // on a flat bench (flat-bench-v1) with dumbbells resting on the knees.
+  'calf-block-v1': { kind: 'calf', stand: true, block: { top: 10, ball: 16 }, arrow: { at: 'hip', dx: -30 } },
+};
+const LEG_SEATED_BLOCK = { hip: [0, 54], seatTop: 46, block: { top: 10, ball: 54 } };
+const legMachineOf = (guide) => ((guide && guide.equipment) || []).find((e) => LEG_IDS.includes(e));
+const angDir = (a) => up3(a, 1);
+const angOf = (v) => (Math.atan2(v[0], v[1]) * 180) / Math.PI;
+/** Where the parts of a foot are: toes along `tau` (up3 degrees), the sole beneath. */
+function legFoot(ankle, tau) {
+  const f = angDir(tau);
+  const g = angDir(tau + 90);
+  const at = (x, y) => v3.add(ankle, v3.add(v3.mul(f, x), v3.mul(g, y)));
+  return { f, g, at, ball: at(LEG_BALL, LEG_SOLE), heel: at(-6, LEG_SOLE), toe: at(20, 2.5) };
+}
+/** Placing the ankle so the ball of the foot stays at `ball` while the heel turns. */
+const ankleOverBall = (ball, tau) => v3.sub(ball, v3.add(v3.mul(angDir(tau), LEG_BALL), v3.mul(angDir(tau + 90), LEG_SOLE)));
+
+function legsPose(j, guide, P, contacts, held, rests) {
+  const B = BODY;
+  const eq = guide.equipment || [];
+  const id = legMachineOf(guide);
+  const M0 = LEGS[id];
+  const seatedBlock = id === 'calf-block-v1' && eq.includes('flat-bench-v1');
+  const M = seatedBlock ? { ...M0, ...LEG_SEATED_BLOCK, stand: false } : M0;
+  const single = seatedBlock && eq.includes('dumbbell-v1');
+  const st = { id, M, pts: [], tau: {}, single, seatedBlock };
+  const legLen = (k) => Math.sqrt(B.thigh * B.thigh + B.shin * B.shin + 2 * B.thigh * B.shin * Math.cos(rad(k)));
+  let torso = M.torso ?? 0;
+  if (M.kind === 'press') {
+    const H = [M.hip[0], M.hip[1], 0];
+    const u = [Math.cos(rad(M.track)), Math.sin(rad(M.track)), 0];
+    const p = [-u[1], u[0], 0];
+    const d = legLen(j.knee);
+    const t = Math.sqrt(Math.max(0, d * d - M.lift * M.lift));
+    const tauFlat = angOf(u) - 90;
+    const tau = tauFlat + j.heel;
+    let plate = -Infinity;
+    for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+      const hip = v3.add(H, [0, 0, z]);
+      const ankle = v3.add(hip, v3.add(v3.mul(p, M.lift), v3.mul(u, t)));
+      const leg = reach(hip, ankle, B.thigh, B.shin, M.pole);
+      Object.assign(P, { [`${side}Hip`]: hip, [`${side}Knee`]: leg.mid, [`${side}Ankle`]: leg.end });
+      const foot = legFoot(leg.end, tau);
+      // Flat: the whole sole on the plate. Heel raised or dropped: only the ball on it.
+      plate = Math.max(plate, j.heel ? v3.dot(foot.ball, u) + 0.5 : v3.dot(v3.add(leg.end, v3.mul(foot.g, LEG_SOLE)), u) + 0.5);
+      st.tau[side] = tau;
+    }
+    // The plate's face, on the soles; its bottom edge just under the balls of the feet
+    // when only they are on it (the leg press calf raise), else under the heels.
+    const ball0 = legFoot(P.nearAnkle, tau);
+    const across = v3.dot(j.heel ? ball0.ball : ball0.heel, p) - 3;
+    // The sled's rail runs under the plate's path; the stops sit just short of the
+    // deepest bend the guide could use (fixed, so they never move).
+    st.railP = v3.dot(H, p) + M.lift - 30;
+    st.stopS = v3.dot(H, u) + Math.sqrt(legLen(115) ** 2 - M.lift * M.lift) - 6;
+    st.plate = { u, p, s: plate, from: across - (j.heel ? 2 : M.plate.below - 6), to: across + M.plate.above + (j.heel ? M.plate.below : 0) };
+    for (const side of ['near', 'far']) {
+      const foot = legFoot(P[`${side}Ankle`], tau);
+      const touch = j.heel ? foot.ball : v3.add(P[`${side}Ankle`], v3.mul(foot.g, LEG_SOLE));
+      contacts.push({ name: `${side} foot on the footplate`, at: touch, target: v3.add(touch, v3.mul(u, plate - 0.5 - v3.dot(touch, u))) });
+    }
+    P.hip = H;
+  } else if (M.kind === 'hack') {
+    const rail = angDir(M.rail);
+    const top = M.top;
+    for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+      const ankle = [M.feet, M.platform + 4, z];
+      // The hips at the top, standing nearly straight, set the rail's line.
+      const hip0 = v3.add(ankle, up3(top.lean, legLen(top.knee)));
+      const d = legLen(j.knee);
+      // hip = hip0 + rail * s, |hip - ankle| = d: the root with the hips above the feet.
+      const w = v3.sub(hip0, ankle);
+      const b = v3.dot(w, rail);
+      const c = v3.dot(w, w) - d * d;
+      const sAlong = -b + Math.sqrt(Math.max(0, b * b - c));
+      const hip = v3.add(hip0, v3.mul(rail, sAlong));
+      const leg = reach(hip, ankle, B.thigh, B.shin, M.pole);
+      Object.assign(P, { [`${side}Hip`]: hip, [`${side}Knee`]: leg.mid, [`${side}Ankle`]: leg.end });
+      contacts.push({ name: `${side} foot on the platform`, at: leg.end, target: ankle });
+      st.tau[side] = 90;
+    }
+    P.hip = [P.nearHip[0], P.nearHip[1], 0];
+    torso = M.rail;
+    st.rail = rail;
+    // The rails reach a little above the shoulders at the top (fixed, from the top pose).
+    const hipTop = v3.add([M.feet, M.platform + 4, 0], up3(top.lean, legLen(top.knee)));
+    st.railTop = hipTop[1] + rail[1] * (B.torso + 24);
+  } else if (M.kind === 'knee') {
+    const H = [M.hip[0], M.hip[1], 0];
+    for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+      const hip = v3.add(H, [0, 0, z]);
+      const knee = v3.add(hip, up3(M.thigh, B.thigh));
+      const ankle = v3.add(knee, up3(M.thigh + j.knee, B.shin));
+      Object.assign(P, { [`${side}Hip`]: hip, [`${side}Knee`]: knee, [`${side}Ankle`]: ankle });
+      st.tau[side] = M.thigh + j.knee - 90 + (M.plantar || 0);
+    }
+    P.hip = H;
+    const shin = angDir(M.thigh + j.knee);
+    st.shin = shin;
+    st.pivot = P.nearKnee;
+    if (M.roller) {
+      // The roller sits on the shin just above the ankle, on its back or front.
+      const side = M.roller === 'behind' ? angDir(M.thigh + j.knee + 90) : angDir(M.thigh + j.knee - 90);
+      const r = 5.5;
+      const centre = v3.add(v3.sub(P.nearAnkle, v3.mul(shin, 6)), v3.mul(side, 4 + r));
+      st.roller = { centre: [centre[0], centre[1], 0], r };
+      const onShin = v3.sub(P.nearAnkle, v3.mul(shin, 6));
+      contacts.push({ name: 'roller on the shins', at: v3.sub(st.roller.centre, v3.mul(side, r + 4)), target: [onShin[0], onShin[1], 0] });
+    }
+    if (id === 'band-leg-curl-v1') {
+      st.band = { anchor: [M.anchor[0], M.anchor[1], 0] };
+      for (const side of ['near', 'far']) rests.push({ name: `${side} knee`, at: v3.sub(P[`${side}Knee`], [0, 1, 0]) });
+      const toe = legFoot(P.nearAnkle, st.tau.near).toe;
+      rests.push({ name: 'near toes', at: v3.add(toe, [0, FLOOR.rest, 0]) });
+    }
+  } else if (M.kind === 'calf') {
+    const ball = M.block.ball;
+    const onBlock = (side) => !(single && side === 'far');
+    const tau = 90 + j.heel;
+    if (M.stand) {
+      // Standing: each leg straight up from its ankle; the hips follow the ankles.
+      for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+        const ankle = ankleOverBall([ball, M.block.top + 1, z], tau);
+        const knee = v3.add(ankle, up3(2, B.shin));
+        const hip = v3.add(knee, up3(-1, B.thigh));
+        Object.assign(P, { [`${side}Ankle`]: ankle, [`${side}Knee`]: knee, [`${side}Hip`]: hip });
+        contacts.push({ name: `${side} ball of the foot on the edge`, at: legFoot(ankle, tau).ball, target: [ball, M.block.top + 1, z] });
+        st.tau[side] = tau;
+      }
+      P.hip = [P.nearHip[0], P.nearHip[1], 0];
+    } else {
+      const H = [M.hip[0], M.hip[1], 0];
+      for (const [side, z] of [['near', B.hipHalf], ['far', -B.hipHalf]]) {
+        const hip = v3.add(H, [0, 0, z]);
+        const t = onBlock(side) ? tau : 90;
+        const target = onBlock(side) ? [ball, M.block.top + 1, z * 1.4] : [ball - 6, 1, z * 1.4];
+        const ankle = ankleOverBall(target, t);
+        const leg = reach(hip, ankle, B.thigh, B.shin, [1, 0.6, 0]);
+        Object.assign(P, { [`${side}Hip`]: hip, [`${side}Knee`]: leg.mid, [`${side}Ankle`]: leg.end });
+        contacts.push({ name: `${side} foot ${onBlock(side) ? 'on the edge' : 'on the floor'}`, at: legFoot(leg.end, t).ball, target });
+        st.tau[side] = t;
+      }
+      P.hip = H;
+      contacts.push({ name: 'hips on the seat', at: v3.sub(P.hip, [0, 8, 0]), target: [P.hip[0], M.seatTop, 0] });
+    }
+  }
+  P.shoulderC = v3.add(P.hip, up3(torso, B.torso));
+  const spine = angDir(torso);
+  const front = angDir(torso + 90);
+  // Arms: each hand to its handle or rest, the elbow bending toward `pole`.
+  const arm = (side, s, target, pole, name) => {
+    const sh = v3.add(P.shoulderC, [0, 0, s * B.shoulderHalf]);
+    const a = reach(sh, target, B.upperArm, B.forearm, pole);
+    Object.assign(P, { [`${side}Shoulder`]: sh, [`${side}Elbow`]: a.mid, [`${side}Hand`]: a.end });
+    if (name) contacts.push({ name: `${side} hand ${name}`, at: a.end, target });
+  };
+  for (const [side, s] of [['near', 1], ['far', -1]]) {
+    if (M.kind === 'calf' && M.stand && M.pads) {
+      // Hands on the handles in front of the shoulder pads.
+      arm(side, s, v3.add(v3.add(P.shoulderC, [0, 0, s * (B.shoulderHalf + 4)]), [16, -6, 0]), [0.2, -1, s * 0.6], 'on the handle');
+    } else if (M.kind === 'calf' && M.stand) {
+      // Dumbbells hanging at the sides.
+      const sh = v3.add(P.shoulderC, [0, 0, s * B.shoulderHalf]);
+      const el = v3.add(sh, dn3(0, B.upperArm));
+      Object.assign(P, { [`${side}Shoulder`]: sh, [`${side}Elbow`]: el, [`${side}Hand`]: v3.add(el, dn3(0, B.forearm)) });
+    } else if (M.kind === 'calf' && M.kneePad) {
+      // Hands on the knee pad's handles: placed once the pad is (below).
+    } else if (M.kind === 'calf') {
+      // Seated with dumbbells on the knees: each hand on its dumbbell, resting across the
+      // thigh just behind the knee. One dumbbell: the far hand rests on its thigh.
+      const hip = P[`${side}Hip`];
+      const knee = P[`${side}Knee`];
+      const u = v3.unit(v3.sub(knee, hip));
+      const n = [-u[1], u[0], 0];
+      const dbOn = !single || side === 'near';
+      const target = v3.add(v3.sub(knee, v3.mul(u, dbOn ? 9 : 16)), v3.add(v3.mul(n, dbOn ? 15 : 7), [0, 0, s * 2]));
+      arm(side, s, target, [0.2, -0.3, s], dbOn ? 'on the dumbbell' : 'on the thigh');
+    } else if (M.hands === 'seat') {
+      const seatX = M.seat ? Math.min(M.seat.x[1] - 10, 10) : 8;
+      arm(side, s, [seatX, (M.seat ? M.seat.top : 40) + 4, s * 20], [-0.5, -0.4, s], 'on the handle');
+    } else if (M.hands === 'bench') {
+      arm(side, s, [-12, M.seat.top + 3, s * 15], [-1, 0, s * 0.3], 'on the bench');
+    } else if (M.hands === 'front') {
+      arm(side, s, [M.bench.x[1] + 6, M.bench.top - 10, s * 18], [-0.4, 1, s * 0.5], 'on the handle');
+    } else if (M.hands === 'floor') {
+      // Propped on the forearms: elbows on the floor ahead of the shoulders.
+      const sh = v3.add(P.shoulderC, [0, 0, s * B.shoulderHalf]);
+      const y = FLOOR.rest + 1;
+      const elbow = [sh[0] + Math.sqrt(Math.max(0, B.upperArm * B.upperArm - (sh[1] - y) ** 2)), y, s * B.shoulderHalf];
+      const hand = v3.add(elbow, [B.forearm - 2, 0, -s * 4]);
+      const handTrue = v3.add(elbow, v3.mul(v3.unit(v3.sub(hand, elbow)), B.forearm));
+      Object.assign(P, { [`${side}Shoulder`]: sh, [`${side}Elbow`]: elbow, [`${side}Hand`]: handTrue });
+      rests.push({ name: `${side} elbow`, at: elbow }, { name: `${side} hand`, at: handTrue });
+    } else if (M.kind === 'hack') {
+      // Hands on the handles at the shoulder pads.
+      arm(side, s, v3.add(v3.add(P.shoulderC, v3.add(v3.mul(front, 12), v3.mul(spine, -4))), [0, 0, s * (B.shoulderHalf + 4)]), v3.add(v3.mul(spine, -1), [0, 0, s * 0.6]), 'on the handle');
+    }
+  }
+  if (M.kind === 'calf' && M.kneePad) {
+    // The knee pad on the lower thighs, and the hands on its handles.
+    const u = v3.unit(v3.sub(P.nearKnee, P.nearHip));
+    const n = [-u[1], u[0], 0];
+    const centre = v3.add(v3.sub(P.nearKnee, v3.mul(u, 10)), v3.mul(n, 11));
+    st.kneePad = { centre: [centre[0], centre[1], 0], u, n };
+    for (const [side, s] of [['near', 1], ['far', -1]]) {
+      const sh = v3.add(P.shoulderC, [0, 0, s * B.shoulderHalf]);
+      const target = v3.add(st.kneePad.centre, v3.add(v3.mul(n, 5), [-2, 0, s * 22]));
+      const a = reach(sh, target, B.upperArm, B.forearm, [0.3, -0.5, s]);
+      Object.assign(P, { [`${side}Shoulder`]: sh, [`${side}Elbow`]: a.mid, [`${side}Hand`]: a.end });
+      contacts.push({ name: `${side} hand on the pad`, at: a.end, target });
+    }
+  }
+  if (M.kind === 'calf' && !M.stand && !M.kneePad) {
+    // The dumbbells, across the thighs under the hands.
+    for (const side of single ? ['near'] : ['near', 'far']) held.push({ id: single ? 'dumbbell-v1' : 'dumbbell-pair-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: [0, 0, 1], half: 8 });
+  }
+  if (M.kind === 'calf' && M.stand && !M.pads && eq.includes('dumbbell-pair-v1')) {
+    for (const side of ['near', 'far']) held.push({ id: 'dumbbell-pair-v1', hand: P[`${side}Hand`], center: P[`${side}Hand`], axis: [1, 0, 0] });
+  }
+  if (M.kind === 'calf' && M.stand && M.pads) st.pads = { centre: v3.add(P.shoulderC, v3.mul(spine, 4)), spine };
+  if (M.kind === 'hack') st.pads = { centre: v3.add(P.shoulderC, v3.mul(spine, 4)), spine, front };
+  st.torso = torso;
+  return st;
+}
+
+/** The fixed points of a leg machine in the picture, for the fit check. */
+function legsCorners(rig, st, P) {
+  const S = project(rig);
+  return legsGeometry(st, P).map((p) => S(p));
+}
+/** Corners of every box a leg machine draws (world points). */
+function legsGeometry(st, P) {
+  const out = [];
+  for (const b of legsBoxes(st, P)) {
+    const [a, bb, c] = b.axes.map((v, k) => v3.mul(v3.unit(v), b.size[k]));
+    for (const i of [0, 1]) for (const jj of [0, 1]) for (const k of [0, 1]) out.push(v3.add(b.o, v3.add(v3.mul(a, i), v3.add(v3.mul(bb, jj), v3.mul(c, k)))));
+  }
+  if (st.roller) for (const s of [-1, 1]) out.push(v3.add(st.roller.centre, [st.roller.r, st.roller.r, s * 18]), v3.add(st.roller.centre, [-st.roller.r, -st.roller.r, s * 18]));
+  if (st.band) out.push(v3.add(st.band.anchor, [-6, 10, 0]), [st.band.anchor[0] - 6, 0, 6]);
+  return out;
+}
+const X3 = [1, 0, 0];
+const Y3 = [0, 1, 0];
+const Z3 = [0, 0, 1];
+const LEG_PAD = { top: '#4a5563', front: '#363f4b', side: '#2f3742' };
+const LEG_METAL = { top: '#8c96a1', front: '#6d7782', side: '#5b646e' };
+/**
+ * The boxes a leg machine is drawn from, each with its layer: `back` behind the far leg,
+ * `over` over the near leg and torso but under the near arm, `front` over everything.
+ */
+function legsBoxes(st, P) {
+  const { M, id } = st;
+  const out = [];
+  const box = (layer, o, axes, size, fill = LEG_METAL) => out.push({ layer, o, axes, size, fill });
+  const seatBox = (x, top, half = 15) => {
+    box('back', [x[0], top - 7, -half], [X3, Y3, Z3], [x[1] - x[0], 7, half * 2], LEG_PAD);
+    box('back', [(x[0] + x[1]) / 2 - 3, 0, -3], [X3, Y3, Z3], [6, top - 7, 6]);
+  };
+  // A back pad along the torso, behind it.
+  const backPad = (len = 50, from = 6) => {
+    const along = angDir(st.torso);
+    const behind = angDir(st.torso - 90);
+    box('back', v3.add(v3.add(P.hip, v3.mul(along, from)), v3.add(v3.mul(behind, 12), [0, 0, -15])), [along, behind, Z3], [len, 7, 30], LEG_PAD);
+    return { along, behind };
+  };
+  if (M.kind === 'press') {
+    const { u, p, s, from, to } = st.plate;
+    seatBox(M.seat.x, M.seat.top, 16);
+    const bp = backPad(id === 'leg-press-45-v1' ? 56 : 52, 2);
+    // The footplate, square to the track; the carriage under it on its rails.
+    const o = v3.add(v3.add(v3.mul(u, s), v3.mul(p, from)), [0, 0, -M.plate.half]);
+    box('back', o, [u, p, Z3], [4, to - from, M.plate.half * 2]);
+    if (id === 'leg-press-v1') {
+      // A rail along the floor from under the seat to beyond the plate, the plate's post.
+      box('back', [M.seat.x[0] - 34, 0, -4], [X3, Y3, Z3], [s + 30 - M.seat.x[0] + 34, 6, 8]);
+      box('back', [s + 4, 0, -3], [X3, Y3, Z3], [6, Math.max(8, P.hip[1] + M.lift + from - 2), 6]);
+      // The weight stack behind the seat.
+      box('back', [M.seat.x[0] - 34, 0, -9], [X3, Y3, Z3], [16, 104, 18]);
+      box('back', v3.add(v3.add(P.hip, v3.mul(bp.along, 54)), v3.add(v3.mul(bp.behind, 19), [0, 0, -3])), [bp.behind, v3.mul(bp.along, -1), Z3], [Math.max(4, -(P.hip[0] + bp.along[0] * 54 + bp.behind[0] * 19) + M.seat.x[0] - 34 + 16), 6, 6]);
+    } else {
+      // Rails up the 45-degree frame from the floor; a horn with plates on the sled.
+      // The rail from the floor by the seat up past the sled's highest point.
+      const s0 = st.stopS - 30;
+      const s1 = st.stopS + 80;
+      const at = (sv, pv) => v3.add(v3.mul(u, sv), v3.mul(p, pv));
+      box('back', v3.add(at(s0, st.railP - 5), [0, 0, -4]), [u, p, Z3], [s1 - s0, 5, 8]);
+      const low = at(s0, st.railP - 5);
+      const high = at(s1, st.railP - 5);
+      box('back', [M.seat.x[0] - 22, 0, -4], [X3, Y3, Z3], [high[0] + 6 - M.seat.x[0] + 22, 5, 8]);
+      box('back', [high[0], 0, -3], [X3, Y3, Z3], [6, high[1], 6]);
+      if (low[1] > 5) box('back', [low[0], 0, -3], [X3, Y3, Z3], [5, low[1], 6]);
+      // The sled's carriage on the rail, under the plate.
+      box('back', v3.add(at(s + 2, st.railP), [0, 0, -10]), [u, p, Z3], [18, Math.max(4, from - st.railP), 20]);
+      // Safety stops: arms on the rail at the sled's lowest point.
+      box('back', v3.add(at(st.stopS, st.railP - 5), [0, 0, -12]), [u, p, Z3], [4, 10, 24], { top: '#e0875a', front: '#c9744a', side: '#b8683f' });
+      st.horn = v3.add(at(s + 10, to - 6), [0, 0, 0]);
+    }
+  } else if (M.kind === 'hack') {
+    const rail = st.rail;
+    const front = angDir(M.rail + 90);
+    const behind = v3.mul(front, -1);
+    // The platform and the frame's rails, from behind the heels up past the shoulders.
+    box('back', [M.feet - 22, 0, -22], [X3, Y3, Z3], [48, M.platform, 44]);
+    const base = v3.add([M.feet - 18, M.platform, 0], v3.mul(behind, 2));
+    const railFoot = v3.add(P.hip, v3.add(v3.mul(behind, 18), v3.mul(rail, -(P.hip[1] - M.platform) / rail[1])));
+    void base;
+    box('back', v3.add(railFoot, [0, 0, -22]), [rail, behind, Z3], [(st.railTop - railFoot[1]) / rail[1], 5, 6]);
+    box('back', v3.add(railFoot, [0, 0, 16]), [rail, behind, Z3], [(st.railTop - railFoot[1]) / rail[1], 5, 6]);
+    // The carriage's back pad, along the back, and the shoulder pads over the shoulders.
+    box('back', v3.add(v3.add(P.hip, v3.mul(behind, 12)), v3.add(v3.mul(rail, -6), [0, 0, -15])), [rail, behind, Z3], [64, 6, 30], LEG_PAD);
+    const sp = st.pads;
+    for (const z of [-1, 1]) box(z > 0 ? 'over' : 'back', v3.add(v3.add(sp.centre, v3.mul(front, -2)), [0, 0, z > 0 ? 6 : -20]), [front, rail, Z3], [12, 7, 14], LEG_PAD);
+  } else if (M.kind === 'knee') {
+    if (M.seat) seatBox(M.seat.x, M.seat.top, id === 'bench-leg-extension-v1' ? 13 : 16);
+    if (M.back) backPad(46, 6);
+    if (M.bench) {
+      // The lying curl's pad: a hump under the hips, lower under the chest.
+      box('back', [M.bench.x[0], M.bench.top - 7, -15], [X3, Y3, Z3], [M.bench.x[1] - M.bench.x[0], 7, 30], LEG_PAD);
+      for (const x of [M.bench.x[0] + 10, M.bench.x[1] - 14]) box('back', [x, 0, -3], [X3, Y3, Z3], [6, M.bench.top - 7, 6]);
+      // The handles' post under the front of the bench.
+      box('back', [M.bench.x[1] + 2, 0, -3], [X3, Y3, Z3], [5, M.bench.top - 8, 6]);
+    }
+    if (M.thighPad) {
+      const k = P.nearKnee;
+      box('over', [k[0] - 18, k[1] + 7, -16], [X3, Y3, Z3], [14, 7, 32], LEG_PAD);
+    }
+    if (M.stack) box('back', [M.seat.x[0] - 34, 0, -9], [X3, Y3, Z3], [16, 110, 18]);
+    if (st.roller) {
+      // The lever's frame post under the pivot.
+      const k = st.pivot;
+      if (M.seat) box('back', [k[0] - 2, 0, -3], [X3, Y3, Z3], [5, M.seat.top - 8, 6]);
+    }
+    if (st.band) box('back', [st.band.anchor[0] - 6, 0, -6], [X3, Y3, Z3], [8, st.band.anchor[1] + 8, 12]);
+  } else if (M.kind === 'calf') {
+    const top = M.block.top;
+    const ball = M.block.ball;
+    if (M.stand) {
+      box('back', [ball - 8, 0, -22], [X3, Y3, Z3], [28, top, 44], M.pads ? LEG_METAL : LEG_PAD);
+      if (M.pads) {
+        // The frame behind, and the shoulder pads on their carriage.
+        box('back', [-34, 0, -4], [X3, Y3, Z3], [8, 204, 8]);
+        box('back', [-34, 0, -4], [X3, Y3, Z3], [ball + 20 + 34, 4, 8]);
+        const c = st.pads.centre;
+        box('back', [-30, c[1] - 6, -3], [X3, Y3, Z3], [c[0] + 30 - 4, 6, 6]);
+        for (const z of [-1, 1]) box(z > 0 ? 'over' : 'back', [c[0] - 8, c[1] + 1, z > 0 ? 6 : -20], [X3, Y3, Z3], [16, 7, 14], LEG_PAD);
+      }
+    } else {
+      const seat = st.seatedBlock ? { x: [-80, 18], top: M.seatTop } : { x: [-18, 18], top: M.seatTop };
+      seatBox(seat.x, seat.top, 14);
+      box('back', [ball - 6, 0, -22], [X3, Y3, Z3], [24, top, st.single ? 22 : 44], LEG_METAL);
+      if (st.kneePad) {
+        const kp = st.kneePad;
+        box('over', v3.add(kp.centre, [-8, -2, -18]), [X3, Y3, Z3], [16, 7, 36], LEG_PAD);
+        // The lever from the pad down to its pivot ahead of the feet, with a plate horn.
+        box('back', [ball + 22, 0, -3], [X3, Y3, Z3], [6, 34, 6]);
+      }
+    }
+  }
+  return out;
+}
+
+function legsParts(rig, guide, st, P, layer) {
+  const S = project(rig);
+  const line = (a, b, w, col) => `<line x1="${r1(S(a)[0])}" y1="${r1(S(a)[1])}" x2="${r1(S(b)[0])}" y2="${r1(S(b)[1])}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  let out = legsBoxes(st, P).filter((b) => b.layer === layer).map((b) => orientedBox(rig, b.o, b.axes, b.size, b.fill, b.fill === LEG_PAD ? '#202730' : '#454d56')).join('');
+  const { M } = st;
+  if (layer === 'back' && st.band) {
+    // The far strand of the band, behind the far leg.
+    out += line(st.band.anchor, v3.sub(P.farAnkle, v3.mul(st.shin, 4)), 3, C.band);
+  }
+  if (layer === 'front') {
+    if (st.roller) {
+      const k = v3.add(st.pivot, [0, 0, 20]);
+      const c = v3.add(st.roller.centre, [0, 0, 20]);
+      out += line(k, c, 5, '#6d7782');
+      out += `<path d="${disc3d(rig, k, [0, 0, 1], 4)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/>`;
+      // A padded roller across both shins: its body, then its near end.
+      const rc = st.roller.centre;
+      const a = S(v3.add(rc, [0, 0, -18]));
+      const b = S(v3.add(rc, [0, 0, 20]));
+      out += `<line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#202730" stroke-width="${st.roller.r * 2 + 2}" stroke-linecap="round"/><line x1="${r1(a[0])}" y1="${r1(a[1])}" x2="${r1(b[0])}" y2="${r1(b[1])}" stroke="#363f4b" stroke-width="${st.roller.r * 2}" stroke-linecap="round"/>`;
+      out += `<path d="${disc3d(rig, v3.add(rc, [0, 0, 20]), [0, 0, 1], st.roller.r)}" fill="#4a5563" stroke="#202730" stroke-width="1"/>`;
+    }
+    if (st.band) out += line(st.band.anchor, v3.sub(P.nearAnkle, v3.mul(st.shin, 4)), 3, C.band);
+    if (M.kind === 'press' && guide.equipment.includes('leg-press-45-v1') && st.horn) {
+      // Plates on the sled's near horn.
+      out += `<path d="${disc3d(rig, v3.add(st.horn, [0, 0, M.plate.half + 6]), [0, 0, 1], 11)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1.2"/>`;
+      out += `<path d="${disc3d(rig, v3.add(st.horn, [0, 0, M.plate.half + 6]), [0, 0, 1], 4)}" fill="${C.metalDark}" stroke="${C.metalEdge}" stroke-width="1"/>`;
+    }
+    if (M.kind === 'press' || (M.hands === 'seat')) {
+      // The seat's near handle, under the near hand.
+      const h = P.nearHand;
+      out += line(v3.add(h, [-6, 0, 0]), v3.add(h, [6, 0, 0]), 3.2, C.handle);
+    }
+    if (st.kneePad) {
+      const kp = st.kneePad;
+      const ball = M.block.ball;
+      out += line(v3.add(kp.centre, [6, 0, 20]), [ball + 25, 34, 20], 5, '#6d7782');
+      out += `<path d="${disc3d(rig, [ball + 25, 34, 20], [0, 0, 1], 4)}" fill="${C.metal}" stroke="${C.metalEdge}" stroke-width="1"/>`;
+    }
+  }
+  return out ? `<g class="g-machine">${out}</g>` : '';
+}
+
 /** The pilot's foot outline, pointing forward (+1) or back (-1) from the ankle. */
 const footShape = (a, dir, fill, tilt = 0) => {
   // tilt turns the foot toes-down about the ankle, in degrees (a lifted heel, #324).
@@ -2248,7 +2734,7 @@ const fistAt = (elbow, hand, fill) => {
 function render3d(guide, pose, { id, arrowDir, label }) {
   if (guide.rig === 'standing-front-v1') return viewOf(guide, () => renderFront(guide, pose, { id, arrowDir, label }));
   const rig = RIGS3D[guide.rig];
-  const { P, held, feet } = pose3d(rig, pose, guide);
+  const { P, held, feet, legs } = pose3d(rig, pose, guide);
   const S = project(rig);
   const s = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, S(v)]));
   const [vx, vy, vw, vh] = viewBoxOf(rig, guide);
@@ -2313,6 +2799,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     `<defs><linearGradient id="${id}-mint" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#b4ffdc"/><stop offset="0.45" stop-color="#6ef3b4"/><stop offset="1" stop-color="#2fd98a"/></linearGradient><linearGradient id="${id}-far" gradientUnits="userSpaceOnUse" x1="${vx}" y1="${vy}" x2="${vx + vw * 0.8}" y2="${vy + vh}"><stop offset="0" stop-color="#5fd6a0"/><stop offset="1" stop-color="#1e9a62"/></linearGradient></defs>`,
     `<ellipse class="g-ground" cx="${r1(shadowX(s))}" cy="${r1(rig.origin[1] + 1)}" rx="${rig.shadow}" ry="3" fill="${C.ground}"/>`,
     guide.rig === 'grounded-side-v1' ? groundedFixtureParts(rig, guide) : '',
+    legs ? legsParts(rig, guide, legs, P, 'back') : '',
     guide.rig === 'seated-bench-v1' ? seatParts(rig, guide) : eq.includes('flat-bench-v1') && guide.rig !== 'grounded-side-v1' ? benchParts(rig, guide.rig === 'hinge-bench-side-v1' ? HINGE.bench : guide.rig === 'hip-thrust-side-v1' ? THRUST.bench.box : SUPINE.bench) : '',
     guide.rig === 'seated-bench-v1' && eq.includes('back-extension-v1') ? backExtensionParts(rig, P) : '',
     eq.includes('cable-low-v1') ? cableLowParts(rig, 'back') : '',
@@ -2340,6 +2827,7 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     shape(smooth([[-10, 50], [-12.5, 40], [-10.5, 28], [-8, 17], [7, 17], [13, 26], [16.5, 38], [13.5, 50], [5, 58], [-6, 57]].map(T)), mint),
     shape(limbPath(H([0, -6]), H([1.5, 3]), 4.6, 4), mint),
     shape(smooth([[-8, 5], [-10, 13], [-6, 21], [2, 23.5], [9, 19], [11, 11], [9.5, 4], [4, 0], [-3, 0]].map(H)), mint),
+    legs ? legsParts(rig, guide, legs, P, 'over') : '',
     arm('near', mint),
     highCable ? cableHighParts(rig, guide, 'front', highCable) : '',
     // A goblet hold sits in front of the arm, cupped by the fists drawn over it.
@@ -2357,7 +2845,8 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     curlMachine ? curlMachineParts(rig, curlMachine, 1) : '',
     supineSmith ? smithRail(rig, supineSmith, 1) : '',
     bar ? barbellHalf(rig, bar.center, 1, { from: nearGripZ, ...(ez ? { ez } : {}) }) : '',
-    arrowDir ? arrowStraight(s[rig.arrowAt] || s.hip, arrowDir, arrowOf(rig, guide).dx) : '',
+    legs ? legsParts(rig, guide, legs, P, 'front') : '',
+    arrowDir ? arrowStraight(s[arrowOf(rig, guide).at || rig.arrowAt] || s.hip, arrowDir, arrowOf(rig, guide).dx) : '',
   ];
   const title = label ? `<title>${label.replace(/[<&]/g, '')}</title>` : '';
   return `<svg xmlns="http://www.w3.org/2000/svg" class="guide-figure" viewBox="${vx} ${vy} ${vw} ${vh}" role="img"${label ? ` aria-label="${label.replace(/"/g, '&quot;')}"` : ''}>${title}${parts.join('')}</svg>`;
@@ -2574,6 +3063,7 @@ function arrowOf(rig, guide) {
   if (eq.includes('cable-crossover-v1')) return { dx: 18, fit: true };
   // From the side-front the hands work across the picture; the arrow sits behind the back.
   if (guide && TURNED[guide.camera]) return { dx: -26, fit: true };
+  if (guide && guide.rig === 'legs-side-v1' && legMachineOf(guide)) return { ...LEGS[legMachineOf(guide)].arrow, fit: true };
   if (guide && guide.rig === 'seated-bench-v1' && (guide.rest === 'thighs' || eq.some((e) => ARM_MACHINES.includes(e)))) return { dx: rig.arrowDx ?? 20, fit: true };
   return { dx: rig.arrowDx ?? 20, fit: !!rig.arrowFit };
 }
@@ -2617,7 +3107,7 @@ function checkLoopIn(guide, steps, measuring) {
     for (let i = 0; i < steps; i++) {
       const t = i / steps;
       const pose = blend(rig, poses[k].joints, poses[(k + 1) % poses.length].joints, ease(t));
-      const { P, contacts, held, rests } = pose3d(rig, pose, guide);
+      const { P, contacts, held, rests, legs } = pose3d(rig, pose, guide);
       res.frames++;
       const where = `${poses[k].label} ${Math.round(t * 100)}% towards ${poses[(k + 1) % poses.length].label}`;
       for (const c of contacts) {
@@ -2653,6 +3143,7 @@ function checkLoopIn(guide, steps, measuring) {
         pts.push([S([M.pulley[0], M.pulley[1], 0]), 8], [S([92, 0, 10]), 1], [S([78, 206, 4]), 1], [S([M.pulley[0] + 6, 80, 6]), 1]);
       }
       if (guide.rig === 'grounded-side-v1') for (const c of groundedFixtureCorners(rig, guide)) pts.push([c, 1]);
+      if (legs) for (const c of legsCorners(rig, legs, P)) pts.push([c, 1]);
       const dip = held.find((h) => ASSIST[h.id]);
       if (dip) {
         const A = ASSIST[dip.id];
@@ -2690,8 +3181,8 @@ function checkLoopIn(guide, steps, measuring) {
       }
       const sx = shadowX(Object.fromEntries(Object.entries(P).map(([k, v]) => [k, S(v)])));
       const arrow = arrowOf(rig, guide);
-      if (arrow.fit && P[rig.arrowAt]) {
-        const a = S(P[rig.arrowAt]);
+      if (arrow.fit && P[arrow.at || rig.arrowAt]) {
+        const a = S(P[arrow.at || rig.arrowAt]);
         pts.push([[a[0] + arrow.dx, a[1] - 14], 6], [[a[0] + arrow.dx, a[1] + 14], 6]);
       }
       pts.push([[sx - rig.shadow, rig.origin[1] + 1], 3], [[sx + rig.shadow, rig.origin[1] + 1], 3]);

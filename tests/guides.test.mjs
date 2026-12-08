@@ -539,6 +539,62 @@ console.log('Hinges, swings, thrusts and bridges (#326)');
   check('the back extension machine refuses a load', problems({ ...backExt, equipment: ['back-extension-v1', 'dumbbell-v1'] }, { slugs }).some((e) => /takes no load/.test(e)));
 }
 
+console.log('Leg machines and calf raises (#325)');
+{
+  const load = (slug) => JSON.parse(read(`web/guides/${slug}.json`));
+  const rig = RIGS3D['legs-side-v1'];
+  const at = (g, joints) => pose3d(rig, joints, g);
+  const ang = (a, b, c) => { const u = v3sub(a, b); const v = v3sub(c, b); return (Math.acos((u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v))) * 180) / Math.PI; };
+  // Presses: the hips stay put, the knee bend is what was asked, and the plate follows the feet.
+  for (const slug of ['leg-press', 'plate-loaded-leg-press']) {
+    const g = load(slug);
+    const a = at(g, { knee: 14 });
+    const b = at(g, { knee: 96 });
+    check(`${slug}: the hips stay on the seat and the knees bend as posed`, dist3(a.P.hip, b.P.hip) < 1e-9 && Math.abs(180 - ang(b.P.nearHip, b.P.nearKnee, b.P.nearAnkle) - 96) < 0.01);
+    check(`${slug}: the footplate comes toward the hips as the knees bend`, b.legs.plate.s < a.legs.plate.s - 20 && [a, b].every((r) => r.contacts.every((c) => dist3(c.at, c.target) < 0.05)));
+  }
+  // The calf raise on the leg press: only the ankles move; the sled goes with the balls of the feet.
+  const lpc = load('leg-press-calf-raise');
+  const lo = at(lpc, { knee: 10, heel: -14 });
+  const hi = at(lpc, { knee: 10, heel: 30 });
+  check('leg press calf raise: hips, knees and ankles stay still and the plate moves away as the heels rise', dist3(lo.P.nearKnee, hi.P.nearKnee) < 1e-9 && dist3(lo.P.nearAnkle, hi.P.nearAnkle) < 1e-9 && hi.legs.plate.s > lo.legs.plate.s + 3);
+  // Hack squat: the feet stay on the platform and the hips slide along the rail.
+  const hack = load('hack-squat');
+  const h0 = at(hack, { knee: 8 });
+  const h1 = at(hack, { knee: 100 });
+  const along = v3sub(h1.P.hip, h0.P.hip);
+  const rail = h1.legs.rail;
+  check('hack squat: feet fixed, hips lower on the rail, back parallel to it', dist3(h0.P.nearAnkle, h1.P.nearAnkle) < 1e-9 && h1.P.hip[1] < h0.P.hip[1] - 20 && Math.abs(along[0] * rail[1] - along[1] * rail[0]) < 1e-6 && Math.abs(180 - ang(h1.P.nearHip, h1.P.nearKnee, h1.P.nearAnkle) - 100) < 0.01);
+  // Curls and extensions: the knee stays at the pivot and the roller rides on the shins.
+  for (const slug of ['leg-curl', 'lying-leg-curl', 'leg-extension', 'home-gym-leg-extension']) {
+    const g = load(slug);
+    const fr = g.poses.map((p) => at(g, p.joints));
+    check(`${slug}: the knee stays at the pivot and the roller stays on the shins`, fr.every((r) => dist3(r.P.nearKnee, fr[0].P.nearKnee) < 1e-9 && r.contacts.every((c) => dist3(c.at, c.target) < 0.05)) && fr.some((r) => dist3(r.legs.roller.centre, fr[0].legs.roller.centre) > 20));
+  }
+  const curl = at(load('leg-curl'), { knee: 90 });
+  const ext = at(load('leg-extension'), { knee: 90 });
+  check('a curl roller sits behind the heels, an extension roller in front of the shins', curl.legs.roller.centre[0] < curl.P.nearAnkle[0] && ext.legs.roller.centre[0] > ext.P.nearAnkle[0]);
+  const band = load('band-leg-curl');
+  check('band leg curl: knees, forearms and pointed toes stay on or off the floor as drawn', checkLoop(band).sink <= 0.5 && checkLoop(band).contact <= 0.05);
+  // Calf raises: the ball of the foot stays on the edge; standing, the body rises with the heels.
+  for (const slug of ['machine-calf-raise', 'calf-raise', 'dumbbell-calf-raise', 'seated-calf-raise', 'seated-dumbbell-calf-raise', 'seated-single-leg-calf-raise']) {
+    const g = load(slug);
+    const down = at(g, { heel: -14 });
+    const up = at(g, { heel: 30 });
+    const moved = slug.startsWith('seated') ? up.P.nearKnee[1] - down.P.nearKnee[1] : up.P.shoulderC[1] - down.P.shoulderC[1];
+    check(`${slug}: the balls of the feet hold the edge while the heels rise and ${slug.startsWith('seated') ? 'the knees rise' : 'the body rises'}`, [down, up].every((r) => r.contacts.every((c) => dist3(c.at, c.target) < 0.05)) && moved > 5);
+  }
+  const single = at(load('seated-single-leg-calf-raise'), { heel: 30 });
+  const single0 = at(load('seated-single-leg-calf-raise'), { heel: -14 });
+  check('seated single-leg calf raise: only the near leg works; the far foot stays flat with one dumbbell', dist3(single.P.farKnee, single0.P.farKnee) < 1e-9 && single.held.length === 1 && single.held[0].id === 'dumbbell-v1');
+  // Format rules for the rig.
+  const lp = load('leg-press');
+  check('legs rig: one machine only, no heel on a curl, no knee on a calf raise, no dumbbells on a machine', problems({ ...lp, equipment: ['leg-press-v1', 'hack-squat-v1'] }, { slugs }).some((e) => /exactly one leg machine/.test(e))
+    && problems({ ...load('leg-curl'), poses: [{ ...load('leg-curl').poses[0], joints: { heel: 10 } }] }, { slugs }).some((e) => /heel is for calf raises/.test(e))
+    && problems({ ...load('calf-raise'), poses: [{ ...load('calf-raise').poses[0], joints: { knee: 10 } }] }, { slugs }).some((e) => /knee is not used/.test(e))
+    && problems({ ...lp, equipment: ['leg-press-v1', 'dumbbell-pair-v1'] }, { slugs }).some((e) => /takes no dumbbells/.test(e)));
+}
+
 console.log('Format checks catch mistakes');
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));

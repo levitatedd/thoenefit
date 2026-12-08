@@ -1,0 +1,65 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "lying-leg-curl",
+  "title": "Lying leg curl",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "lying-leg-curl-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Face down, knees just past the pad at the pivot, the roller just above your heels.",
+      "joints": {
+        "knee": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "flex",
+      "label": "Flex",
+      "description": "Curl the roller toward your glutes without lifting your hips.",
+      "joints": {
+        "knee": 112
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly until your legs are long again.",
+      "joints": {
+        "knee": 55
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared body position, pivot alignment and curl range with the catalog cue and references.",
+      "Checked the hips stay on the pad and the roller stays on the shins through the curl."
+    ],
+    "references": [
+      "https://www.strengthlog.com/lying-leg-curl/",
+      "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl"
+    ],
+    "limitations": [
+      "The pad is drawn flat; many machines have a hump at the hips."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

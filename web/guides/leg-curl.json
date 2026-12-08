@@ -1,0 +1,65 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "leg-curl",
+  "title": "Leg curl",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "leg-curl-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Knees at the pivot, the pad just above your heels, legs long.",
+      "joints": {
+        "knee": 8
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "flex",
+      "label": "Flex",
+      "description": "Bend your knees and curl the pad down and back under the seat.",
+      "joints": {
+        "knee": 95
+      },
+      "arrow": "up",
+      "hold_ms": 500
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Straighten your legs slowly against the pad, hips staying down.",
+      "joints": {
+        "knee": 50
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared thigh pad, roller position and knee/pivot alignment with the catalog cue and references.",
+      "Checked the roller rides on the back of the shins just above the heels through the curl."
+    ],
+    "references": [
+      "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl",
+      "https://www.muscleandstrength.com/exercises/seated-leg-curl"
+    ],
+    "limitations": [
+      "Seated machine shown; the cue also fits a lying machine (see Lying Leg Curl)."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

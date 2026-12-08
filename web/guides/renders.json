@@ -174,6 +174,21 @@
     "reverse-grip-pulldown": "9dcdf8524e874923fdcaf59b4ed8c63c340f6cba358dce48c3f389ee60092c7c",
     "band-straight-arm-pulldown": "5477b0417d6244eaae13a5563defbada678654d211977665c1035f573654f315",
     "cable-crossover-pulldown": "12fef117bad47e1c845a9602210537cedf51ef793ca7e576ecf322748c83354a",
-    "hammer-strength-iso-row": "5529fb2899fb39f50cfe03e8aeb956528de3b5fb81fde7583efba85a65b7275c"
+    "hammer-strength-iso-row": "5529fb2899fb39f50cfe03e8aeb956528de3b5fb81fde7583efba85a65b7275c",
+    "leg-press": "70d9d3421ca05f8e5a9b63d78e0cb42ee99498d6de8cde2d6862302a31ae2e9c",
+    "plate-loaded-leg-press": "eb0cf219ecfcec440a75aa9db319a4316c8a3f839c6280eb4d875b57ed7d5b6e",
+    "hack-squat": "51ff94adc5142d6fc17d9e010bf89a58bd6873a312f3a8ab6197ecb5e3f4c8f8",
+    "leg-curl": "d362ef63bf385bf26a692f30a7a78e152c94781c4fa5314d46f7d28ff1a4d2c7",
+    "lying-leg-curl": "c23c884aa1a555df30415d20067fd43e8e01795b2189e48bf07062d8b25e1f48",
+    "band-leg-curl": "d5b845e96021531f7eadbf23749911d997a488def2592e5ceae7a8a536256853",
+    "leg-extension": "e66a48d50580dc2589efacf96aa421a35bfcf5f4d4171aa287028844150d6b37",
+    "home-gym-leg-extension": "372fae5380352ea2a6c11ca199f233d143a5a95cb1f90f426f382014267191ba",
+    "machine-calf-raise": "c1dabb7bd17f07ac970a87cd1260e5fb3d5e7cf874d2dc7b5593ecdd074849f3",
+    "calf-raise": "f57fb4979a8b14c78ea12f80b403147f30cb1d9df45c409432f9e8c74c19e541",
+    "dumbbell-calf-raise": "65464d827907e2f6f5c98ac8b639e34685a82d6480827d1906bfd02f88072064",
+    "leg-press-calf-raise": "c19f213b7a8eab82edcd2b5f0aff668d32bdad0e03fb03ff2596e60c4fc70b59",
+    "seated-calf-raise": "d8c4e4df0f0e82c6ecc1f681983cb03c74b6f27831cf3fe2ea364377675b18b3",
+    "seated-dumbbell-calf-raise": "13bb3b59351532d5c3341654796eecbcdd6f3e5676914b4ce9184586d9ed4af9",
+    "seated-single-leg-calf-raise": "e9101a93b8bea37ae6fe8e90fb7560c479858c62199efe37be3900e652357a40"
   }
 }
