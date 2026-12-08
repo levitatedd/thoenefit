@@ -3909,14 +3909,16 @@ function feedbackList(items, withNames = false) {
       f.issue_url && [' · ', h('a', { href: f.issue_url, target: '_blank', rel: 'noopener' }, `#${f.issue_number}`)]))));
 }
 
-const REVIEW_STATUS = { pending: 'Pending review', good: 'Good', revise: 'Needs revision' };
+const REVIEW_STATUS = { pending: 'Pending review', validated: 'Agent validated', good: 'Good', revise: 'Needs revision' };
 
 /**
  * Movement guide review (#277), admin only: a queue of guides waiting for a
  * look, each opened in place in the same player people see, marked good or
  * needing revision (with a note), then on to the next one. Decided guides move
  * to the history, where a decision can be changed or the guide reopened.
- * Decisions are feedback only: they never show or hide a guide.
+ * Decisions are feedback only: they never show or hide a guide. Guides an agent
+ * has validated at their current version (#305) skip the queue and sit in the
+ * history; the admin can still add a decision to any of them.
  */
 function viewGuideReview() {
   const back = backLink('settings', 'Settings');
@@ -3929,7 +3931,7 @@ function viewGuideReview() {
   const search = h('input', { type: 'search', placeholder: 'Search guides', 'aria-label': 'Search guides', autocomplete: 'off', spellcheck: 'false', oninput: () => paint() });
   const batch = h('select', { 'aria-label': 'Batch', onchange: () => paint() });
   const status = h('select', { 'aria-label': 'Decision', onchange: () => paint() },
-    h('option', { value: '' }, 'All decisions'), h('option', { value: 'good' }, 'Good'), h('option', { value: 'revise' }, 'Needs revision'));
+    h('option', { value: '' }, 'All decisions'), h('option', { value: 'validated' }, 'Agent validated'), h('option', { value: 'good' }, 'Good'), h('option', { value: 'revise' }, 'Needs revision'));
   const tabs = h('div', { class: 'review-tabs', role: 'group', 'aria-label': 'Show' });
   const when = (at) => fmtDate(at, { month: 'short', day: 'numeric', year: 'numeric' });
   const decisionLine = (d, g) => {
@@ -3952,7 +3954,7 @@ function viewGuideReview() {
   const row = (g) => h('li', {},
     h('button', { type: 'button', class: 'log-row link-row review-row', onclick: () => { open = g.slug; paint(); window.scrollTo(0, 0); } },
       h('span', { class: 'log-title' }, g.name),
-      h('span', { class: 'log-meta' }, [data.batches[g.batch], g.status === 'pending' && g.history.length ? 'Updated since last review' : '', g.status !== 'pending' && g.decision && `${g.decision.reviewer}, ${when(g.decision.at)}`].filter(Boolean).join(' · ')),
+      h('span', { class: 'log-meta' }, [data.batches[g.batch], g.status === 'pending' && g.history.length ? 'Updated since last review' : '', g.status !== 'pending' && g.decision && `${g.decision.reviewer}, ${when(g.decision.at)}`, g.status === 'validated' && g.agent && `${g.agent.by}, ${when(g.agent.at)}`].filter(Boolean).join(' · ')),
       g.status !== 'pending' && h('span', { class: `status-pill ${g.status}` }, REVIEW_STATUS[g.status]),
       g.open_flags > 0 && h('span', { class: 'status-pill flagged' }, `Flagged by users (${g.open_flags})`),
       h('span', { class: 'chevron', 'aria-hidden': 'true' }, icon('back', 20))));
@@ -3995,6 +3997,8 @@ function viewGuideReview() {
       h('p', { class: 'muted small' }, `${data.batches[g.batch]} · version ${g.revision}`),
       g.cues && section('Form cues', h('p', { class: 'cues' }, g.cues)),
       playerSlot,
+      g.agent && section('Agent check', h('p', { class: 'muted small', 'data-agent-check': '' }, [`${g.agent.by}, ${when(g.agent.at)}, this version.`, g.agent.checks].filter(Boolean).join(' ')),
+        g.agent.references.length > 0 && h('p', { class: 'muted small review-refs' }, `References: ${g.agent.references.join('; ')}`)),
       g.flags.length > 0 && section(`Flags from people using the app${g.open_flags ? ` (${g.open_flags} new)` : ''}`, h('ul', { class: 'log review-history review-flags' }, g.flags.map((f) => {
         const pose = f.pose && (g.poses.find((p) => p.id === f.pose)?.label || f.pose);
         return h('li', { class: 'review-note' },
@@ -4003,7 +4007,7 @@ function viewGuideReview() {
           f.note && h('p', { class: 'review-note-text' }, f.note));
       }))),
       g.history.length > 0 && section('Earlier feedback', h('ul', { class: 'log review-history' }, g.history.map((d) => decisionLine(d, g)))),
-      section(g.status === 'pending' ? 'Your decision' : 'Change the decision',
+      section(g.status === 'pending' ? 'Your decision' : g.status === 'validated' ? 'Your decision (optional)' : 'Change the decision',
         h('div', { class: 'stack' }, field('Pose', pose, 'Optional: the pose the note is about.'), field('Note', note), error,
           h('div', { class: 'review-actions' }, good, revise),
           g.status !== 'pending' && h('button', { type: 'button', class: 'btn ghost block', onclick: async (e) => {
@@ -4028,14 +4032,14 @@ function viewGuideReview() {
       S.guidesPending = c.pending;
       paintGuideBadge();
     }
-    fill(counts, [['pending', 'Pending review'], ['good', 'Good'], ['revise', 'Needs revision']].map(([k, label]) =>
+    fill(counts, [['pending', 'Pending review'], ['validated', 'Agent validated'], ['good', 'Good'], ['revise', 'Needs revision']].map(([k, label]) =>
       h('div', { class: `review-count ${k}`, 'data-count': k }, h('strong', {}, String(c[k])), h('span', {}, label))));
     const g = open && data.guides.find((x) => x.slug === open);
     if (g) {
       fill(body, reviewOf(g));
       return;
     }
-    fill(tabs, [['queue', `Queue (${c.pending})`], ['history', `History (${c.good + c.revise})`]].map(([k, label]) =>
+    fill(tabs, [['queue', `Queue (${c.pending})`], ['history', `History (${c.validated + c.good + c.revise})`]].map(([k, label]) =>
       h('button', { type: 'button', class: 'choice', 'aria-pressed': String(tab === k), onclick: () => { tab = k; paint(); } }, label)));
     const list = shown();
     fill(body,
@@ -4052,7 +4056,7 @@ function viewGuideReview() {
     paint();
   }, (e) => fill(body, h('p', { class: 'muted pad' }, e.offline ? 'This needs a connection.' : e.message)));
   return h('main', { class: 'page' }, back, h('h1', {}, 'Movement guide review'),
-    h('p', { class: 'muted' }, 'Guides waiting for a look. A decision is feedback for the next revision; it never shows or hides a guide.'),
+    h('p', { class: 'muted' }, 'Guides that need a look: anything flagged, reopened or not yet validated. Guides an agent has checked at their current version wait in the history, where you can still add a decision. A decision is feedback for the next revision; it never shows or hides a guide.'),
     counts, body);
 }
 

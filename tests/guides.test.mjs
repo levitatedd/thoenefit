@@ -32,6 +32,18 @@ const manifest = JSON.parse(read('web/guides/renders.json'));
 check('render fingerprints match every indexed guide', JSON.stringify(manifest.renders) === JSON.stringify(renderHashes(root, index.guides)), 'Run node docs/guides/render-previews.mjs');
 check('legacy render fingerprints are valid', manifest.legacy && Object.values(manifest.legacy).every((hash) => /^[0-9a-f]{64}$/.test(hash)));
 
+// Agent validations (#305): agent-only records against current-format revisions, for indexed guides.
+{
+  const v = JSON.parse(read('web/guides/validations.json'));
+  const recs = Object.entries(v.guides || {});
+  check('agent validations have the expected format', v.format === 'thoenefit-guide-validations' && v.version === 1 && typeof v.guides === 'object');
+  check('every agent validation is for an indexed guide', recs.every(([slug]) => Object.hasOwn(index.guides, slug)), recs.filter(([slug]) => !Object.hasOwn(index.guides, slug)).map(([s]) => s).join(', '));
+  check('every agent validation names the agent, a date, its checks and a revision, never a person\'s decision', recs.every(([, r]) => /^[0-9a-f]{12}$/.test(r.revision) && /^\d{4}-\d{2}-\d{2}$/.test(r.validated) && /\(agent\)$/.test(r.by) && typeof r.checks === 'string' && r.checks.length > 20 && !('decision' in r)));
+  const { status } = await import('../docs/guides/validate.mjs');
+  const st = status();
+  console.log(`  info  agent-validated at the current version: ${st.validated.length} of ${Object.keys(index.guides).length}${st.stale.length ? `; changed since validation: ${st.stale.join(', ')}` : ''}${st.missing.length ? `; never validated: ${st.missing.join(', ')}` : ''}`);
+}
+
 for (const [slug, file] of Object.entries(index.guides)) {
   console.log(`Guide ${slug}`);
   const g = JSON.parse(read(`web/guides/${file}`));

@@ -22,7 +22,7 @@ export const RIGS = {
     len: { torso: 54, neck: 9, upperArm: 34, forearm: 30, thigh: 44, shin: 44, foot: 20 },
     limits: {
       torso: [-15, 45], shoulder: [-40, 100], elbow: [0, 150], wrist: [-30, 30],
-      hip: [-30, 100], knee: [0, 140], supination: [0, 1],
+      hip: [-30, 100], knee: [0, 140], supination: [-1, 1],
     },
     defaults: { torso: 0, shoulder: 0, elbow: 0, wrist: 0, hip: 0, knee: 0, supination: 0 },
   },
@@ -214,7 +214,9 @@ export function render(guide, pose, { id = 'g', arrowDir = null, label = '' } = 
   // Hand: a closed fist round the handle.
   const [nF] = normal(J.elbow, J.hand);
   const fist = smooth([off(J.hand, nF, 4.6), off(along(J.elbow, J.hand, 1.12), nF, 2.6), off(along(J.elbow, J.hand, 1.12), nF, -2.6), off(J.hand, nF, -4.6), off(along(J.elbow, J.hand, 0.9), nF, -3.4), off(along(J.elbow, J.hand, 0.9), nF, 3.4)]);
-  const db = dumbbell(J.hand, J.forearm, J.j.supination);
+  // Palm down (-1) looks like palm up from the side; turning between them passes
+  // through side on, which is how a Zottman curl shows its turn (#368).
+  const db = dumbbell(J.hand, J.forearm, Math.abs(J.j.supination));
   const parts = [
     // Gradients span the whole picture (userSpaceOnUse): one sized to a straight
     // vertical shape would have no width and paint nothing.
@@ -1235,14 +1237,17 @@ function inclineBenchCorners(rig) {
 }
 
 /** The seated bench's supports (#320), placed from the first pose. Layer 'bench'. */
-function seatParts(rig, guide) {
+// The incline back pad sits between the arms, so it is drawn on its own layer
+// ('pad'), after the far arm and before the body (#367, #373).
+function seatParts(rig, guide, layer = 'base') {
   const eq = guide.equipment || [];
   const padFill = { top: '#4a5563', front: '#363f4b', side: '#2f3742' };
   const metal = { top: '#8c96a1', front: '#6d7782', side: '#5b646e' };
   const X = [1, 0, 0];
   const Y = [0, 1, 0];
   const Z = [0, 0, 1];
-  if (eq.includes('flat-bench-v1')) return benchParts(rig, SEAT.bench);
+  if (eq.includes('flat-bench-v1')) return layer === 'base' ? benchParts(rig, SEAT.bench) : '';
+  if (layer === 'pad' && !eq.includes('incline-bench-v1')) return '';
   const st = SEAT.seat;
   const seat = orientedBox(rig, [(st.x[0] + st.x[1]) / 2 - 2.5, 0, -2.5], [X, Y, Z], [5, st.top - st.pad, 5], metal, '#454d56')
     + orientedBox(rig, [st.x[0], st.top - st.pad, st.z[0]], [X, Y, Z], [st.x[1] - st.x[0], st.pad, st.z[1] - st.z[0]], padFill);
@@ -1253,8 +1258,9 @@ function seatParts(rig, guide) {
     const { along, normal } = pads.back;
     const o = v3.add(SEAT.hip, v3.mul(normal, 10));
     const strut = v3.add(v3.add(o, v3.mul(along, 40)), v3.mul(normal, 7));
-    extra = orientedBox(rig, [strut[0] - 2.5, 0, -2.5], [X, Y, Z], [5, Math.max(1, strut[1]), 5], metal, '#454d56')
-      + orientedBox(rig, v3.add(o, [0, 0, -13]), [along, normal, Z], [76, 7, 26], padFill);
+    const strutPart = orientedBox(rig, [strut[0] - 2.5, 0, -2.5], [X, Y, Z], [5, Math.max(1, strut[1]), 5], metal, '#454d56');
+    if (layer === 'pad') return `<g class="g-bench">${orientedBox(rig, v3.add(o, [0, 0, -13]), [along, normal, Z], [76, 7, 26], padFill)}</g>`;
+    extra = strutPart;
   }
   if (eq.includes('preacher-bench-v1')) {
     const { surface, along, under } = pads.preacher;
@@ -1542,14 +1548,14 @@ function render3d(guide, pose, { id, arrowDir, label }) {
   const weight = (side) => held.find((h) => h.id !== 'dumbbell-goblet-v1' && h.hand === P[`${side}Hand`]);
   const weights = (side) => {
     const h = weight(side);
-    if (h && h.id === 'kettlebell-v1') return kettlebell3d(rig, h);
-    return h && !h.half ? dumbbell3d(rig, h.center, h.axis) : '';
+    return h && h.id === 'kettlebell-v1' ? kettlebell3d(rig, h) : '';
   };
   const grip = (side, fill) => {
     const fist = fistAt(s[`${side}Elbow`], s[`${side}Hand`], fill);
     const h = weight(side);
-    // The bench press fist wraps over the handle and behind the nearer plate.
-    return h?.half ? dumbbell3d(rig, h.center, h.axis, { half: h.half, grip: `<g class="g-grip">${fist}</g>` }) : fist;
+    // A dumbbell's fist wraps over the handle, in front of the far plate and behind
+    // the near one, so the near plate is never drawn under the hand (#355, #366, #369).
+    return h && h.id !== 'kettlebell-v1' ? dumbbell3d(rig, h.center, h.axis, { ...(h.half ? { half: h.half } : {}), grip: `<g class="g-grip">${fist}</g>` }) : fist;
   };
   const goblet = held.find((h) => h.id === 'dumbbell-goblet-v1');
   const swingBell = held.find((h) => h.id === 'kettlebell-two-hand-v1');
@@ -1571,6 +1577,9 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     weights('far'),
     arm('far', far),
     grip('far', far),
+    guide.rig === 'seated-bench-v1' ? seatParts(rig, guide, 'pad') : '',
+    // A swung kettlebell travels between the legs, so the near leg covers it on the backswing.
+    swingBell ? kettlebell3d(rig, swingBell) : '',
     leg('near', mint),
     machine ? machineParts(rig, machine.id, MP, 'pad') : '',
     shape(smooth([[-12, 4], [-12.5, -3], [-8, -9], [4, -10], [11, -4], [11.5, 3], [5, 6], [-6, 6]].map(T)), mint),
@@ -1581,7 +1590,6 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     arm('near', mint),
     // A goblet hold sits in front of the arm, cupped by the fists drawn over it.
     goblet ? dumbbell3d(rig, goblet.center, goblet.axis, { half: 9, plate: 8 }) : '',
-    swingBell ? kettlebell3d(rig, swingBell) : '',
     loose ? dumbbell3d(rig, loose.center, loose.axis, { half: 9 }) : '',
     weights('near'),
     // The bar passes through the near hand, and the near plates are closer to the
@@ -1644,7 +1652,8 @@ function renderFront(guide, pose, { id, arrowDir, label }) {
   const armWith = (side) => {
     const fill = side === 'near' ? mint : far;
     const w = weightOf(side);
-    return arm(side, fill) + (w ? dumbbell3d(rig, w.center, w.axis) : '') + fist(side, fill);
+    // The fist sits between the dumbbell's plates: the far plate behind it, the near one in front (#355).
+    return arm(side, fill) + (w ? dumbbell3d(rig, w.center, w.axis, { grip: `<g class="g-grip">${fist(side, fill)}</g>` }) : fist(side, fill));
   };
   const behind = sides.filter((sd) => depth(sd) < -6);
   const before = sides.filter((sd) => depth(sd) >= -6);
