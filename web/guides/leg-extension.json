@@ -1,0 +1,65 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "leg-extension",
+  "title": "Leg extension",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "leg-extension-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Knees at the pivot, the pad on your shins just above your ankles.",
+      "joints": {
+        "knee": 90
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "extend",
+      "label": "Extend",
+      "description": "Straighten your legs fully and hold briefly.",
+      "joints": {
+        "knee": 4
+      },
+      "arrow": "down",
+      "hold_ms": 600
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower the pad with control.",
+      "joints": {
+        "knee": 50
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared pad position, knee/pivot alignment and range with the catalog cue and references.",
+      "Checked the roller stays on the front of the shins above the ankles through the loop."
+    ],
+    "references": [
+      "https://www.topendsports.com/fitness/strength/seated-leg-extension.htm",
+      "https://livestrong.com/article/13777315-leg-extensions-exercise-guide"
+    ],
+    "limitations": [
+      "Feet are drawn together in side view."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-calf-raise",
+  "title": "Seated calf raise",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "seated-calf-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Pad on your lower thighs, balls of the feet on the platform, heels lowered.",
+      "joints": {
+        "heel": -18
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Rise as high as you can.",
+      "joints": {
+        "heel": 30
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower your heels into a stretch.",
+      "joints": {
+        "heel": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared pad and foot placement and heel range with the catalog cue and references.",
+      "Checked the knees and pad rise with the heels while the hips stay on the seat."
+    ],
+    "references": [
+      "https://www.bodybuilding.com/exercises/seated-calf-raise",
+      "https://legionathletics.com/seated-calf-raise"
+    ],
+    "limitations": [
+      "Feet are drawn together in side view."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

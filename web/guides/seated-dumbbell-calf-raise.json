@@ -1,0 +1,67 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-dumbbell-calf-raise",
+  "title": "Seated dumbbell calf raise",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "flat-bench-v1",
+    "calf-block-v1",
+    "dumbbell-pair-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Sit on the bench, balls of the feet on a step, dumbbells resting on your knees.",
+      "joints": {
+        "heel": -14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise your heels as high as you can.",
+      "joints": {
+        "heel": 30
+      },
+      "arrow": "down",
+      "hold_ms": 500
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower into a stretch.",
+      "joints": {
+        "heel": 4
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared seat, step, dumbbell placement and range with the catalog cue and references.",
+      "Checked the dumbbells and hands rise with the knees."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/seated-dumbbell-calf-raise.html",
+      "https://betterme.world/articles/seated-calf-raise-dumbbell/"
+    ],
+    "limitations": [
+      "Dumbbells are drawn resting across the thighs just behind the knees."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

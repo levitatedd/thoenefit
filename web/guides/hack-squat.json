@@ -1,0 +1,74 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "hack-squat",
+  "title": "Hack squat",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "hack-squat-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Back flat on the pad, shoulders under the pads, feet a little forward on the platform.",
+      "joints": {
+        "knee": 8
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Bend your knees and hips and ride the carriage down with control.",
+      "joints": {
+        "knee": 60
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Go as deep as you control with your back and hips on the pad.",
+      "joints": {
+        "knee": 100
+      },
+      "arrow": "up",
+      "hold_ms": 500
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "description": "Push up through your whole foot, back still flat on the pad.",
+      "joints": {
+        "knee": 50
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared carriage angle, foot position and depth with the catalog cue and references.",
+      "Checked the feet stay fixed on the platform and the back stays parallel to the rail."
+    ],
+    "references": [
+      "https://barbend.com/hack-squat",
+      "https://www.healthline.com/health/fitness-exercise/hack-squat"
+    ],
+    "limitations": [
+      "The platform is drawn flat; some machines angle it."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
