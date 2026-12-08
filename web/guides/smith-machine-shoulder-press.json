@@ -1,0 +1,85 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "smith-machine-shoulder-press",
+  "title": "Smith machine shoulder press",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "equipment": [
+    "incline-bench-v1",
+    "barbell-v1",
+    "smith-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "chest",
+      "label": "Upper chest",
+      "description": "Sit on a nearly upright bench under the Smith bar, grip slightly wider than your shoulders, bar at your upper chest.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": -8,
+        "shoulder": 62,
+        "elbow": 150
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press",
+      "description": "Unhook and press overhead without arching off the backrest.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 120,
+        "elbow": 75
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Overhead",
+      "description": "Arms straight overhead.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 168,
+        "elbow": 14
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly to your upper chest.",
+      "joints": {
+        "torso": -8,
+        "shoulder": 120,
+        "elbow": 75
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Nearly upright bench under the Smith bar, grip a little wider than the shoulders; the bar moves straight up the rails from the upper chest to overhead and back.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://at.repfitness.com/blogs/training/smith-machine-shoulder-press",
+      "https://fitbod.me/exercises/smith-machine-overhead-shoulder-press"
+    ],
+    "limitations": [
+      "Side view: the near plate covers the face while the bar passes it, as in the seated barbell press guide."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

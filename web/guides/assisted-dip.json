@@ -1,0 +1,92 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "assisted-dip",
+  "title": "Assisted dip",
+  "rig": "support-side-v1",
+  "camera": "side",
+  "equipment": [
+    "assisted-dip-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Kneel on the assist pad and hold the dip handles, arms straight.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": 8,
+        "shoulder": -8,
+        "elbow": 0,
+        "hip": 4,
+        "knee": 95
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower under control.",
+      "joints": {
+        "torso": 14,
+        "shoulder": -35,
+        "elbow": 50,
+        "hip": 4,
+        "knee": 95
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "90 degrees",
+      "description": "Lower until your elbows reach about 90 degrees.",
+      "joints": {
+        "torso": 20,
+        "shoulder": -60,
+        "elbow": 90,
+        "hip": 4,
+        "knee": 95
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Press up",
+      "description": "Press back up to straight arms.",
+      "joints": {
+        "torso": 14,
+        "shoulder": -35,
+        "elbow": 50,
+        "hip": 4,
+        "knee": 95
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Kneeling on the assist pad holding the dip handles; the body lowers with a slight forward lean until the elbows reach about 90 degrees, then presses back to straight arms while the pad rides with the knees.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/assisted-dips/",
+      "https://fitbod.me/exercises/assisted-dip"
+    ],
+    "limitations": [
+      "The machine is drawn generically (frame, pad, levers and handles); seat adjustments, lever shapes and handle styles vary between models.",
+      "The assist weight is not shown; the cue explains that more assistance makes it easier."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

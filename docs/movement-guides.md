@@ -34,9 +34,10 @@ becomes available to guides. Claude does both (#305).
 | `hinge-bench-side-v1` | hinged over a bench, braced on one hand and knee | `side-three-quarter` | `flat-bench-v1`, `dumbbell-v1` | `docs/guides/samples/one-arm-dumbbell-row.json` |
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
-| `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
+| `supine-barbell-v1` | lying face up on a flat, incline or decline bench with a barbell, free or on a Smith machine | `front-three-quarter` | `flat-bench-v1`, `incline-bench-v1` or `decline-bench-v1`, `barbell-v1`, optional `smith-v1` | `docs/guides/samples/barbell-bench-press.json` |
 | `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated) | `front-three-quarter` or `side-front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
-| `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` or a pressing machine (#318) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1` | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
@@ -257,6 +258,12 @@ moves on a fixed path from the lower chest to over the shoulders; the arms follo
 
 Contacts: back and hips on the bench, both feet on the floor, both hands on the bar.
 
+Smith and decline (#318): with `smith-v1` the bar runs straight up the rails from the
+chest point (`press` 0) to 43 higher (`press` 1), and the rails stand at the bar either
+side. `decline-bench-v1` lies the body 18 degrees head-down, the knees hooked over the
+high end and the ankles under its rollers (contact "foot under the rollers"). Samples:
+`smith-bench-press`, `smith-machine-decline-press`.
+
 ### `standing-front-v1`
 
 Standing, facing the camera, seen through the `front-three-quarter` camera (#362). For
@@ -357,6 +364,11 @@ no load: a pad behind the upper back on a lever that follows the torso, and a ro
 front of the shins. The arms are free (cross them over the chest with `shoulder` about
 40 and `elbow` about 140). Sample: `seated-back-extension-machine`.
 
+`triceps-machine-v1` (#318) is the same machine for triceps extensions: the arms straighten
+against the handle (sample `machine-triceps-extension`). `smith-v1` (#318) puts a barbell on
+Smith rails: the bar stays where the first pose holds it front to back, the arm angles set
+its height and the arms are solved to it (sample `smith-machine-shoulder-press`).
+
 `curl-machine-v1` (#322) is a biceps curl machine, also with no other load: the preacher
 pad under the upper arms as they are in the first pose, a lever each side pivoting at the
 elbows, and a handle across between the hands. The checks hold the upper arms on the pad
@@ -427,6 +439,40 @@ moves along the machine's own path, so the cable and pulley line up at every fra
 Contacts: hips on the seat, both feet on the floor or footplate, both hands on the
 handle. Leaning back too far at full reach puts the handle out of reach, and the
 checks say so.
+
+Pressing machines (#318) have no cable: each handle is on a lever, so it moves on an
+arc about the lever's pivot, from its start to its end (`pull` 0 to 1). A back pad is
+set along the first pose's torso, and the back stays on it (keep `torso` the same in
+every pose). Stack machines draw a weight stack behind the seat; plate-loaded ones carry
+plates on each lever. All have the feet on the floor at (42, 4).
+
+| equipment | pivot | handle from, to | grip |
+| --- | --- | --- | --- |
+| `chest-press-v1`, `lever-chest-press-v1` | above and behind the head (-6, 196) | mid-chest (22, 100) to arms almost straight (54, 116) | 19 |
+| `lever-incline-press-v1` | (-40, 186); use `torso` about -20 | upper chest (8, 108) up and forward to (34.5, 133) | 19 |
+| `lever-decline-press-v1` | above the front (90, 170) | lower chest (18, 98) down and forward to (45, 79) | 19 |
+| `shoulder-press-v1`, `lever-shoulder-press-v1` | behind the seat (-56, 130) | ear height (4, 120) to overhead (-7, 166) | 22 |
+| `dip-machine-v1` | in front (56, 70) | beside the ribs (-4, 78) down to the hips (0.7, 45) | 20 |
+
+Samples: `machine-chest-press`, `hammer-strength-incline-press`, `machine-shoulder-press`,
+`machine-triceps-dip`.
+
+### `support-side-v1`
+
+Held up by the hands (#318), seen from the side, facing right. The body is posed from
+the hips and then moved as a whole so the hands sit on the fixed handles, so the hands
+never drift. `assisted-dip-v1` is the assisted dip machine: dip handles at (0, 124), 22
+either side, on a tall frame behind, and an assist pad under the knees on a lever that
+rides with them. The feet hang behind the pad and must stay off the floor.
+
+| joint | meaning | allowed | default |
+| --- | --- | --- | --- |
+| `torso` | lean forward from straight up | -20 to 60 | 0 |
+| `shoulder`, `elbow` | the arm, as on `grounded-side-v1`: shoulder from the line of the torso (negative behind), elbow bend | -90 to 180, 0 to 150 | 0 |
+| `hip` | thighs forward from straight down | -20 to 120 | 0 |
+| `knee` | shins back from the line of the thighs; 90 kneels | 0 to 150 | 0 |
+
+Sample: `assisted-dip`.
 
 ### `supine-bench-v1`
 
