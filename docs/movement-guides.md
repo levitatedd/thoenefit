@@ -36,8 +36,8 @@ becomes available to guides. Claude does both (#305).
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
 | `supine-barbell-v1` | lying face up on a flat, incline or decline bench with a barbell, free or on a Smith machine | `front-three-quarter` | `flat-bench-v1`, `incline-bench-v1` or `decline-bench-v1`, `barbell-v1`, optional `smith-v1` | `docs/guides/samples/barbell-bench-press.json` |
 | `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated) | `front-three-quarter` or `side-front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
-| `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` or a pressing machine (#318) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
-| `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1` | `web/guides/assisted-dip.json` |
+| `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` a pressing machine (#318) or a row machine (#321) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
+| `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
@@ -164,6 +164,19 @@ Samples: `dumbbell-reverse-lunge`, `dumbbell-lunge`, `bulgarian-split-squat`,
   high pulley off the far side, so the cable crosses in front of the body; the far arm
   hangs relaxed. Samples: `single-arm-cable-side-extension`,
   `cable-lateral-triceps-extension`.
+- If a later pose takes the hands more than 5 units further forward than the first
+  (the kneeling band pulldown), the high anchor stands ahead of that furthest point
+  instead (#321).
+- `cable-mid-v1` and `band-mid-v1` (#321) anchor the cable or band level with the first
+  pose's hands, 56 ahead of them: a waist- or chest-height row. Sample: `band-row`.
+- `single-handle-v1` with any of these puts one handle in the near hand; the far arm
+  hangs. Samples: `standing-cable-row`, `shotgun-row`.
+- In a split stance the low pulley (`cable-low-front-v1`) stands further out, at x 96,
+  clear of the front foot (#321). For a one-arm row, put the far foot forward
+  (`back` positive, `front` negative): the foot opposite the working arm.
+- `"stance": "kneel"` (#321) kneels tall: knees on the floor under the hips, shins flat
+  behind and feet laid top down; only `hipx` moves the hips forward or back over the
+  knees. Sample: `band-pulldown`.
 
 #### Rows, shrugs and machines on the standing rig (#319)
 
@@ -315,6 +328,9 @@ Flies and rear delts (#317):
 - `cable-crossover-v1` and `cable-crossover-low-v1` (pulleys at y 18) hang a handle in
   each hand; in a split stance the columns stand a little behind the chest. With
   `"cables": "crossed"` each hand holds the opposite cable (rear-delt flies).
+  `cable-crossover-high-v1` (#321) has the pulleys at the top (y 186).
+- `"stance": "kneel"` (#321) kneels tall between the columns: knees on the floor, shins
+  back away from the camera; `knee` is not used. Sample: `cable-crossover-pulldown`.
 - `cable-side-low-v1` is one low pulley on the far side, its cable crossing in front
   of the body to the near hand (one-arm lateral raise).
 - `band-behind-v1` anchors a band behind the chest; `band-hands-v1` stretches a band
@@ -436,6 +452,13 @@ moves along the machine's own path, so the cable and pulley line up at every fra
 | `lat-pulldown-v1` | floor at (42, 4), thighs under the pad | from overhead (8, 160) to the upper chest (16, 98) | wide bar, hands 32 either side |
 | `seated-row-v1` | footplate at (64, 22) | from arms long (64, 82) to the stomach (18, 72) | close V handle, hands 4 either side |
 
+Lat pulldown grips (#321): `"grip": { "width": ..., "palms": ... }` with width
+`standard` (32), `wide` (40), `shoulder` (15) or `close` (a V handle, 4), and palms
+`down`, `up` or `neutral`. Palms show only in the caption from the side. With
+`single-handle-v1` the near hand holds one handle, pulled toward the near shoulder,
+and the far hand rests on the thigh. Samples: `wide-grip-lat-pulldown`,
+`close-grip-v-bar-pulldown`, `reverse-grip-pulldown`, `single-arm-lat-pulldown`.
+
 Contacts: hips on the seat, both feet on the floor or footplate, both hands on the
 handle. Leaning back too far at full reach puts the handle out of reach, and the
 checks say so.
@@ -453,9 +476,14 @@ plates on each lever. All have the feet on the floor at (42, 4).
 | `lever-decline-press-v1` | above the front (90, 170) | lower chest (18, 98) down and forward to (45, 79) | 19 |
 | `shoulder-press-v1`, `lever-shoulder-press-v1` | behind the seat (-56, 130) | ear height (4, 120) to overhead (-7, 166) | 22 |
 | `dip-machine-v1` | in front (56, 70) | beside the ribs (-4, 78) down to the hips (0.7, 45) | 20 |
+| `row-machine-v1`, `lever-row-v1` | high in front (75, 200) | arms long (60, 82) back to the lower chest (29, 90) | 16 |
+
+The rows (#321) have a chest pad instead of a back pad: it sits along the first pose's
+torso, in front of the chest, on an arm from the machine's upright, and the chest stays
+on it. Their weight stack stands in front of the machine.
 
 Samples: `machine-chest-press`, `hammer-strength-incline-press`, `machine-shoulder-press`,
-`machine-triceps-dip`.
+`machine-triceps-dip`, `machine-row`, `hammer-strength-iso-row`.
 
 ### `support-side-v1`
 
@@ -464,6 +492,8 @@ the hips and then moved as a whole so the hands sit on the fixed handles, so the
 never drift. `assisted-dip-v1` is the assisted dip machine: dip handles at (0, 124), 22
 either side, on a tall frame behind, and an assist pad under the knees on a lever that
 rides with them. The feet hang behind the pad and must stay off the floor.
+`assisted-pullup-v1` (#321) is the same machine with the handles at the top of the
+frame, (10, 206), 24 either side, for the assisted pull-up.
 
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
@@ -472,7 +502,7 @@ rides with them. The feet hang behind the pad and must stay off the floor.
 | `hip` | thighs forward from straight down | -20 to 120 | 0 |
 | `knee` | shins back from the line of the thighs; 90 kneels | 0 to 150 | 0 |
 
-Sample: `assisted-dip`.
+Samples: `assisted-dip`, `assisted-pull-up`.
 
 ### `supine-bench-v1`
 
@@ -550,6 +580,10 @@ so. Contacts: far knee and far hand on the bench, near foot on the floor.
 | `barbell-v1` | `grounded-side-v1`, `supine-barbell-v1`, `hip-thrust-side-v1` | Bar along z through the middle of the hands; bumper plates at 34 to 44 either side. |
 | `barbell-back-v1` | `grounded-side-v1` | Bar on the upper back, 7 behind and 3 below the shoulder line; hands solved to it. |
 | `lat-pulldown-v1`, `seated-row-v1` | `seated-side-v1` | The machine: frame, seat, pad or footplate, pulley, cable and handle, all fixed. |
+| `row-machine-v1`, `lever-row-v1` | `seated-side-v1` | Row machines (#321): handles on levers hanging from a pivot high in front, a chest pad, and a weight stack or plates. |
+| `cable-mid-v1`, `band-mid-v1` | `grounded-side-v1` | A cable column or band post 56 ahead of the first pose's hands, the pulley or hook level with them (#321). |
+| `assisted-pullup-v1` | `support-side-v1` | The assisted dip machine's frame and knee pad, with handles at the top (#321). |
+| `cable-crossover-high-v1` | `standing-front-v1` | A column each side with its pulley at the top, y 186 (#321). |
 | `kettlebell-two-hand-v1` | `grounded-side-v1` | One kettlebell in both hands: the hands meet and the bell hangs 12 beyond them along the forearms. |
 | `cable-low-v1` | `grounded-side-v1` | Cable column and low pulley at x −72 behind the figure; the rope is at the middle of the hands. |
 | `back-extension-v1` | `seated-bench-v1` | Seat, a pad behind the upper back on a lever that turns with the torso, and a shin roller. No load. |

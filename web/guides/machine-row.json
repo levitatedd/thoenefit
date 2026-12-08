@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "machine-row",
+  "title": "Machine row",
+  "rig": "seated-side-v1",
+  "camera": "side",
+  "equipment": [
+    "row-machine-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Chest on the pad, reach forward to the handles with long arms.",
+      "hold_ms": 700,
+      "joints": {
+        "torso": 4,
+        "pull": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "row",
+      "label": "Row",
+      "description": "Pull the handles back, elbows close to your sides.",
+      "joints": {
+        "torso": 4,
+        "pull": 0.5
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "ribs",
+      "label": "Ribs",
+      "description": "Handles at your ribs, squeeze your shoulder blades.",
+      "joints": {
+        "torso": 4,
+        "pull": 1
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Extend your arms fully, chest still on the pad.",
+      "joints": {
+        "torso": 4,
+        "pull": 0.5
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Chest on the pad with the torso still; the handles hang from a pivot high in front and come back on their arc to the lower chest as the elbows pass the ribs, then the arms extend fully.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://legionathletics.com/seated-machine-row/",
+      "https://gravitus.com/guides/exercises/machine-seated-row"
+    ],
+    "limitations": [
+      "The machine is drawn generically (frame, pad, levers and handles); seat adjustments, lever shapes and handle styles vary between models.",
+      "The chest pad is partly hidden behind the arms from the side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -160,6 +160,20 @@
     "smith-machine-decline-press": "bc9148f88218072ab054283971659e01fe54bd9877ea38b27239373137f844c1",
     "assisted-dip": "aeb63bc8a36cf68a83677d7b62e633690bd17a0bc6b69c37abde050819921ca5",
     "machine-triceps-dip": "e31150cd5f8eedac9c2ee9991a3f4644e61513a4ccef8a3cf8559049db751a77",
-    "machine-triceps-extension": "a64bb2aa5f0c9e6ce97064cb186cc3d90637048a98871249553712c3fbb495bd"
+    "machine-triceps-extension": "a64bb2aa5f0c9e6ce97064cb186cc3d90637048a98871249553712c3fbb495bd",
+    "assisted-pull-up": "c23569ffd32f2c4fcdd9393420aa29572ebd93e3adc5c4d48614b15fddd300cb",
+    "band-pulldown": "24fe7f4f69257ad6d9dca402f599aaa0ddf7cc655e19cab3079b45a68855eb87",
+    "standing-cable-row": "331080d8ca08422e1cf02b6c06863b789006153ed5374ac302dfb0572592e6d6",
+    "band-row": "c98bdf055f77a9e5aa07ba16165459eade5a88d7bfaafaafdffbd0954d9d2257",
+    "shotgun-row": "00a474e7ad89fe97ba17ad1b5f0739a4a6fbe8883cb801743935dd82e67c5624",
+    "close-grip-v-bar-pulldown": "7df2432b6c70af9e89f372c95aea68b882cd735a99af5bef2cdc26653e8b004c",
+    "wide-grip-lat-pulldown": "28004dc347bf9d4e4f3f5b6232a27b0abbd2af50e4e2aca40e01fbb1fd7e2c48",
+    "single-arm-lat-pulldown": "9c2b1d01290be8d812751ed3cf8669b922fb263bd2fbd52466308e6c223066f2",
+    "machine-row": "ce75a275153fc54ffcf687da2d210f8feb641964e333fce486d14af7bdd02491",
+    "cable-straight-arm-pulldown": "e0522895917fbde1210dc64fba2015e86d0deb417a46121d81a808ff45c91b92",
+    "reverse-grip-pulldown": "9dcdf8524e874923fdcaf59b4ed8c63c340f6cba358dce48c3f389ee60092c7c",
+    "band-straight-arm-pulldown": "5477b0417d6244eaae13a5563defbada678654d211977665c1035f573654f315",
+    "cable-crossover-pulldown": "12fef117bad47e1c845a9602210537cedf51ef793ca7e576ecf322748c83354a",
+    "hammer-strength-iso-row": "5529fb2899fb39f50cfe03e8aeb956528de3b5fb81fde7583efba85a65b7275c"
   }
 }

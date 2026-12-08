@@ -1,0 +1,83 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "wide-grip-lat-pulldown",
+  "title": "Wide-grip lat pulldown",
+  "rig": "seated-side-v1",
+  "camera": "side",
+  "equipment": [
+    "lat-pulldown-v1"
+  ],
+  "grip": {
+    "width": "wide",
+    "palms": "down"
+  },
+  "timing": {
+    "move_ms": 1050,
+    "hold_ms": 450
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Grip the bar well outside your shoulders, thighs under the pad, arms long.",
+      "hold_ms": 750,
+      "joints": {
+        "torso": -6,
+        "pull": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Lift your chest and drive your elbows down and out.",
+      "joints": {
+        "torso": -10,
+        "pull": 0.5
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "chest",
+      "label": "Chest",
+      "description": "Bring the bar to your upper chest with your chest lifted.",
+      "joints": {
+        "torso": -14,
+        "pull": 1
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Let the bar rise under control until your arms are long.",
+      "joints": {
+        "torso": -10,
+        "pull": 0.5
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Thighs under the pad, overhand grip well outside the shoulders; the bar comes down in front of the face to the upper chest with a small lean back, then rises until the arms are long.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.puregym.com/exercises/back/lat-exercises/wide-grip-lat-pulldown/",
+      "https://barbend.com/lat-pulldown/"
+    ],
+    "limitations": [
+      "Shown from the side rather than a front three-quarter view, as the other lat pulldown guides are; the grip width shows only as the bar's length in depth."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
