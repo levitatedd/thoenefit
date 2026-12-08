@@ -1,0 +1,92 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "band-curl",
+  "title": "Band curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "band-floor-v1"
+  ],
+  "grip": {
+    "width": "shoulder",
+    "palms": "up"
+  },
+  "timing": {
+    "move_ms": 950,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Arms long",
+      "description": "Stand on the band and hold the ends palms up, arms straight.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 8
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl toward your shoulders, elbows at your sides.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 75
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Finish with your hands at your shoulders.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 8,
+        "elbow": 135
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly against the tension.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 70
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Band anchored under the feet, ends in both hands palms up; elbows stay at the sides while the hands rise to the shoulders.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/resistance-band-curl/",
+      "https://eat-move-save.extension.illinois.edu/move/exercise/band-bicep-curl"
+    ],
+    "limitations": [
+      "The band is drawn as a straight line from the feet to each hand; it does not show stretch thickness.",
+      "Palm orientation is conveyed by the cue and grip metadata."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

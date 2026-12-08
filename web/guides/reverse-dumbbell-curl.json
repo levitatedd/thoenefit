@@ -1,0 +1,92 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "reverse-dumbbell-curl",
+  "title": "Reverse dumbbell curl",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 950,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Palm down",
+      "description": "Hold the dumbbell at your side in an overhand grip, palm facing behind you.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 8,
+        "supination": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl it up with your elbow fixed, palm still down.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 75,
+        "supination": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Finish with your forearm near vertical.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 8,
+        "elbow": 130,
+        "supination": 1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly, then do the other side.",
+      "joints": {
+        "knee": 4,
+        "torso": 2,
+        "shoulder": 4,
+        "elbow": 70,
+        "supination": 1
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Dumbbell handle across the body, palm down; elbow stays fixed while the forearm curls to shoulder height and lowers.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/reverse-dumbbell-curl/",
+      "https://repfitness.com/blogs/training/reverse-dumbbell-curls"
+    ],
+    "limitations": [
+      "Palm orientation is conveyed by the cue. The side view cannot distinguish palms down from palms up on a dumbbell.",
+      "Side view shows one working arm; repeat on the other side as the cue directs."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

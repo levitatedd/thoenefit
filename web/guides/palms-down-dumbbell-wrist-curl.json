@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "palms-down-dumbbell-wrist-curl",
+  "title": "Palms-down dumbbell wrist curl",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "rest": "thighs",
+  "equipment": [
+    "flat-bench-v1",
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Hand down",
+      "description": "Rest your forearm on your thigh, palm down, wrist past the edge of your knee. Let your hand drop.",
+      "hold_ms": 700,
+      "joints": {
+        "wrist": -40
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "description": "Lift the back of your hand up with your forearm still.",
+      "joints": {
+        "wrist": 5
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Lift as far as your wrist allows.",
+      "joints": {
+        "wrist": 30
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower slowly. Do both sides.",
+      "joints": {
+        "wrist": -10
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated on the end of a bench, forearms resting along the thighs with the wrists just past the knees; the lean is solved so the upper arms reach the elbows on the thighs.",
+      "Only the near wrist moves: the hand drops, then the back of the hand lifts; the forearm never leaves the thigh.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://exrx.net/WeightExercises/WristExtensors/DBReverseWristCurl",
+      "https://www.strengthlog.com/dumbbell-wrist-curl/"
+    ],
+    "limitations": [
+      "Palm orientation is conveyed by the cue. The side view cannot tell palms down from palms up; the two wrist curls show the same wrist motion.",
+      "A light dumbbell with small plates is drawn so the hand stays visible.",
+      "One working wrist; the free forearm rests on the other thigh. Repeat on the other side as the cue directs."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

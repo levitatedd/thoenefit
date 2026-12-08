@@ -63,7 +63,10 @@
           "flat-bench-v1",
           "kettlebell-goblet-v1",
           "cable-high-v1",
-          "band-high-v1"
+          "band-high-v1",
+          "cable-low-front-v1",
+          "band-floor-v1",
+          "single-handle-v1"
         ],
         "joints": {
           "shin": [
@@ -372,7 +375,8 @@
           "dumbbell-pair-v1",
           "barbell-v1",
           "ez-bar-v1",
-          "back-extension-v1"
+          "back-extension-v1",
+          "curl-machine-v1"
         ],
         "joints": {
           "torso": [
@@ -390,13 +394,18 @@
           "supination": [
             0,
             1
+          ],
+          "wrist": [
+            -70,
+            70
           ]
         },
         "defaults": {
           "torso": 0,
           "shoulder": 0,
           "elbow": 0,
-          "supination": 0
+          "supination": 0,
+          "wrist": 0
         },
         "use": "Seated on a bench: flat-bench-v1 (no back), incline-bench-v1 (back pad at the first pose's torso angle) or preacher-bench-v1 (pad under the upper arms of the first pose). Load: dumbbell-v1, dumbbell-pair-v1, barbell-v1 or ez-bar-v1. back-extension-v1: a machine pad behind the upper back that follows the torso; no load.",
         "samples": [
@@ -417,7 +426,8 @@
           "dumbbell-pair-v1",
           "barbell-v1",
           "dumbbell-goblet-v1",
-          "cable-side-v1"
+          "cable-side-v1",
+          "cable-crossover-v1"
         ],
         "joints": {
           "torso": [

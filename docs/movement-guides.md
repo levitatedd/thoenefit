@@ -291,6 +291,13 @@ toes out in degrees, and `drop` (0 to 50) lowers the hips. `dumbbell-goblet-v1` 
 one dumbbell upright from both hands at arm's length in front of the hips; the arms are
 solved to it, so their joints are not used. Sample: `dumbbell-sumo-squat`.
 
+Cable crossover (#322): `cable-crossover-v1` puts a column on each side (x ±96) with its
+pulley just above the shoulders (y 156) and a handle in each hand; each cable runs from
+its pulley to the hand on that side. Pose both arms. For curls with the upper arms level
+out to the sides, use `abduct` about 88 and `rotate` 90, so bending the elbow lifts the
+forearm toward the ear. The arrow sits inside the near hand, clear of the column.
+Sample: `overhead-cable-curl`.
+
 ### `seated-bench-v1`
 
 Seated on a bench facing right, seen from the side (#320). Hips on the seat at (0, 52),
@@ -303,6 +310,7 @@ feet planted at (40, 4, ±10); the upper body and arms work as on `grounded-side
 | `shoulder` | upper arm from the line of the torso; positive forward | -90 to 180 | 0 |
 | `elbow` | bend; 0 is a straight arm | 0 to 160 | 0 |
 | `supination` | one dumbbell: 0 palm in (handle front to back), 1 palm up | 0 to 1 | 0 |
+| `wrist` | only with `"rest": "thighs"`: the hand bent up (positive) or down (negative) from the line of the forearm | -70 to 70 | 0 |
 
 `equipment` names exactly one support and one load:
 
@@ -324,6 +332,21 @@ upright pad (`torso` about -8): `seated-dumbbell-press`, `seated-barbell-shoulde
 no load: a pad behind the upper back on a lever that follows the torso, and a roller in
 front of the shins. The arms are free (cross them over the chest with `shoulder` about
 40 and `elbow` about 140). Sample: `seated-back-extension-machine`.
+
+`curl-machine-v1` (#322) is a biceps curl machine, also with no other load: the preacher
+pad under the upper arms as they are in the first pose, a lever each side pivoting at the
+elbows, and a handle across between the hands. The checks hold the upper arms on the pad
+and the elbows on the pivot. A steeper upper arm (`shoulder` about 30 with `torso` 15)
+reads as a machine preacher curl; a flatter one (`shoulder` about 62) as a seated machine
+curl. Samples: `machine-preacher-curl`, `machine-biceps-curl`.
+
+Wrist curls (#322): with `"rest": "thighs"` on `flat-bench-v1` with `dumbbell-v1`, each
+forearm lies along the top of its thigh with the wrist just past the knee. The lean is
+solved so the upper arm reaches the elbow, and only `wrist` is posed (`torso`, `shoulder`,
+`elbow` and `supination` are refused). The dumbbell is a light one with small plates so
+the hand stays visible, and the framing shows the end of the bench, not all of it. The
+side view cannot show which way the palm faces, so the captions say it. Samples:
+`palms-up-dumbbell-wrist-curl`, `palms-down-dumbbell-wrist-curl`.
 
 ### `hip-thrust-side-v1`
 

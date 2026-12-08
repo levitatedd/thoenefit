@@ -1,0 +1,97 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "overhead-cable-curl",
+  "title": "Overhead cable curl",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "cable-crossover-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Arms out",
+      "description": "Stand between two high pulleys, a handle in each hand, arms straight out to the sides at shoulder height, palms up.",
+      "hold_ms": 700,
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_rotate": 90,
+        "far_rotate": 90,
+        "near_elbow": 20,
+        "far_elbow": 20
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl the handles toward your ears. Keep your elbows up at shoulder height.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_rotate": 90,
+        "far_rotate": 90,
+        "near_elbow": 75,
+        "far_elbow": 75
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "By ears",
+      "description": "Finish with the handles beside your ears, elbows still level with your shoulders.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_rotate": 90,
+        "far_rotate": 90,
+        "near_elbow": 140,
+        "far_elbow": 140
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "return",
+      "label": "Straighten",
+      "description": "Straighten your arms slowly back out to the sides.",
+      "joints": {
+        "near_abduct": 88,
+        "far_abduct": 88,
+        "near_rotate": 90,
+        "far_rotate": 90,
+        "near_elbow": 70,
+        "far_elbow": 70
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing between two columns with pulleys just above shoulder height; upper arms stay level out to the sides while both forearms curl up toward the ears.",
+      "Each cable runs from its pulley to the handle in that hand through the whole loop.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/overhead-cable-curl/",
+      "https://www.muscleandstrength.com/exercises/standing-high-pulley-cable-curl.html"
+    ],
+    "limitations": [
+      "The columns are drawn as plain uprights with a pulley; handles are small grips.",
+      "Palm orientation is conveyed by the cue."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
