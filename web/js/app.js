@@ -3998,7 +3998,7 @@ function viewGuideReview() {
       g.cues && section('Form cues', h('p', { class: 'cues' }, g.cues)),
       playerSlot,
       g.agent && section('Agent check', h('p', { class: 'muted small', 'data-agent-check': '' }, [`${g.agent.by}, ${when(g.agent.at)}, this version.`, g.agent.checks].filter(Boolean).join(' ')),
-        g.agent.references.length > 0 && h('p', { class: 'muted small' }, `References: ${g.agent.references.join('; ')}`)),
+        g.agent.references.length > 0 && h('p', { class: 'muted small review-refs' }, `References: ${g.agent.references.join('; ')}`)),
       g.flags.length > 0 && section(`Flags from people using the app${g.open_flags ? ` (${g.open_flags} new)` : ''}`, h('ul', { class: 'log review-history review-flags' }, g.flags.map((f) => {
         const pose = f.pose && (g.poses.find((p) => p.id === f.pose)?.label || f.pose);
         return h('li', { class: 'review-note' },

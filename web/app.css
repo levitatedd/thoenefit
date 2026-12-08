@@ -3015,3 +3015,9 @@ button.setup-note {
   text-align: center;
   vertical-align: 2px;
 }
+
+/* Agent check (#305): long reference links wrap instead of widening the page. */
+[data-agent-check],
+.review-refs {
+  overflow-wrap: anywhere;
+}

@@ -1751,7 +1751,10 @@ console.log('Movement guide review for the admin (#277)');
   await page.click('[data-list=review-queue] li:first-child button');
   await page.waitForSelector('.guide .guide-figure');
   const first = await page.textContent('.review-title h2');
+  check('the review page never scrolls sideways on a phone, even with long reference links', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   check('a guide opens in place with its written cues and the same player people see', (await page.locator('.cues').count()) === 1 && (await page.locator('.guide-thumb').count()) >= 1 && (await page.locator('.guide-step').count()) === 2);
+  // Bring the button clear of the fixed tab bar first, as a person scrolling would.
+  await page.$eval('.guide-next', (b) => b.scrollIntoView({ block: 'center' }));
   await page.click('.guide-next');
   check('its poses can be stepped through', /^2 \//.test(await page.textContent('.guide-status')));
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/49-guide-review.png`, fullPage: true });
