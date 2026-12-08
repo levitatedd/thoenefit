@@ -117,7 +117,9 @@ for (const g of [...samples, ...shipped]) {
       for (const side of ['near', 'far']) {
         worst = Math.max(worst,
           Math.abs(dist3(P[`${side}Hip`], P[`${side}Knee`]) - 44), Math.abs(dist3(P[`${side}Knee`], P[`${side}Ankle`]) - 44),
-          Math.abs(dist3(P[`${side}Shoulder`], P[`${side}Elbow`]) - 34), Math.abs(dist3(P[`${side}Elbow`], P[`${side}Hand`]) - 30));
+          Math.abs(dist3(P[`${side}Shoulder`], P[`${side}Elbow`]) - 34), Math.abs(dist3(P[`${side}Elbow`], P[`${side}Wrist`] || P[`${side}Hand`]) - 30),
+          // With a wrist (#322), the hand stays a hand's length past it.
+          P[`${side}Wrist`] ? Math.abs(dist3(P[`${side}Wrist`], P[`${side}Hand`]) - 8) : 0);
       }
       worst = Math.max(worst, Math.abs(dist3(P.hip, P.shoulderC) - 54));
     }

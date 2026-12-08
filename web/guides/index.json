@@ -108,6 +108,16 @@
     "skull-crusher": "skull-crusher.json",
     "dumbbell-skull-crusher": "dumbbell-skull-crusher.json",
     "single-arm-cable-side-extension": "single-arm-cable-side-extension.json",
-    "cable-lateral-triceps-extension": "cable-lateral-triceps-extension.json"
+    "cable-lateral-triceps-extension": "cable-lateral-triceps-extension.json",
+    "band-curl": "band-curl.json",
+    "cable-curl": "cable-curl.json",
+    "palms-down-dumbbell-wrist-curl": "palms-down-dumbbell-wrist-curl.json",
+    "palms-up-dumbbell-wrist-curl": "palms-up-dumbbell-wrist-curl.json",
+    "overhead-cable-curl": "overhead-cable-curl.json",
+    "machine-preacher-curl": "machine-preacher-curl.json",
+    "machine-biceps-curl": "machine-biceps-curl.json",
+    "single-arm-cable-curl": "single-arm-cable-curl.json",
+    "reverse-dumbbell-curl": "reverse-dumbbell-curl.json",
+    "incline-ez-bar-curl": "incline-ez-bar-curl.json"
   }
 }

@@ -39,6 +39,16 @@
         "https://www.strengthlog.com/squat/"
       ]
     },
+    "band-curl": {
+      "revision": "885796bffbfa",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.strengthlog.com/resistance-band-curl/",
+        "https://eat-move-save.extension.illinois.edu/move/exercise/band-bicep-curl"
+      ]
+    },
     "band-pushdown": {
       "revision": "9653e1b9bcfc",
       "validated": "2026-12-08",
@@ -186,6 +196,16 @@
       "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
       "references": [
         "https://www.strengthlog.com/bulgarian-split-squat/"
+      ]
+    },
+    "cable-curl": {
+      "revision": "61e7fe594b5f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.healthline.com/health/fitness/cable-curl",
+        "https://www.garagegymreviews.com/cable-biceps-curl"
       ]
     },
     "cable-lateral-triceps-extension": {
@@ -608,6 +628,16 @@
         "https://www.nasm.org/resource-center/exercise-library/incline-barbell-bench-press"
       ]
     },
+    "incline-ez-bar-curl": {
+      "revision": "39095b732a1f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://fitbod.me/exercises/incline-ez-bar-curl",
+        "https://repfitness.com/blogs/training/how-to-do-incline-dumbbell-curls"
+      ]
+    },
     "incline-hammer-curl": {
       "revision": "ce440da58ae6",
       "validated": "2026-12-08",
@@ -682,6 +712,26 @@
         "https://www.puregym.com/exercises/arms-and-shoulders/front-raises/"
       ]
     },
+    "machine-biceps-curl": {
+      "revision": "2955187c084f",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/184/seated-biceps-curl/",
+        "https://www.jefit.com/exercises/278/bicep-curl-machine"
+      ]
+    },
+    "machine-preacher-curl": {
+      "revision": "92e4d5edc8a3",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://exrx.net/WeightExercises/Brachialis/LVPreacherCurl",
+        "https://www.exercise.com/exercises/machine-preacher-curl/"
+      ]
+    },
     "no-money-curl": {
       "revision": "ab86af47aeca",
       "validated": "2026-12-08",
@@ -720,6 +770,16 @@
         "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/bent-over-row/vid-20084680"
       ]
     },
+    "overhead-cable-curl": {
+      "revision": "2251b36eb267",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.strengthlog.com/overhead-cable-curl/",
+        "https://www.muscleandstrength.com/exercises/standing-high-pulley-cable-curl.html"
+      ]
+    },
     "overhead-dumbbell-extension": {
       "revision": "b3c23c4085f2",
       "validated": "2026-12-08",
@@ -739,6 +799,26 @@
         "https://www.strengthlog.com/overhead-press/"
       ]
     },
+    "palms-down-dumbbell-wrist-curl": {
+      "revision": "906c5f0420dd",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames after the short-bench change; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://exrx.net/WeightExercises/WristExtensors/DBReverseWristCurl",
+        "https://www.strengthlog.com/dumbbell-wrist-curl/"
+      ]
+    },
+    "palms-up-dumbbell-wrist-curl": {
+      "revision": "982a26fb86df",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames after the short-bench change; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://exrx.net/WeightExercises/WristFlexors/DBWristCurl",
+        "https://www.muscleandstrength.com/exercises/one-arm-seated-dumbbell-wrist-curl.html"
+      ]
+    },
     "pendlay-row": {
       "revision": "cb9990151b6d",
       "validated": "2026-12-08",
@@ -746,6 +826,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.catalystathletics.com/exercise/867/Pendlay-Row/"
+      ]
+    },
+    "reverse-dumbbell-curl": {
+      "revision": "893eda7d0d3a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.strengthlog.com/reverse-dumbbell-curl/",
+        "https://repfitness.com/blogs/training/reverse-dumbbell-curls"
       ]
     },
     "reverse-grip-barbell-curl": {
@@ -838,6 +928,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+      ]
+    },
+    "single-arm-cable-curl": {
+      "revision": "05daa92fb0b8",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "references": [
+        "https://www.muscleandstrength.com/node/3737",
+        "https://catalystathletics.com/exercise/887/Single-Arm-Cable-Curl/"
       ]
     },
     "single-arm-cable-side-extension": {
