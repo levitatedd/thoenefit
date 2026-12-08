@@ -800,20 +800,20 @@
       ]
     },
     "palms-down-dumbbell-wrist-curl": {
-      "revision": "667723ce9519",
+      "revision": "906c5f0420dd",
       "validated": "2026-12-08",
       "by": "Claude (agent)",
-      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "checks": "Inspected every rendered pose sheet and the in-between frames after the short-bench change; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
       "references": [
         "https://exrx.net/WeightExercises/WristExtensors/DBReverseWristCurl",
         "https://www.strengthlog.com/dumbbell-wrist-curl/"
       ]
     },
     "palms-up-dumbbell-wrist-curl": {
-      "revision": "d5742261d0c0",
+      "revision": "982a26fb86df",
       "validated": "2026-12-08",
       "by": "Claude (agent)",
-      "checks": "Inspected every rendered pose sheet and the in-between frames; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
+      "checks": "Inspected every rendered pose sheet and the in-between frames after the short-bench change; compared poses and captions with the catalog cue and references; contacts, joint ranges, equipment, framing and arrows checked.",
       "references": [
         "https://exrx.net/WeightExercises/WristFlexors/DBWristCurl",
         "https://www.muscleandstrength.com/exercises/one-arm-seated-dumbbell-wrist-curl.html"

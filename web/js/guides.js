@@ -666,7 +666,7 @@ const SUPPORTS = ['flat-bench-v1', 'incline-bench-v1', 'floor-v1'];
 // Forearms resting on the thighs (#322): the wrist sits `past` the knee, `lift` above the
 // thigh's centre line (thigh plus forearm thickness) and `out` from it; the fist `hand` beyond.
 // Wrist curls use a light dumbbell, so its plates (`plate`) are small enough to show the hand.
-const REST = { past: 4, lift: 10.5, out: 1.5, hand: 8, plate: 5.5 };
+const REST = { past: 4, lift: 10.5, out: 1.5, hand: 8, plate: 5.5, bench: { x: [-40, 16], z: [-13, 13], top: 44, pad: 7 } };
 const SEAT = {
   hip: [0, 52, 0],
   top: 44,
@@ -1436,7 +1436,7 @@ function seatParts(rig, guide, layer = 'base') {
   const X = [1, 0, 0];
   const Y = [0, 1, 0];
   const Z = [0, 0, 1];
-  if (eq.includes('flat-bench-v1')) return layer === 'base' ? benchParts(rig, SEAT.bench) : '';
+  if (eq.includes('flat-bench-v1')) return layer === 'base' ? benchParts(rig, guide.rest === 'thighs' ? REST.bench : SEAT.bench) : '';
   if (layer === 'pad' && !eq.includes('incline-bench-v1')) return '';
   const st = SEAT.seat;
   const seat = orientedBox(rig, [(st.x[0] + st.x[1]) / 2 - 2.5, 0, -2.5], [X, Y, Z], [5, st.top - st.pad, 5], metal, '#454d56')
@@ -1465,8 +1465,8 @@ function seatParts(rig, guide, layer = 'base') {
 function seatCorners(rig, guide) {
   const S = project(rig);
   const eq = guide.equipment || [];
-  // Wrist curls (#322) frame the figure and the end of the bench it sits on, not the whole bench.
-  if (eq.includes('flat-bench-v1') && guide.rest === 'thighs') return benchCorners(rig, { ...SEAT.bench, x: [-24, SEAT.bench.x[1]] });
+  // Wrist curls (#322) sit on a short bench, so the figure fills the frame.
+  if (eq.includes('flat-bench-v1') && guide.rest === 'thighs') return benchCorners(rig, REST.bench);
   if (eq.includes('flat-bench-v1')) return benchCorners(rig, SEAT.bench);
   const out = [];
   const st = SEAT.seat;
