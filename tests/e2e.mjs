@@ -1754,6 +1754,13 @@ console.log('Movement guide review for the admin (#277)');
   check('a guide opens in place with its written cues and the same player people see', (await page.locator('.cues').count()) === 1 && (await page.locator('.guide-thumb').count()) >= 1 && (await page.locator('.guide-step').count()) === 2);
   // Bring the button clear of the fixed tab bar first, as a person scrolling would.
   await page.$eval('.guide-next', (b) => b.scrollIntoView({ block: 'center' }));
+  // Diagnostics for a CI-only failure: what sits on top of the button.
+  console.log('  info  next button', JSON.stringify(await page.evaluate(() => {
+    const b = document.querySelector('.guide-next');
+    const r = b.getBoundingClientRect();
+    const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return { rect: [r.x, r.y, r.width, r.height].map(Math.round), inner: [innerWidth, innerHeight], scrollY, top: top && (top.className?.baseVal ?? top.className) + ' ' + top.tagName, cs: getComputedStyle(b).pointerEvents + ' ' + getComputedStyle(b).visibility, count: document.querySelectorAll('.guide-next').length };
+  })));
   await page.click('.guide-next');
   check('its poses can be stepped through', /^2 \//.test(await page.textContent('.guide-status')));
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/49-guide-review.png`, fullPage: true });
