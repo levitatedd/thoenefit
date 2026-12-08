@@ -106,6 +106,21 @@
     "dumbbell-squat": "95aa6fddf7afe8727a624c24c73ef0ae9b9423001bc9cb90d03b00d7774a7d26",
     "smith-machine-split-squat": "b03cc14fbe996639e7009ee3cf113c711f000bc695c8b83338f2e46f0daabaf9",
     "barbell-forward-lunge": "7a5b9398712687170795cab42f39fa80205e33263124e9fb04c5f1048cfc1d58",
-    "single-arm-overhead-kettlebell-squat": "a882ef4b63df65e43e37be762dfcad4626670659ccbc6dabd968a45be6342d19"
+    "single-arm-overhead-kettlebell-squat": "a882ef4b63df65e43e37be762dfcad4626670659ccbc6dabd968a45be6342d19",
+    "cable-pushdown": "d8e7308057293ae7375343456bb26798a74a31d63031da9795a01ec063da5967",
+    "reverse-grip-cable-pushdown": "c1f06e5841f4b1aa8a47420dd091cafc4a059b058f09aefb8747774829c8ab99",
+    "cable-rope-triceps-extension": "220d51c787fca33ceff937cdf846cb199f04fdc3c5476edb2afcf135cffa68a7",
+    "home-gym-rope-pushdown": "4533e6e882b58ffd0fd46c4c443732706c2540e05f4856df0256176d84fcabfd",
+    "band-pushdown": "1dc8e3e953ae0e81e27f1abc1cfbc6edc1ff76ab4b1e7f1299b662c2e2c08275",
+    "overhead-dumbbell-extension": "bce60e46d58aff2f433df992856e8b6f70e8ddac9e614a3135acf7edb26d43f9",
+    "standing-overhead-dumbbell-extension": "bce60e46d58aff2f433df992856e8b6f70e8ddac9e614a3135acf7edb26d43f9",
+    "single-arm-overhead-dumbbell-extension": "a64635b1a605c9957599263ed844a502dedbae6645b666be878746ae2c32e7f2",
+    "ez-bar-overhead-triceps-extension": "6afebb5e8d4768ec3d8aac259f7e06e5f30b0d28aa0743b9f600aeca59f6162a",
+    "cable-rope-overhead-triceps-extension": "391f5dd4d8ef0ab57fcdca215806dac7245989a5341ada64b9dac5eea96cf9a2",
+    "dumbbell-triceps-kickback": "d5de52fc8eb165e9561983fbb5cfbf511226b33988e25d532320db162d7ec752",
+    "skull-crusher": "186e418a1cc3efc91760a20753d001ca783d0a17986ed178f547c4d67db1b57c",
+    "dumbbell-skull-crusher": "9089c01696bd11a579e298f051a3cd53137426b1777cc99fc98fa4cb98ceec64",
+    "single-arm-cable-side-extension": "2e93b6e789af20c1458b53705a9fb3b01349ec4fa374b11fe1fc81c18ef99f46",
+    "cable-lateral-triceps-extension": "2e93b6e789af20c1458b53705a9fb3b01349ec4fa374b11fe1fc81c18ef99f46"
   }
 }

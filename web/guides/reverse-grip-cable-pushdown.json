@@ -1,0 +1,91 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "reverse-grip-cable-pushdown",
+  "title": "Reverse-grip cable pushdown",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "cable-high-v1"
+  ],
+  "grip": {
+    "width": "shoulder",
+    "palms": "up"
+  },
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Elbows set",
+      "description": "Hold the straight bar palms up with your elbows pinned to your sides.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "torso": 8,
+        "shoulder": 4,
+        "elbow": 100
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "press",
+      "label": "Push down",
+      "description": "Push down by straightening your elbows.",
+      "joints": {
+        "knee": 4,
+        "torso": 8,
+        "shoulder": 4,
+        "elbow": 50
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Straight",
+      "description": "Stop with your arms straight.",
+      "joints": {
+        "knee": 4,
+        "torso": 8,
+        "shoulder": 4,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Rise",
+      "description": "Let the bar rise slowly.",
+      "joints": {
+        "knee": 4,
+        "torso": 8,
+        "shoulder": 4,
+        "elbow": 55
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Straight bar palms up on a high pulley, elbows pinned; push down to straight arms and let the bar rise slowly.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/how-to-build-big-triceps/",
+      "https://www.muscleandstrength.com/exercises/reverse-grip-tricep-extension.html"
+    ],
+    "limitations": [
+      "Palms up and palms down look alike from the side; the captions say the grip."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

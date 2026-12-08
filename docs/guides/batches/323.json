@@ -1,0 +1,21 @@
+{
+  "batch": "#323",
+  "slugs": [
+    "cable-pushdown",
+    "reverse-grip-cable-pushdown",
+    "cable-rope-triceps-extension",
+    "home-gym-rope-pushdown",
+    "band-pushdown",
+    "overhead-dumbbell-extension",
+    "standing-overhead-dumbbell-extension",
+    "single-arm-overhead-dumbbell-extension",
+    "ez-bar-overhead-triceps-extension",
+    "cable-rope-overhead-triceps-extension",
+    "dumbbell-triceps-kickback",
+    "skull-crusher",
+    "dumbbell-skull-crusher",
+    "single-arm-cable-side-extension",
+    "cable-lateral-triceps-extension"
+  ],
+  "blocked": {}
+}
