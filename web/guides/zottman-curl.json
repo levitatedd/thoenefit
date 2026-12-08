@@ -23,34 +23,31 @@
         "elbow": 4,
         "supination": 1
       },
-      "arrow": "up",
-      "hold_ms": 550
+      "arrow": "up"
     },
     {
-      "id": "curl",
-      "label": "Curl",
-      "description": "Curl toward your shoulder with your palm facing up and wrist straight.",
-      "joints": {
-        "torso": 0,
-        "shoulder": 0,
-        "elbow": 70,
-        "supination": 1
-      },
-      "arrow": "up",
-      "hold_ms": 550
-    },
-    {
-      "id": "turn",
-      "label": "Turn down",
-      "description": "At the top, turn your palm down without moving your upper arm before lowering.",
+      "id": "top",
+      "label": "Top",
+      "description": "Curl toward your shoulder with your palm facing up, keeping your wrist straight and upper arm still.",
       "joints": {
         "torso": 0,
         "shoulder": 0,
         "elbow": 130,
         "supination": 1
       },
-      "arrow": "down",
-      "hold_ms": 1000
+      "arrow": null
+    },
+    {
+      "id": "turn",
+      "label": "Turn down",
+      "description": "At the top, rotate the dumbbell so your palm faces down without moving your upper arm.",
+      "joints": {
+        "torso": 0,
+        "shoulder": 0,
+        "elbow": 130,
+        "supination": -1
+      },
+      "arrow": "down"
     },
     {
       "id": "lower",
@@ -60,23 +57,21 @@
         "torso": 0,
         "shoulder": 0,
         "elbow": 70,
-        "supination": 1
+        "supination": -1
       },
-      "arrow": "down",
-      "hold_ms": 550
+      "arrow": "down"
     },
     {
-      "id": "reset",
-      "label": "Reset",
-      "description": "At the bottom, turn your palm forward again before the next curl, then switch sides after your reps.",
+      "id": "bottom",
+      "label": "Turn up",
+      "description": "At the bottom, rotate your palm forward again before the next curl, then switch sides after your reps.",
       "joints": {
         "torso": 0,
         "shoulder": 0,
         "elbow": 4,
-        "supination": 1
+        "supination": -1
       },
-      "arrow": null,
-      "hold_ms": 850
+      "arrow": null
     }
   ],
   "review": {
@@ -92,9 +87,9 @@
       "https://www.catalystathletics.com/exercise/915/Zottman-Curl/"
     ],
     "limitations": [
-      "The curl rig cannot distinguish palm-up from palm-down; both transverse grips render alike, so the turn is instructed in text rather than depicted as a neutral grip.",
       "One side is shown; repeat with the other arm.",
-      "The loop shows working repetitions rather than getting into or out of the setup."
+      "The loop shows working repetitions rather than getting into or out of the setup.",
+      "Palm up and palm down look alike from the side, so the turn is shown as the dumbbell rotating through a neutral grip at the top and bottom; the labels and descriptions say which way the palm faces."
     ]
   },
   "source": {

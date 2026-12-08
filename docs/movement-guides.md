@@ -70,7 +70,7 @@ Joint angles, in degrees:
 | `wrist` | tilt of what is held; 0 is in line with the forearm | -30 to 30 |
 | `hip` | thigh from straight down; positive forward | -30 to 100 |
 | `knee` | bend; 0 is a straight leg | 0 to 140 |
-| `supination` | grip turn: 0 palm facing the thigh, 1 palm up | 0 to 1 |
+| `supination` | grip turn: 0 palm facing the thigh, 1 palm up, -1 palm down (drawn like palm up; turning between them shows the dumbbell rotating, #368) | -1 to 1 |
 
 A joint left out of a pose is 0. The near arm (the one shown working) holds the
 equipment.
