@@ -1,0 +1,117 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "dumbbell-lunge",
+  "title": "Dumbbell forward lunge",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [
+    "dumbbell-pair-v1"
+  ],
+  "grip": {
+    "palms": "neutral"
+  },
+  "timing": {
+    "move_ms": 950,
+    "hold_ms": 350
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with a dumbbell hanging in each hand and your feet under your hips.",
+      "hold_ms": 700,
+      "joints": {
+        "drop": 1,
+        "torso": 2,
+        "shoulder": -2,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "step",
+      "label": "Step forward",
+      "description": "Take a long step forward and plant your front heel.",
+      "joints": {
+        "front": 36,
+        "lift": 8,
+        "drop": 6,
+        "hipx": 8,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Lower until both knees reach about 90 degrees, back heel up and front foot flat.",
+      "joints": {
+        "front": 68,
+        "back": 0,
+        "toes": 52,
+        "drop": 33,
+        "hipx": 48,
+        "torso": 6,
+        "shoulder": -6,
+        "elbow": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "drive",
+      "label": "Push back",
+      "description": "Push through your front foot to rise and move back.",
+      "joints": {
+        "front": 68,
+        "toes": 40,
+        "drop": 10,
+        "hipx": 34,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Step back",
+      "description": "Bring the front foot back to stand, then repeat on the other side.",
+      "joints": {
+        "front": 32,
+        "lift": 8,
+        "toes": 10,
+        "drop": 4,
+        "hipx": 6,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 4
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "A dumbbell at each side; the front foot steps forward and plants, both knees bend to about 90 degrees with the rear heel up, then the front foot pushes back to standing.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/lower-body-workout-routine/",
+      "https://www.strengthlog.com/dumbbell-leg-exercises/"
+    ],
+    "limitations": [
+      "One side is shown; count reps per side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

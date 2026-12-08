@@ -155,7 +155,7 @@ console.log('What each new setup has to show');
   check('row: a torso too upright for the far hand to reach the bench is reported', problems(upright, { slugs }).some((e) => /far hand on the bench drifts/.test(e)), problems(upright, { slugs }).join('; '));
   const wrongCam = structuredClone(sq);
   wrongCam.camera = 'side-three-quarter';
-  wrongCam.equipment = ['flat-bench-v1'];
+  wrongCam.equipment = ['preacher-bench-v1'];
   const errs = problems(wrongCam, { slugs });
   check('the wrong camera or equipment for a rig is reported', errs.some((e) => /camera must be "side"/.test(e)) && errs.some((e) => /not available on the grounded-side-v1 rig/.test(e)), errs.join('; '));
 }

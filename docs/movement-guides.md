@@ -35,7 +35,7 @@ becomes available to guides. Claude does both (#305).
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
 | `supine-barbell-v1` | lying face up on a flat bench with a barbell | `front-three-quarter` | `flat-bench-v1`, `barbell-v1` | `docs/guides/samples/barbell-bench-press.json` |
-| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating | `front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1` or `barbell-v1` | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
+| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats | `front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
 | `seated-side-v1` | seated at a cable machine | `side` | `lat-pulldown-v1` or `seated-row-v1` | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 
@@ -126,6 +126,43 @@ torso leans. Contacts: near and far foot on the floor.
 With one dumbbell (`dumbbell-v1`) the near arm works and the far arm hangs relaxed at
 the side, still through the loop (#315); the guide is framed to fit, so a press
 overhead isn't cut off. Sample: `single-arm-dumbbell-press`.
+
+#### Lunges, split squats and step-ups on the standing rig (#324)
+
+A guide with `"stance": "split"` places each foot instead of building the legs up
+from planted ankles (`shin`, `knee` and `stagger` are not used):
+
+- `front` and `back` are where the near and far feet are (0 is under the hips).
+- `lift` raises the near foot (a step, or mid-stride); `rearLift` raises the far foot
+  (mid-stride, or onto a bench).
+- `toes` lifts the rear heel in degrees, the ball of the foot staying put; `laces` (0
+  or 1) lays the rear foot top-down on a bench with the toes pointing back.
+- `drop` lowers the hips from standing height (negative raises them, standing on a
+  step) and `hipx` moves them forward. Both legs are solved to their feet: the front
+  knee bends forward, the rear knee points down.
+- `step-box-v1` draws a box under the near foot where it steps highest;
+  `flat-bench-v1` draws a bench under the rear foot where the first pose puts it.
+- `kettlebell-goblet-v1` holds one kettlebell by the horns at the chest.
+- `smith-v1` also works with `barbell-back-v1`: the lean is solved so the bar stays
+  over the rails, so the `torso` value is only a starting point.
+
+A forward lunge moves the near foot (`front`); a reverse lunge moves the far foot
+(`back`). Add a pose mid-stride with the moving foot lifted so it doesn't slide.
+Samples: `dumbbell-reverse-lunge`, `dumbbell-lunge`, `bulgarian-split-squat`,
+`dumbbell-step-up`, `smith-machine-split-squat`.
+
+#### Cables and bands in front (#323)
+
+- `cable-high-v1` stands a cable column just ahead of the first pose's hands, its pulley
+  overhead; `band-high-v1` is the same with a band from a post. Without a `grip` the
+  hands hold a rope together and `spread` (0 to 1) parts its ends; with a `grip` (width
+  and palms, as for a barbell) they hold a short straight bar.
+- Guides whose arms go past 120 degrees of `shoulder` (overhead extensions) are framed
+  to fit.
+- On `standing-front-v1`, `cable-side-v1` hangs a single handle in the near hand from a
+  high pulley off the far side, so the cable crosses in front of the body; the far arm
+  hangs relaxed. Samples: `single-arm-cable-side-extension`,
+  `cable-lateral-triceps-extension`.
 
 #### Rows, shrugs and machines on the standing rig (#319)
 
@@ -232,7 +269,7 @@ on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
 | `torso` | lean forward from straight up | -10 to 45 | 0 |
 | `knee` | a soft bend; the shin tips forward by half of it | 0 to 30 | 0 |
 | `near_flex`, `far_flex` | upper arm from hanging (0) forward: 90 straight ahead, 180 overhead | -40 to 180 | 0 |
-| `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead | 0 to 180 | 0 |
+| `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead; negative brings it across the body | -30 to 180 | 0 |
 | `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
 | `near_elbow`, `far_elbow` | bend; 0 is a straight arm. The forearm bends forward from a hanging arm, turned by flex, abduct and rotate | 0 to 150 | 0 |
 | `near_palm`, `far_palm` | dumbbell handle: 0 front to back (neutral), 1 across (palms forward, up or toward the face) | 0 to 1 | 0 |
@@ -246,6 +283,13 @@ behind the body are drawn before it. Samples: `dumbbell-lateral-raise`,
 `lateral-to-front-raise` (with a middle pose that keeps the arms at shoulder height),
 `barbell-upright-row`, `cuban-rotation`, `arnold-press`, `cross-body-hammer-curl`,
 `no-money-curl`.
+
+Wide-stance squats (#324): with `"stance": "wide"` the feet are set wide and turned out
+and the hips drop straight down, each knee bending out over its toes (`knee` is not
+used). `width` (0 to 30) adds to the feet's half-spacing, `turnout` (0 to 45) turns the
+toes out in degrees, and `drop` (0 to 50) lowers the hips. `dumbbell-goblet-v1` hangs
+one dumbbell upright from both hands at arm's length in front of the hips; the arms are
+solved to it, so their joints are not used. Sample: `dumbbell-sumo-squat`.
 
 ### `seated-bench-v1`
 

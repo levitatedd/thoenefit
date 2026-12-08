@@ -39,6 +39,16 @@
         "https://www.strengthlog.com/squat/"
       ]
     },
+    "band-pushdown": {
+      "revision": "9653e1b9bcfc",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://us.humankinetics.com/blogs/excerpt/band-triceps-pushdown",
+        "https://fitnessvolt.com/band-pushdown/"
+      ]
+    },
     "barbell-bench-press": {
       "revision": "747dff71458b",
       "validated": "2026-12-08",
@@ -64,6 +74,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.muscleandfitness.com/workouts/arm-exercises/best-bicep-exercises-drag-curl/"
+      ]
+    },
+    "barbell-forward-lunge": {
+      "revision": "b66094ac477b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/lower-body-workout-routine/",
+        "https://www.strengthlog.com/exercise-directory/"
       ]
     },
     "barbell-front-raise": {
@@ -100,6 +120,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://bretcontreras.com/how-to-hip-thrust/"
+      ]
+    },
+    "barbell-lunge": {
+      "revision": "cf87e2b1c512",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/reverse-body-weight-lunges/",
+        "https://www.strengthlog.com/lower-body-workout-routine/"
       ]
     },
     "barbell-pause-curl": {
@@ -149,6 +179,25 @@
         "https://www.acefitness.org/resources/everyone/blog/4918/super-charge-the-biceps-curl/"
       ]
     },
+    "bulgarian-split-squat": {
+      "revision": "d2ed018963b5",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/bulgarian-split-squat/"
+      ]
+    },
+    "cable-lateral-triceps-extension": {
+      "revision": "ebbf1e69c950",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://fitbod.me/exercises/lateral-cable-tricep-extension",
+        "https://www.bustle.com/wellness/tricep-cable-exercises"
+      ]
+    },
     "cable-pull-through": {
       "revision": "7a2637aaa8fd",
       "validated": "2026-12-08",
@@ -156,6 +205,36 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.muscleandfitness.com/exercise/workouts/leg-exercises/cable-pull-through/"
+      ]
+    },
+    "cable-pushdown": {
+      "revision": "f212fb816503",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.strengthlog.com/back-and-triceps-workout-routine/"
+      ]
+    },
+    "cable-rope-overhead-triceps-extension": {
+      "revision": "9c10e76673f7",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.catalystathletics.com/exercise/894/Single-Arm-Overhead-Cable-Tricep-Extension/"
+      ]
+    },
+    "cable-rope-triceps-extension": {
+      "revision": "97cc320ebc69",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://learn.athleanx.com/articles/best-tricep-cable-exercises"
       ]
     },
     "chest-supported-row": {
@@ -289,6 +368,16 @@
         "https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5320/dynamite-delts-ace-research-identifies-top-shoulder-exercises/"
       ]
     },
+    "dumbbell-lunge": {
+      "revision": "6a012f9293fe",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/lower-body-workout-routine/",
+        "https://www.strengthlog.com/dumbbell-leg-exercises/"
+      ]
+    },
     "dumbbell-pullover": {
       "revision": "9a77a5cbca70",
       "validated": "2026-12-08",
@@ -307,6 +396,16 @@
         "https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift"
       ]
     },
+    "dumbbell-reverse-lunge": {
+      "revision": "e8f36e249e5a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/reverse-dumbbell-lunge/",
+        "https://www.strengthlog.com/reverse-body-weight-lunges/"
+      ]
+    },
     "dumbbell-shrug": {
       "revision": "6b072f8d7d0d",
       "validated": "2026-12-08",
@@ -314,6 +413,26 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.strengthlog.com/dumbbell-shrug/"
+      ]
+    },
+    "dumbbell-skull-crusher": {
+      "revision": "7e8d1b4518bd",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/lying-dumbbell-extension.html",
+        "https://www.strengthlog.com/arm-exercises/"
+      ]
+    },
+    "dumbbell-squat": {
+      "revision": "66078470f3dd",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://learn.athleanx.com/articles/legs-for-men/how-to-do-dumbbell-squats",
+        "https://livestrong.com/article/13769497-dumbbell-squats"
       ]
     },
     "dumbbell-squat-to-shoulder-press": {
@@ -334,6 +453,36 @@
         "https://www.muscleandfitness.com/workouts/chest-exercises/the-dumbbell-squeeze-press-how-to-tips/"
       ]
     },
+    "dumbbell-step-up": {
+      "revision": "87ffd00027ba",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/hip-exercises/",
+        "https://www.strengthlog.com/strength-training-exercises-at-home/"
+      ]
+    },
+    "dumbbell-sumo-squat": {
+      "revision": "bf0ed6c291ba",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.gymshark.com/blog/article/how-to-do-sumo-squats",
+        "https://www.bodybuilding.com/exercises/plie-dumbbell-squat"
+      ]
+    },
+    "dumbbell-triceps-kickback": {
+      "revision": "2cb7257dc1d4",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/one-arm-bent-over-dumbbell-kickback.html",
+        "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
+      ]
+    },
     "ez-bar-curl": {
       "revision": "3fcf20f7f503",
       "validated": "2026-12-08",
@@ -342,6 +491,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/",
         "https://www.muscleandstrength.com/exercises/ez-bar-curl.html"
+      ]
+    },
+    "ez-bar-overhead-triceps-extension": {
+      "revision": "a99d3680cd8a",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.muscleandstrength.com/exercises/standing-overhead-ez-bar-tricep-extension"
       ]
     },
     "ez-bar-pjr-pullover": {
@@ -371,6 +530,16 @@
         "https://www.strengthlog.com/dumbbell-pullover/"
       ]
     },
+    "front-squat": {
+      "revision": "19ede3ab8c46",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/front-squat/",
+        "https://www.acefitness.org/resources/everyone/exercise-library/22/front-squat/"
+      ]
+    },
     "goblet-squat": {
       "revision": "0090bee1d788",
       "validated": "2026-12-08",
@@ -397,6 +566,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://bretcontreras.com/how-to-hip-thrust/"
+      ]
+    },
+    "home-gym-rope-pushdown": {
+      "revision": "7148aece4d08",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://learn.athleanx.com/articles/best-tricep-cable-exercises"
       ]
     },
     "incline-barbell-press": {
@@ -437,6 +616,16 @@
       "references": [
         "https://www.muscleandstrength.com/exercises/incline-hammer-curl.html",
         "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/"
+      ]
+    },
+    "kettlebell-goblet-squat": {
+      "revision": "fda2932ee051",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://barbend.com/kettlebell-goblet-squat/",
+        "https://www.strengthlog.com/goblet-squat/"
       ]
     },
     "kettlebell-press": {
@@ -531,6 +720,16 @@
         "https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/bent-over-row/vid-20084680"
       ]
     },
+    "overhead-dumbbell-extension": {
+      "revision": "b3c23c4085f2",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
+      ]
+    },
     "overhead-press": {
       "revision": "4fb7bf407293",
       "validated": "2026-12-08",
@@ -574,6 +773,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.muscleandfitness.com/exercise/workouts/arm-exercises/reverse-grip-bench-press/"
+      ]
+    },
+    "reverse-grip-cable-pushdown": {
+      "revision": "bd93d426f611",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.muscleandstrength.com/exercises/reverse-grip-tricep-extension.html"
       ]
     },
     "romanian-deadlift": {
@@ -631,6 +840,16 @@
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
       ]
     },
+    "single-arm-cable-side-extension": {
+      "revision": "07cb0de4133b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.bustle.com/wellness/tricep-cable-exercises",
+        "https://speediance.com/pages/single-arm-cross-body-tricep-extension"
+      ]
+    },
     "single-arm-dumbbell-floor-press": {
       "revision": "c61e46cd7338",
       "validated": "2026-12-08",
@@ -648,6 +867,36 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
+      ]
+    },
+    "single-arm-overhead-dumbbell-extension": {
+      "revision": "b264c4548186",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://shop.bodybuilding.com/blogs/training/10-best-triceps-exercises-for-building-muscle",
+        "https://www.strengthlog.com/how-to-build-big-triceps/"
+      ]
+    },
+    "single-arm-overhead-kettlebell-squat": {
+      "revision": "6b716e7aa2a6",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/393/single-arm-overhead-squat",
+        "https://www.bodybuilding.com/exercises/one-arm-overhead-kettlebell-squats"
+      ]
+    },
+    "skull-crusher": {
+      "revision": "fd10971c1241",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/arm-exercises/",
+        "https://www.strengthlog.com/how-to-build-big-triceps/"
       ]
     },
     "smith-machine-behind-the-back-shrug": {
@@ -670,6 +919,16 @@
         "https://www.strengthlog.com/smith-machine-exercises/"
       ]
     },
+    "smith-machine-split-squat": {
+      "revision": "8c469bd52de3",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://powerliftingtechnique.com/smith-machine-split-squat/",
+        "https://www.physitrack.com/en-gb/exercise-library/how-to-perform-the-smith-machine-split-squat-exercise"
+      ]
+    },
     "smith-machine-stiff-legged-deadlift": {
       "revision": "af9311c1b531",
       "validated": "2026-12-08",
@@ -677,6 +936,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/"
+      ]
+    },
+    "smith-squat": {
+      "revision": "22baf3019db6",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, foot and hand contacts, equipment placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://powerliftingtechnique.com/smith-machine-squat/",
+        "https://fitnessvolt.com/smith-machine-squat/"
       ]
     },
     "standing-dumbbell-press": {
@@ -687,6 +956,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/",
         "https://www.acefitness.org/resources/everyone/exercise-library/71/standing-shoulder-press/"
+      ]
+    },
+    "standing-overhead-dumbbell-extension": {
+      "revision": "746b550be698",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Inspected every pose sheet and the midpoint frames of the whole loop: anatomy, hand and foot contacts, cable and bar placement, range of motion, smooth transitions and framing; captions match the built-in cue; references checked.",
+      "references": [
+        "https://www.strengthlog.com/how-to-build-big-triceps/",
+        "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
       ]
     },
     "stiff-legged-good-morning": {

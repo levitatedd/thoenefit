@@ -43,7 +43,7 @@
         "sample": "web/guides/dumbbell-curl.json"
       },
       "grounded-side-v1": {
-        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back. kettlebell-two-hand-v1: one kettlebell in both hands, hanging along the line of the arms (swings). cable-low-v1: a rope from a low pulley behind, both hands together (pull-throughs).",
+        "use": "Standing with both feet planted: squats, hinges, curls and presses with a goblet dumbbell, one or two dumbbells, or a barbell in the hands or on the back. kettlebell-two-hand-v1: one kettlebell in both hands, hanging along the line of the arms (swings). cable-low-v1: a rope from a low pulley behind, both hands together (pull-throughs). \"stance\": \"split\" (#324): lunges, split squats and step-ups. front/back place the near and far feet, lift/rearLift raise them (step-box-v1 under the near foot, flat-bench-v1 under the rear foot), toes lifts the rear heel, laces lays the rear foot top-down on the bench, drop and hipx place the hips; shin, knee and stagger are not used. kettlebell-goblet-v1: a kettlebell by the horns at the chest. With smith-v1 and barbell-back-v1 the lean is solved to keep the bar on the rails. cable-high-v1 / band-high-v1 (#323): a high pulley or a band anchored high in front; a rope with the hands together (spread parts the ends) or, with a grip, a straight bar.",
         "sample": "docs/guides/samples/goblet-squat.json",
         "camera": "side",
         "equipment": [
@@ -58,7 +58,12 @@
           "incline-bench-v1",
           "smith-v1",
           "kettlebell-two-hand-v1",
-          "cable-low-v1"
+          "cable-low-v1",
+          "step-box-v1",
+          "flat-bench-v1",
+          "kettlebell-goblet-v1",
+          "cable-high-v1",
+          "band-high-v1"
         ],
         "joints": {
           "shin": [
@@ -79,7 +84,7 @@
           ],
           "elbow": [
             0,
-            160
+            170
           ],
           "supination": [
             0,
@@ -92,6 +97,42 @@
           "stagger": [
             0,
             30
+          ],
+          "front": [
+            -20,
+            80
+          ],
+          "back": [
+            -90,
+            40
+          ],
+          "lift": [
+            0,
+            50
+          ],
+          "rearLift": [
+            0,
+            50
+          ],
+          "toes": [
+            0,
+            70
+          ],
+          "laces": [
+            0,
+            1
+          ],
+          "drop": [
+            -50,
+            50
+          ],
+          "hipx": [
+            -50,
+            60
+          ],
+          "spread": [
+            0,
+            1
           ]
         },
         "defaults": {
@@ -102,7 +143,16 @@
           "elbow": 0,
           "supination": 0,
           "shrug": 0,
-          "stagger": 0
+          "stagger": 0,
+          "front": 0,
+          "back": 0,
+          "lift": 0,
+          "rearLift": 0,
+          "toes": 0,
+          "laces": 0,
+          "drop": 0,
+          "hipx": 0,
+          "spread": 0
         },
         "samples": [
           "docs/guides/samples/goblet-squat.json",
@@ -365,7 +415,9 @@
         "equipment": [
           "dumbbell-v1",
           "dumbbell-pair-v1",
-          "barbell-v1"
+          "barbell-v1",
+          "dumbbell-goblet-v1",
+          "cable-side-v1"
         ],
         "joints": {
           "torso": [
@@ -376,12 +428,24 @@
             0,
             30
           ],
+          "width": [
+            0,
+            30
+          ],
+          "turnout": [
+            0,
+            45
+          ],
+          "drop": [
+            0,
+            50
+          ],
           "near_flex": [
             -40,
             180
           ],
           "near_abduct": [
-            0,
+            -30,
             180
           ],
           "near_rotate": [
@@ -401,7 +465,7 @@
             180
           ],
           "far_abduct": [
-            0,
+            -30,
             180
           ],
           "far_rotate": [
@@ -420,6 +484,9 @@
         "defaults": {
           "torso": 0,
           "knee": 0,
+          "width": 0,
+          "turnout": 0,
+          "drop": 0,
           "near_flex": 0,
           "near_abduct": 0,
           "near_rotate": 0,
@@ -431,7 +498,7 @@
           "far_elbow": 0,
           "far_palm": 0
         },
-        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load.",
+        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load. \"stance\": \"wide\" (#324): width spreads the feet, turnout turns the toes out, drop lowers the hips (knee is not used). dumbbell-goblet-v1: one dumbbell hanging from both hands. cable-side-v1 (#323): one handle in the near hand from a high pulley on the far side, the cable crossing in front.",
         "samples": [
           "docs/guides/samples/dumbbell-lateral-raise.json",
           "docs/guides/samples/lateral-to-front-raise.json",

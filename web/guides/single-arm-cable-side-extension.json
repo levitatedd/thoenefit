@@ -1,0 +1,92 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "single-arm-cable-side-extension",
+  "title": "Single-arm cable side extension",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [
+    "cable-side-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Elbow bent",
+      "description": "Hold the high handle in the opposite hand, cable crossing in front of you, elbow bent.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 4,
+        "near_abduct": 55,
+        "near_flex": 30,
+        "near_rotate": -70,
+        "near_elbow": 125
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "extend",
+      "label": "Extend",
+      "description": "Straighten your arm out and down to your side.",
+      "joints": {
+        "knee": 4,
+        "near_abduct": 50,
+        "near_flex": 22,
+        "near_rotate": -70,
+        "near_elbow": 60
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "end",
+      "label": "Arm straight",
+      "description": "Finish with the arm straight, out and down at your side.",
+      "joints": {
+        "knee": 4,
+        "near_abduct": 45,
+        "near_flex": 10,
+        "near_rotate": -70,
+        "near_elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Bend the elbow to return, then switch sides.",
+      "joints": {
+        "knee": 4,
+        "near_abduct": 50,
+        "near_flex": 22,
+        "near_rotate": -70,
+        "near_elbow": 62
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seen from the front: a high pulley on the far side, its handle in the opposite hand so the cable crosses in front; the arm straightens out and down to the side and returns.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.bustle.com/wellness/tricep-cable-exercises",
+      "https://speediance.com/pages/single-arm-cross-body-tricep-extension"
+    ],
+    "limitations": [
+      "One side is shown; switch sides.",
+      "The free arm hangs relaxed."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

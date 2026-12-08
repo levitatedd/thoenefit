@@ -1,0 +1,87 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "standing-overhead-dumbbell-extension",
+  "title": "Standing overhead dumbbell extension",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "equipment": [
+    "dumbbell-goblet-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 450
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Arms up",
+      "description": "Stand holding one dumbbell overhead with both hands.",
+      "hold_ms": 700,
+      "joints": {
+        "knee": 3,
+        "torso": -2,
+        "shoulder": 172,
+        "elbow": 6
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower it behind your head with your elbows pointing up.",
+      "joints": {
+        "knee": 3,
+        "torso": -2,
+        "shoulder": 168,
+        "elbow": 70
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Behind head",
+      "description": "Stop with the dumbbell behind your head.",
+      "joints": {
+        "knee": 3,
+        "torso": -2,
+        "shoulder": 165,
+        "elbow": 118
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "press",
+      "label": "Straighten",
+      "description": "Straighten your arms.",
+      "joints": {
+        "knee": 3,
+        "torso": -2,
+        "shoulder": 168,
+        "elbow": 68
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing, one dumbbell overhead in both hands; lower it behind the head with the elbows pointing up, then straighten.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, equipment and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/how-to-build-big-triceps/",
+      "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
+    ],
+    "limitations": [
+      "The dumbbell is drawn hanging from the hands; the head and arms partly hide it behind the head."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
