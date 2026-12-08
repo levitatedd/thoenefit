@@ -1,0 +1,79 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "hip-abductor-machine",
+  "title": "Hip abductor machine",
+  "rig": "standing-front-v1",
+  "camera": "front",
+  "stance": "seated",
+  "pads": "outside",
+  "equipment": [
+    "hip-machine-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Sit back against the backrest with the pads against the outside of your knees, knees together.",
+      "joints": {
+        "torso": -10,
+        "spread": 3
+      },
+      "arrow": null
+    },
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Push your knees apart through a comfortable range without rocking your torso.",
+      "joints": {
+        "torso": -10,
+        "spread": 18
+      },
+      "arrow": null
+    },
+    {
+      "id": "wide",
+      "label": "Wide",
+      "description": "Pause with your knees wide and your back against the pad.",
+      "joints": {
+        "torso": -10,
+        "spread": 32
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Bring your knees back together slowly, keeping the weight under control.",
+      "joints": {
+        "torso": -10,
+        "spread": 18
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared sitting against the backrest with the pads on the outside of the knees, the knees moving apart through a moderate range and the slow return with the catalog cue and references.",
+      "Checked the torso, hips and hands on the handles stay still while only the thighs swing on the levers."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/hip-abduction-machine.html",
+      "https://puregym.com/exercises/legs/inner-outer-thigh/seated-hip-abduction"
+    ],
+    "limitations": [
+      "The seat and foot pegs are a generic selectorized design; machines differ in back angle and foot position."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -189,6 +189,20 @@
     "leg-press-calf-raise": "c19f213b7a8eab82edcd2b5f0aff668d32bdad0e03fb03ff2596e60c4fc70b59",
     "seated-calf-raise": "d8c4e4df0f0e82c6ecc1f681983cb03c74b6f27831cf3fe2ea364377675b18b3",
     "seated-dumbbell-calf-raise": "13bb3b59351532d5c3341654796eecbcdd6f3e5676914b4ce9184586d9ed4af9",
-    "seated-single-leg-calf-raise": "e9101a93b8bea37ae6fe8e90fb7560c479858c62199efe37be3900e652357a40"
+    "seated-single-leg-calf-raise": "e9101a93b8bea37ae6fe8e90fb7560c479858c62199efe37be3900e652357a40",
+    "cable-external-rotation": "3d632bb20b5a6a0e3e4786c176cb24a9907c148f1b02c587dc7984b9b8c8a4b3",
+    "cable-internal-rotation": "73ab919f6a1d2e93a94c3cb70d21ba4240d7ee52230000e690f39a2d52321b3f",
+    "cable-internal-rotation-at-90": "2546bd70e976eff145a4a5f1d18571ec075ffc4008b5c1b9343239f014f3a152",
+    "dumbbell-side-bend": "012025f88b0b3d354ba83ff63c774de6503c5f45ddb318d671e6839b41108d78",
+    "cable-standing-twist": "3780af1235ebd4537f6cca3d1263f4c8648b20648ace52614e2dc6619e8342be",
+    "cable-wood-chop": "e605d34a0729f1545c2d386c0c959b0cc41a488423f41da9f293ed00f2a82997",
+    "cable-upright-row": "d0dc0c977c981df02a87bb18179721589a4f9b90f560ffc8b4977cc054054592",
+    "hip-abductor-machine": "310296640ccf5bf14848aa2ad492e286b1e393c74b383f4252e825d0bfc7ebef",
+    "hip-adductor-machine": "79c8f32ab10b97513c0cf116b0acc3f81b9aa23988c3083e1a656a0c24ed0ff5",
+    "mini-band-lateral-walk": "706ffa991c70f9ec69ae478a37b988df68ac9cf7e4c7362dac46b91a602b194b",
+    "band-side-step": "18ce8e607b042adb000cb47c8dd8e5fb1fbe46f4cb4a3e2ca586bf4e6e3f4921",
+    "glute-kickback-machine": "3a84d613beee23cec01ecd42d569ea85239e9b278103597ab8e4979053c93b8e",
+    "cable-crunch": "154fdd2fccbe39494b35cecc62bfdf5a15c40310bd61ec72cba12eaefe064d96",
+    "ab-crunch-machine": "a3e3d7c14252f47a865a58d23612d380d7a3533800d33d60e2e8630a3a1ee204"
   }
 }

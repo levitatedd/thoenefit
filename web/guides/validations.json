@@ -2,6 +2,16 @@
   "format": "thoenefit-guide-validations",
   "version": 1,
   "guides": {
+    "ab-crunch-machine": {
+      "revision": "2d94819b2337",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/machine-crunch/",
+        "https://bodybuilding.com/exercises/ab-crunch-machine"
+      ]
+    },
     "alternating-dumbbell-bench-press": {
       "revision": "45fd1619581d",
       "validated": "2026-12-08",
@@ -137,6 +147,16 @@
       "references": [
         "https://www.healthline.com/health/resistance-band-row-exercise",
         "https://torokhtiy.com/blogs/guides/resistance-band-rows"
+      ]
+    },
+    "band-side-step": {
+      "revision": "6ab16631e4a1",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://library.theprehabguys.com/vimeo-video/band-placement-for-sidesteps/",
+        "https://www.mindbodygreen.com/articles/lateral-band-walk"
       ]
     },
     "band-straight-arm-pulldown": {
@@ -308,6 +328,16 @@
         "https://fitwill.app/exercise/0153/cable-cross-over-lateral-pulldown/"
       ]
     },
+    "cable-crunch": {
+      "revision": "78fc5efb1601",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://bodybuilding.com/exercises/cable-crunch",
+        "https://repfitness.com/blogs/training/cable-crunches"
+      ]
+    },
     "cable-curl": {
       "revision": "61e7fe594b5f",
       "validated": "2026-12-08",
@@ -318,6 +348,17 @@
         "https://www.garagegymreviews.com/cable-biceps-curl"
       ]
     },
+    "cable-external-rotation": {
+      "revision": "820d9e4595b7",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/acefit/exercise-library-details/0/352/",
+        "https://repfitness.com/blogs/training/cable-shoulder-exercises",
+        "https://www.sussex.ac.uk/sport/documents/internal-external-rotations.pdf"
+      ]
+    },
     "cable-fly": {
       "revision": "261a132aa539",
       "validated": "2026-12-08",
@@ -326,6 +367,26 @@
       "references": [
         "https://www.muscleandstrength.com/exercises/cable-crossovers-(mid-chest).html",
         "https://www.puregym.com/exercises/chest/chest-exercises/cable-flyes/"
+      ]
+    },
+    "cable-internal-rotation": {
+      "revision": "94b3f1c82a6b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://acefitness.org/resources/everyone/exercise-library/351/rotator-cuff-internal-rotation",
+        "https://www.sussex.ac.uk/sport/documents/internal-external-rotations.pdf"
+      ]
+    },
+    "cable-internal-rotation-at-90": {
+      "revision": "b11153142727",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://us.physitrack.com/home-exercise-video/cable-machine-shoulder-internal-rotation-at-90-degrees",
+        "https://fitbod.me/exercises/cable-shoulder-internal-rotation-at-90"
       ]
     },
     "cable-lateral-raise": {
@@ -397,6 +458,16 @@
         "https://learn.athleanx.com/articles/best-tricep-cable-exercises"
       ]
     },
+    "cable-standing-twist": {
+      "revision": "100e963dfdd0",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.coachweb.com/abs-exercises/9094/cable-rotation",
+        "https://us.physitrack.com/home-exercise-video/cable-upright-trunk-rotation"
+      ]
+    },
     "cable-straight-arm-pulldown": {
       "revision": "4f3568fcd89d",
       "validated": "2026-12-08",
@@ -405,6 +476,26 @@
       "references": [
         "https://www.bodybuilding.com/exercises/straight-arm-pulldown",
         "https://exrx.net/WeightExercises/LatissimusDorsi/CBBentoverPullover"
+      ]
+    },
+    "cable-upright-row": {
+      "revision": "5a2e58eb185b",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/cable-upright-row.html",
+        "https://www.puregym.com/exercises/arms-and-shoulders/upright-rows/cable-upright-row/"
+      ]
+    },
+    "cable-wood-chop": {
+      "revision": "9c8256957cc2",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/cable-machine-wood-chop-high-to-low/",
+        "https://bodybuilding.com/exercises/standing-cable-wood-chop"
       ]
     },
     "calf-raise": {
@@ -635,6 +726,16 @@
         "https://www.strengthlog.com/dumbbell-shrug/"
       ]
     },
+    "dumbbell-side-bend": {
+      "revision": "f060116b7f7d",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/dumbbell-side-bend/",
+        "https://www.muscleandstrength.com/node/3584"
+      ]
+    },
     "dumbbell-skull-crusher": {
       "revision": "7e8d1b4518bd",
       "validated": "2026-12-08",
@@ -770,6 +871,16 @@
         "https://www.acefitness.org/resources/everyone/exercise-library/22/front-squat/"
       ]
     },
+    "glute-kickback-machine": {
+      "revision": "7f8bfb7da50c",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/machine-glute-kickbacks/",
+        "https://www.exercise.com/exercises/machine-glute-kickback/"
+      ]
+    },
     "goblet-squat": {
       "revision": "0090bee1d788",
       "validated": "2026-12-08",
@@ -847,6 +958,26 @@
       "references": [
         "https://fitbod.me/exercises/hammerstrength-shoulder-press",
         "https://www.strengthlog.com/machine-shoulder-press/"
+      ]
+    },
+    "hip-abductor-machine": {
+      "revision": "d99396c30fab",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/hip-abduction-machine.html",
+        "https://puregym.com/exercises/legs/inner-outer-thigh/seated-hip-abduction"
+      ]
+    },
+    "hip-adductor-machine": {
+      "revision": "e8ca1c52e805",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/hip-adduction-machine.html",
+        "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-adduction/"
       ]
     },
     "hip-thrust": {
@@ -1140,6 +1271,16 @@
       "references": [
         "https://bodybuilding.com/exercises/machine-triceps-extension",
         "https://fitbod.me/exercises/machine-tricep-extension"
+      ]
+    },
+    "mini-band-lateral-walk": {
+      "revision": "5ccc61cb4928",
+      "validated": "2026-12-08",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://library.theprehabguys.com/vimeo-video/band-placement-for-sidesteps/",
+        "https://www.mindbodygreen.com/articles/lateral-band-walk"
       ]
     },
     "no-money-curl": {
