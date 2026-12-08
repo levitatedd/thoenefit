@@ -1578,6 +1578,8 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     arm('far', far),
     grip('far', far),
     guide.rig === 'seated-bench-v1' ? seatParts(rig, guide, 'pad') : '',
+    // A swung kettlebell travels between the legs, so the near leg covers it on the backswing.
+    swingBell ? kettlebell3d(rig, swingBell) : '',
     leg('near', mint),
     machine ? machineParts(rig, machine.id, MP, 'pad') : '',
     shape(smooth([[-12, 4], [-12.5, -3], [-8, -9], [4, -10], [11, -4], [11.5, 3], [5, 6], [-6, 6]].map(T)), mint),
@@ -1588,7 +1590,6 @@ function render3d(guide, pose, { id, arrowDir, label }) {
     arm('near', mint),
     // A goblet hold sits in front of the arm, cupped by the fists drawn over it.
     goblet ? dumbbell3d(rig, goblet.center, goblet.axis, { half: 9, plate: 8 }) : '',
-    swingBell ? kettlebell3d(rig, swingBell) : '',
     loose ? dumbbell3d(rig, loose.center, loose.axis, { half: 9 }) : '',
     weights('near'),
     // The bar passes through the near hand, and the near plates are closer to the

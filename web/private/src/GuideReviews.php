@@ -12,6 +12,14 @@ namespace TF;
  * pending until its current revision is marked good or needs revision, and goes
  * back to pending when it changes or an admin reopens it. A decision is only
  * feedback: it never hides, shows or deploys a guide.
+ *
+ * Agent validation (#305): web/guides/validations.json records the revisions an
+ * agent (Claude) inspected and checked against references. A guide whose current
+ * revision is recorded there is "validated" and needs nothing from the admin; it
+ * is never a Good decision and never names a person. A human decision on the
+ * current revision, a reopen, or an open flag always comes first, and any change
+ * to the guide's file or rendered artwork changes its revision, so a validation
+ * for older artwork no longer counts.
  */
 final class GuideReviews
 {
@@ -24,6 +32,8 @@ final class GuideReviews
     /** The common-lift batch (#261) from docs/movement-guide-inventory.md. */
     private const COMMON = ['barbell-bench-press', 'dumbbell-bench-press', 'overhead-press', 'lat-pulldown', 'one-arm-dumbbell-row', 'seated-cable-row',
         'barbell-curl', 'hammer-curl', 'back-squat', 'goblet-squat', 'deadlift', 'dumbbell-rdl'];
+    /** Statuses in the queue: pending is the only one that needs the admin. */
+    public const STATUSES = ['pending', 'validated', 'good', 'revise'];
     public const BATCHES = ['pilot' => 'Pilot (#259)', 'common' => 'Common lifts (#261)', 'strength' => 'Strength (#262)', 'bodyweight' => 'Bodyweight, stretch and cardio (#263)'];
 
     /** Needs revision issues are filed under this one: Create reviewed movement guides. */
@@ -69,6 +79,22 @@ final class GuideReviews
         return $out;
     }
 
+    /** Agent validations by slug, from web/guides/validations.json (#305). */
+    public function validations(): array
+    {
+        $v = json_decode((string) @file_get_contents($this->dir . '/validations.json'), true);
+        $out = [];
+        foreach ((array) ($v['guides'] ?? []) as $slug => $r) {
+            if (is_array($r) && is_string($r['revision'] ?? null)) {
+                $out[(string) $slug] = [
+                    'revision' => $r['revision'], 'at' => (string) ($r['validated'] ?? ''), 'by' => (string) ($r['by'] ?? 'Agent'),
+                    'checks' => (string) ($r['checks'] ?? ''), 'references' => array_values(array_map('strval', (array) ($r['references'] ?? []))),
+                ];
+            }
+        }
+        return $out;
+    }
+
     /** Every guide with its status, batch, exercise and review history, plus counts. */
     public function queue(): array
     {
@@ -99,7 +125,8 @@ final class GuideReviews
                 'issue_number' => isset($r['issue_number']) ? (int) $r['issue_number'] : null, 'issue_url' => $r['issue_url'] ?? null,
             ];
         }
-        $counts = ['pending' => 0, 'good' => 0, 'revise' => 0];
+        $counts = array_fill_keys(self::STATUSES, 0);
+        $agent = $this->validations();
         $out = [];
         foreach ($guides as $slug => $g) {
             $h = $history[$slug] ?? [];
@@ -109,7 +136,12 @@ final class GuideReviews
             $since = $latest && $latest['revision'] === $g['revision'] ? $latest['at'] : '';
             $f = array_map(fn($x) => $x + ['open' => $x['revision'] === $g['revision'] && $x['at'] > $since], $flags[$slug] ?? []);
             $open = count(array_filter($f, fn($x) => $x['open']));
-            $status = $decided && !$open ? $latest['decision'] : 'pending';
+            $current = $latest && $latest['revision'] === $g['revision'];
+            $v = $agent[$slug] ?? null;
+            $validated = $v && $v['revision'] === $g['revision'] ? $v : null;
+            // A human decision on this version wins; then open flags or a reopen ask for the
+            // admin; otherwise an agent validation of this exact version needs no action.
+            $status = $decided && !$open ? $latest['decision'] : (!$open && !$current && $validated ? 'validated' : 'pending');
             $counts[$status]++;
             $e = $ex[$slug] ?? null;
             $out[] = $g + [
@@ -118,7 +150,8 @@ final class GuideReviews
                 'cues' => (string) ($e['cues'] ?? ''),
                 'batch' => self::batch($slug, (string) ($e['kind'] ?? '')),
                 'status' => $status,
-                'decision' => $status === 'pending' ? null : $latest,
+                'decision' => in_array($status, self::DECISIONS, true) ? $latest : null,
+                'agent' => $validated,
                 'history' => $h,
                 'flags' => $f,
                 'open_flags' => $open,
@@ -244,7 +277,7 @@ final class GuideReviews
             . "## Approach\n\n- Update the poses in `web/guides/{$g['file']}` following `docs/movement-guides.md`.\n"
             . "- Run `node tests/guides.test.mjs` and `node docs/guides/render-previews.mjs`, and check the sheet.\n"
             . "- Once the changed file is on fit-test, the guide returns to the review queue by itself.\n\n"
-            . "**Done when:** the admin marks the new version Good in the review queue.\n\n"
+            . "**Done when:** a corrected version is validated (agent check, #305) and shipped, or the admin marks it Good in the review queue.\n\n"
             . 'Follow-up to #' . self::PARENT_ISSUE . '. Tracked in #1.';
         try {
             [$status, $issue] = ($this->http)('POST', "https://api.github.com/repos/{$this->repo}/issues", $this->token, [

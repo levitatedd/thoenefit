@@ -34,8 +34,8 @@
         "shin": 30,
         "knee": 110,
         "torso": 30,
-        "shoulder": 40,
-        "elbow": 140
+        "shoulder": 12,
+        "elbow": 145
       },
       "arrow": "up"
     },

@@ -1713,12 +1713,23 @@ console.log('Movement guide review for the admin (#277)');
   const commonCount = [...commonSection.matchAll(/^\| `([a-z0-9-]+)` \|/gm)]
     .filter(([, slug]) => Object.hasOwn(index.guides, slug)).length;
   const counts = () => page.$$eval('.review-count', (els) => Object.fromEntries(els.map((e) => [e.dataset.count, Number(e.querySelector('strong').textContent)])));
+  // Guides an agent validated at their current version skip the queue (#305). Reopen a few
+  // so the queue has guides to decide on, as the admin would to look again.
+  const queue0 = await api('guide_reviews');
+  const validatedAtStart = queue0.counts.validated;
+  check('agent-validated guides need nothing from the admin, and none counts as Good (#305)', queue0.counts.good === 0 && queue0.counts.pending + validatedAtStart === listed
+    && queue0.guides.filter((g) => g.status === 'validated').every((g) => g.agent && g.decision === null), JSON.stringify(queue0.counts));
+  const csrf0 = (await api('bootstrap')).csrf;
+  for (const g of queue0.guides.filter((x) => x.status === 'validated').slice(0, Math.max(0, 3 - queue0.counts.pending))) await post('reopen_guide', { slug: g.slug }, csrf0);
+  const waiting = (await api('guide_reviews')).counts.pending;
+  const validated = listed - waiting;
   await page.setViewportSize({ width: 402, height: 874 });
   await page.goto(`${URL}#/settings`);
+  await page.reload(); // pick up the reopened guides in the badge count
   await page.waitForSelector('a:has-text("Movement guide review")');
   const tabBadge = () => page.$eval('a.tab[href="#/settings"]', (t) => t.querySelector('[data-badge=guides]')?.textContent || '');
-  check('the Settings tab and the review link both show how many guides are waiting (#277)', (await tabBadge()) === String(listed) && (await page.textContent('a:has-text("Movement guide review") .link-badge')) === String(listed)
-    && (await page.getAttribute('a.tab[href="#/settings"]', 'aria-label')) === `Settings, ${listed} movement guides to review`);
+  check('the Settings tab and the review link both show how many guides are waiting (#277)', (await tabBadge()) === String(waiting) && (await page.textContent('a:has-text("Movement guide review") .link-badge')) === String(waiting)
+    && (await page.getAttribute('a.tab[href="#/settings"]', 'aria-label')) === `Settings, ${waiting} movement guides to review`);
   if (SHOTS) {
     await page.evaluate(() => [...document.querySelectorAll('a')].find((a) => a.textContent.includes('Movement guide review')).scrollIntoView({ block: 'center' }));
     await page.waitForTimeout(200);
@@ -1727,13 +1738,16 @@ console.log('Movement guide review for the admin (#277)');
   await page.click('a:has-text("Movement guide review")');
   await page.waitForSelector('[data-list=review-queue]');
   let c = await counts();
-  check(`the queue lists every guide as pending at first (${listed})`, c.pending === listed && c.good === 0 && c.revise === 0 && (await page.locator('[data-list=review-queue] li').count()) === listed, JSON.stringify(c));
-  await page.fill('.page input[type=search]', 'goblet');
+  check(`the queue lists every guide that is not agent-validated (${waiting} of ${listed})`, c.pending === waiting && c.validated === validated && c.good === 0 && c.revise === 0 && (await page.locator('[data-list=review-queue] li').count()) === waiting, JSON.stringify(c));
+  const firstName = await page.textContent('[data-list=review-queue] li:first-child .log-title');
+  await page.fill('.page input[type=search]', firstName);
   check('the queue can be searched', (await page.locator('[data-list=review-queue] li').count()) === 1);
   await page.fill('.page input[type=search]', '');
-  await page.selectOption('.filters select', 'common');
-  check('and filtered by batch', (await page.locator('[data-list=review-queue] li').count()) === commonCount);
+  const queued = (await api('guide_reviews')).guides.filter((g) => g.status === 'pending');
+  await page.selectOption('.filters select', queued[0].batch);
+  check('and filtered by batch', (await page.locator('[data-list=review-queue] li').count()) === queued.filter((g) => g.batch === queued[0].batch).length);
   await page.selectOption('.filters select', '');
+  void commonCount;
   await page.click('[data-list=review-queue] li:first-child button');
   await page.waitForSelector('.guide .guide-figure');
   const first = await page.textContent('.review-title h2');
@@ -1749,18 +1763,27 @@ console.log('Movement guide review for the admin (#277)');
   await page.click('.review-actions button:has-text("Needs revision")');
   await page.waitForFunction((f) => document.querySelector('.review-title h2')?.textContent !== f, first);
   c = await counts();
-  check('saving moves straight on to the next pending guide and takes this one out of the queue', c.revise === 1 && c.pending === listed - 1, JSON.stringify(c));
-  check('the Settings tab count goes down as guides are reviewed', (await tabBadge()) === String(listed - 1));
+  check('saving moves straight on to the next pending guide and takes this one out of the queue', c.revise === 1 && c.pending === waiting - 1, JSON.stringify(c));
+  check('the Settings tab count goes down as guides are reviewed', (await tabBadge()) === String(waiting - 1));
   const second = await page.textContent('.review-title h2');
   await page.click('.review-actions button:has-text("Mark good")');
   await page.waitForFunction((f) => document.querySelector('.review-title h2')?.textContent !== f, second);
   await page.reload();
   await page.waitForSelector('[data-list=review-queue]');
   c = await counts();
-  check('decisions are still there after a reload', c.good === 1 && c.revise === 1 && c.pending === listed - 2 && (await page.locator('[data-list=review-queue] li').count()) === listed - 2, JSON.stringify(c));
+  check('decisions are still there after a reload', c.good === 1 && c.revise === 1 && c.pending === waiting - 2 && (await page.locator('[data-list=review-queue] li').count()) === waiting - 2, JSON.stringify(c));
   await page.click('.review-tabs button:has-text("History")');
   await page.waitForSelector('[data-list=review-history]');
-  check('the history keeps both decisions', (await page.locator('[data-list=review-history] li').count()) === 2);
+  check('the history keeps both decisions, beside the agent-validated guides', (await page.locator('[data-list=review-history] li').count()) === 2 + validated);
+  if (validated) {
+    await page.selectOption('.filters select', 'validated');
+    await page.click('[data-list=review-history] li:first-child button');
+    await page.waitForSelector('[data-agent-check]');
+    check('an agent-validated guide says who checked it and when, and the admin can still decide (#305)', /Claude/.test(await page.textContent('[data-agent-check]')) && (await page.locator('.review-actions button:has-text("Mark good")').count()) === 1
+      && /Agent validated/.test(await page.textContent('.review-title')));
+    await page.click('.review-back');
+    await page.waitForSelector('[data-list=review-history]');
+  }
   await page.selectOption('.filters select', 'revise');
   check('and filters by decision', (await page.locator('[data-list=review-history] li').count()) === 1);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/49b-guide-review-history.png` });
@@ -1770,7 +1793,7 @@ console.log('Movement guide review for the admin (#277)');
   await page.click('button:has-text("Reopen for review")');
   await page.waitForSelector('[data-list=review-queue]');
   c = await counts();
-  check('reopening puts it back in the queue', c.revise === 0 && c.pending === listed - 1, JSON.stringify(c));
+  check('reopening puts it back in the queue', c.revise === 0 && c.pending === waiting - 1, JSON.stringify(c));
   await page.click(`[data-list=review-queue] li button:has-text("${first}")`);
   await page.waitForSelector('.review-history');
   check('with its earlier feedback still shown', /The arrow covers the hand\./.test(await page.textContent('.review-history')) && /Reopened/.test(await page.textContent('.review-history')));

@@ -20,9 +20,9 @@ dumbbell curl is the pilot (#259) and the reference for every guide after it.
   until the next deploy clears the saved copies. Nothing is preloaded, so the
   size of the library never slows the app down.
 
-Asset creators write **JSON only**: no SVG drawing, no images. New equipment or a
-new rig (for example lying on a bench) is added to `web/js/guides.js` by Claude
-first, then becomes available to guides.
+Guides are **JSON only**: no SVG drawing, no images. New equipment or a new rig (for
+example lying on a bench) is added to `web/js/guides.js` first, with a sample, then
+becomes available to guides. Claude does both (#305).
 
 ## Rigs at a glance
 
@@ -529,6 +529,7 @@ The tests for the command itself are `node tests/guide-batch.test.mjs`.
 - [ ] Descriptions agree with the written cue and are one sentence each.
 - [ ] `node tests/guides.test.mjs` passes; previews regenerated.
 - [ ] Checked in the app at 320px and 402px.
+- [ ] Sheet and in-between frames inspected; validation recorded with `docs/guides/validate.mjs`.
 
 ## The player
 
@@ -547,15 +548,28 @@ The tests for the command itself are `node tests/guide-batch.test.mjs`.
 
 ## Coverage
 
-| | |
-| --- | --- |
-| Guides | 5 (`dumbbell-curl` pilot; `goblet-squat`, `dumbbell-bench-press`, `one-arm-dumbbell-row`, `hammer-curl`) |
-| Rig samples (not shown in the app) | 11, one per setup, in `docs/guides/samples/` |
-| Built-in exercises | see `node tests/guides.test.mjs` (it counts them) |
-
-The full inventory and batches come next (#260). Don't call the library complete
-while exercises remain without a guide or a documented exclusion.
+`node docs/guides/batch.mjs` and `node docs/guides/validate.mjs --status` report coverage
+from `web/guides/index.json` and `web/guides/validations.json`; the batch issues under #262
+and #263 track each exercise. Don't keep a handwritten count here, and don't call the library
+complete while exercises remain without a guide or a documented exclusion.
 
 ## Render fingerprints and admin review
 
 Regenerate `web/guides/renders.json` with `node docs/guides/render-previews.mjs` after changing poses or renderer code. A targeted preview run also refreshes fingerprints for the full index. The fingerprint covers pose SVGs and sampled in-between frames. The fixed `legacy` entries preserve existing file-only review revisions for unchanged launch artwork. Changes to guide data or its rendered fingerprint return that guide to admin review.
+
+## Agent validation (#305)
+
+After inspecting a guide's rendered sheet and in-between frames against its references and
+written cue, record it:
+
+```sh
+node docs/guides/validate.mjs --checks "What was compared" <slug> [<slug> ...]
+node docs/guides/validate.mjs --status
+```
+
+`web/guides/validations.json` stores, per slug, the revision that was inspected (worked out
+exactly as `GuideReviews::guides()` does), the date, `by` (always the agent, ending in
+`(agent)`), the checks and the references. A guide whose current revision is recorded shows as
+**Agent validated** in the admin review and needs no action; it is not a Good decision. A
+flag, a reopen, or any change to the file or the drawing puts it back in Pending. See
+`docs/guide-revision-pipeline.md`.
