@@ -120,10 +120,10 @@
       ]
     },
     "band-row": {
-      "revision": "e7674bb97a63",
+      "revision": "a932e3c0bd15",
       "validated": "2026-12-08",
       "by": "Claude (agent)",
-      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "checks": "Re-inspected every pose after the waist-height column was framed in full: column now inside the frame, poses, contacts, cable path and captions unchanged; references re-checked; format, contact and loop checks pass.",
       "references": [
         "https://www.healthline.com/health/resistance-band-row-exercise",
         "https://torokhtiy.com/blogs/guides/resistance-band-rows"
@@ -1459,10 +1459,10 @@
       ]
     },
     "standing-cable-row": {
-      "revision": "88fe9369c844",
+      "revision": "2101b60f6006",
       "validated": "2026-12-08",
       "by": "Claude (agent)",
-      "checks": "Inspected every pose and midpoint frame (anatomy, contacts, equipment, range of motion, transitions); captions match the catalog cue; references checked; format, contact and loop checks pass.",
+      "checks": "Re-inspected every pose after the waist-height column was framed in full: column now inside the frame, poses, contacts, cable path and captions unchanged; references re-checked; format, contact and loop checks pass.",
       "references": [
         "https://www.exercise.com/exercises/one-arm-standing-cable-row/",
         "https://livestrong.com/article/13769118-standing-cable-row"

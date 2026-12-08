@@ -2670,7 +2670,8 @@ function checkLoopIn(guide, steps, measuring) {
       if (FRONT_CABLE_IDS.some((e) => (guide.equipment || []).includes(e))) {
         const a = cableHighAnchor(rig, guide);
         if ((guide.equipment || []).includes('cable-low-front-v1')) pts.push([S([a[0] + 14, 110, 8]), 1], [S([a[0] + 14, 0, 8]), 1]);
-        else if (!(guide.equipment || []).includes('band-floor-v1')) pts.push([S([a[0] + 14, 0, 8]), 1], [S([a[0] + 14, a[1] + 8, 8]), 1], [S([a[0], a[1] + 8, -8]), 1]);
+        // The column is drawn full height even when its pulley is at waist height (#321).
+        else if (!(guide.equipment || []).includes('band-floor-v1')) pts.push([S([a[0] + 14, 0, 8]), 1], [S([a[0] + 14, CABLE_HIGH.top + 8, 8]), 1], [S([a[0], CABLE_HIGH.top + 8, -8]), 1]);
       }
       if ((guide.equipment || []).includes('cable-low-v1')) pts.push([S([CABLE_LOW.x - 8, 0, -8]), 1], [S([CABLE_LOW.x - 8, CABLE_LOW.top, 8]), 1], [S([CABLE_LOW.x + 2, CABLE_LOW.top, 8]), 1]);
       if (guide.rig === 'seated-bench-v1' && (guide.equipment || []).includes('back-extension-v1')) {
