@@ -1,0 +1,103 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "oblique-crunch",
+  "title": "Oblique crunch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 18,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "down",
+      "label": "Drop knees",
+      "description": "Lie with your knees bent and dropped to one side, hands by your temples.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 14,
+        "near_hip": 55,
+        "far_hip": 55,
+        "near_knee": 105,
+        "far_knee": 105,
+        "near_ankle": 28,
+        "far_ankle": 28,
+        "roll": 50,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -69,
+        "near_hand_y": 14,
+        "far_hand_x": -69,
+        "far_hand_y": 14
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "up",
+      "label": "Curl up",
+      "description": "Curl your shoulders up toward your hips, pause, then lower slowly.",
+      "hold_ms": 600,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 14,
+        "near_hip": 55,
+        "far_hip": 55,
+        "near_knee": 105,
+        "far_knee": 105,
+        "near_ankle": 28,
+        "far_ankle": 28,
+        "roll": 50,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -61,
+        "near_hand_y": 41,
+        "far_hand_x": -61,
+        "far_hand_y": 41,
+        "crunch": 38,
+        "head": 12
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Knees bent and dropped together to one side with the hips turned; hands by the temples; shoulders curl up toward the hips and lower slowly.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.garagegymreviews.com/how-to-do-side-crunches",
+      "https://www.masterclass.com/articles/oblique-crunches-guide"
+    ],
+    "limitations": [
+      "The knees drop toward the viewer; count reps per side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

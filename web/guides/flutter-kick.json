@@ -1,0 +1,80 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "flutter-kick",
+  "title": "Flutter kick",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "equipment": [],
+  "timing": {
+    "move_ms": 400,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "a",
+      "label": "Kick",
+      "description": "With straight legs lifted a few inches and your lower back down, kick one leg up as the other goes down.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 24,
+        "far_hip": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "b",
+      "label": "Switch",
+      "description": "Switch in small, quick kicks.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 10,
+        "far_hip": 24
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Lies flat with the lower back pressed down; straight legs stay off the floor and alternate small up-and-down kicks.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.masterclass.com/articles/flutter-kicks-workout-guide",
+      "https://coachweb.com/abs-exercises/8505/flutter-kicks"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

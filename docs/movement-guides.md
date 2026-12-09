@@ -40,7 +40,7 @@ becomes available to guides. Claude does both (#305).
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 | `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises; glute kickback machine (#327) | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1`, `glute-kickback-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
-| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying on the floor, braced on a 45-degree bench (#346) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
+| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work (#346, #347) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -526,6 +526,10 @@ Guides are framed to fit their loop.
 | `near_ankle`, `far_ankle` | the foot from square to the shin; positive points the toes. A foot flat on the floor has ankle equal to the shin's lean | -40 to 90 |
 | `near_shoulder`, `far_shoulder` | the upper arm from the line of the trunk (0 along it toward the hips); 90 straight out in front of the chest, 180 past the head | -120 to 230 |
 | `near_elbow`, `far_elbow` | bend; the forearm folds forward | 0 to 160 |
+| `twist` | turns the shoulders and arms about the spine (#347); positive brings the far shoulder forward | -60 to 60 |
+| `roll` | turns the pelvis and free legs about the spine (#347): lying down, bent knees drop to one side, positive toward the viewer. Not with a pinned foot | -60 to 60 |
+| `near_leg_out`, `far_leg_out` | a free leg turned out from the midline (negative crosses it), about the front of the pelvis. Not with a pinned foot | -40 to 70 |
+| `near_arm_out`, `far_arm_out` | an arm turned out from the midline about the front of the chest | -40 to 180 |
 | `x`, `y` | where the anchor sits | |
 
 - `anchor`: `hip`, `seat`, `shoulders`, `hands`, `elbows`, `knees`, `ankles`, or one side's
@@ -538,14 +542,24 @@ Guides are framed to fit their loop.
 - Props: `step-box-v1` (40 deep, 24 high, from x = `place`), `flat-bench-v1` (120 long, top 44,
   centred on `place`) and `hyperextension-v1` (a 45-degree back extension: ankles under the
   roller at (0, 30), the pad in front of the upper thighs; the checks hold the thighs on it).
-  `"place": { "flat-bench-v1": 150 }` moves a prop along x.
+  `"place": { "flat-bench-v1": 150 }` moves a prop along x. `decline-bench-v1` (#347) is the
+  decline bench of `supine-barbell-v1`: hips at (0, 66), the pad running down to the left at
+  18 degrees (trunk -108 lies on it), ankles under the rollers at (40, 50).
+  `stability-ball-v1` is a ball of radius 30 on the floor at x = `place`; with
+  `"ball": "feet"` and a pinned near foot it rolls with the foot's target (centre at
+  `near_foot_x`), and the foot rides it instead of stepping.
+- Hands by the temples: pin the hands and set their targets just beside the head (about 30%
+  of the way from the head toward the shoulders) in every pose, with the arms posed out
+  wide (`near_shoulder` 40, `near_arm_out` 130) so the elbows bend out to the sides.
 - `arrow_at` (`hip`, `shoulderC`, `nearHand`, `nearKnee` and so on) and `arrow_dx` move the arrow.
 - The checks report any heel, toe, knee, hand, elbow, the head, hips or shoulders going into
   the floor.
 
 Samples: `standing-bodyweight-calf-raise`, `single-leg-calf-raise` (step), `glute-bridge`,
 `single-leg-glute-bridge`, `feet-elevated-glute-bridge` (bench), `single-leg-rdl`,
-`pistol-squat`, `kneeling-squat`, `back-extension`.
+`pistol-squat`, `kneeling-squat`, `back-extension`; core (#347): `crunch`, `dead-bug`,
+`oblique-crunch` (roll), `russian-twist` and `bicycle-crunch` (twist), `scissor-crossover-kick`
+(leg out), `decline-oblique-crunch` (decline bench), `stability-ball-pike` (ball).
 
 Bodyweight on the other rigs (#346): `grounded-side-v1` takes no equipment for squats and
 split-stance lunges (`bodyweight-squat`, `reverse-lunge`, `bodyweight-step-up`);

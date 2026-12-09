@@ -1,0 +1,130 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "scissor-crossover-kick",
+  "title": "Scissor crossover kick",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "equipment": [],
+  "timing": {
+    "move_ms": 600,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "a",
+      "label": "Cross",
+      "description": "With legs raised a few inches, cross one leg over the other.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 18,
+        "far_hip": 14,
+        "near_leg_out": -12,
+        "far_leg_out": -12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "open",
+      "label": "Open",
+      "description": "Open your legs wide.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 16,
+        "far_hip": 16,
+        "near_leg_out": 28,
+        "far_leg_out": 28
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "b",
+      "label": "Cross",
+      "description": "Cross them the other way.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 14,
+        "far_hip": 18,
+        "near_leg_out": -12,
+        "far_leg_out": -12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "open2",
+      "label": "Open",
+      "description": "Open wide again, keeping your lower back down.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hip": 16,
+        "far_hip": 16,
+        "near_leg_out": 28,
+        "far_leg_out": 28
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Lies flat with the lower back down; straight legs a few inches up cross, open wide and cross the other way.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/scissor-crossover-kick",
+      "https://www.tomsguide.com/how-to/scissor-kicks-how-to-do-them-and-the-benefits-for-building-core-strength"
+    ],
+    "limitations": [
+      "Seen from the side, opening and crossing show as the legs moving toward and away from the viewer."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

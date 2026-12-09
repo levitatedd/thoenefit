@@ -687,6 +687,32 @@ console.log('Format checks catch mistakes');
   const s0 = pose3d(front, side.poses[0].joints, side);
   const s2 = pose3d(front, side.poses[2].joints, side);
   check('side lunge: the hips shift over the stepping foot and lower, both feet planted', Math.abs(s2.P.hip[0] - s2.P.nearAnkle[0]) < 6 && s2.P.hip[1] < s0.P.hip[1] - 15 && s2.contacts.every((c) => dist3(c.at, c.target) < 0.05));
+
+  // Floor core (#347).
+  const crunch = load('crunch');
+  const k0 = at(crunch, crunch.poses[0].joints);
+  const k1 = at(crunch, crunch.poses[1].joints);
+  check('crunch: the shoulders curl up while the hips and feet stay down and the hands stay by the head', k1.P.shoulderC[1] > k0.P.shoulderC[1] + 12 && Math.abs(k1.P.hip[1] - k0.P.hip[1]) < 0.05 && touch(k0) && touch(k1) && dist3(k1.P.nearHand, k1.P.head) < 20);
+  const bug = load('dead-bug');
+  const d1 = at(bug, bug.poses[1].joints);
+  check('dead bug: the near arm reaches overhead while the opposite (far) leg straightens', d1.P.nearHand[0] < d1.P.head[0] && d1.P.farAnkle[0] > d1.P.farKnee[0] + 30 && d1.P.nearKnee[1] > d1.P.hip[1] + 30);
+  const obl = load('oblique-crunch');
+  const o0 = at(obl, obl.poses[0].joints);
+  const o0flat = at(obl, { ...obl.poses[0].joints, roll: 0 });
+  check('oblique crunch: roll drops the bent knees toward the viewer', o0.P.nearKnee[2] > o0flat.P.nearKnee[2] + 20 && o0.P.nearKnee[1] < o0flat.P.nearKnee[1] - 10);
+  const tw = load('russian-twist');
+  const ta = at(tw, tw.poses[0].joints);
+  const tb = at(tw, tw.poses[2].joints);
+  check('russian twist: the hands swing side to side while the seat and heels stay put', ta.P.nearHand[2] * tb.P.nearHand[2] < 0 && touch(ta) && touch(tb) && dist3(ta.P.hip, tb.P.hip) < 0.05);
+  const pike = load('stability-ball-pike');
+  const p0 = pike.poses[0].joints;
+  const p1 = pike.poses[1].joints;
+  const pm = between(rig, p0, p1, 0.5);
+  const pr = at(pike, pm);
+  check('ball pike: the hips rise as the ball rolls toward the hands, the feet riding it without a step', at(pike, p1).P.hip[1] > at(pike, p0).P.hip[1] + 30 && p1.near_foot_x > p0.near_foot_x + 30 && touch(pr) && Math.abs(pr.P.nearAnkle[1] - p0.near_foot_y) < 0.5);
+  check('roll and leg out are refused with a pinned foot; ball needs the ball and a pinned near foot', problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, roll: 20 } })) }, { slugs }).some((e) => /roll/.test(e))
+    && problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, near_leg_out: 20 } })) }, { slugs }).some((e) => /leg_out/.test(e))
+    && problems({ ...bridge, ball: 'feet' }, { slugs }).some((e) => /ball/.test(e)));
 }
 
 {
