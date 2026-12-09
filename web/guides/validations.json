@@ -627,6 +627,16 @@
         "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/"
       ]
     },
+    "childs-pose": {
+      "revision": "511d8b6235db",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/childs-pose",
+        "https://health.clevelandclinic.org/childs-pose"
+      ]
+    },
     "chin-up": {
       "revision": "b223867ee806",
       "validated": "2026-12-09",
@@ -666,6 +676,16 @@
         "https://www.puregym.com/exercises/back/lat-exercises/close-grip-lat-pulldown/"
       ]
     },
+    "cobra-stretch": {
+      "revision": "f084fb08e285",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/exerciselibrary/16/cobra/",
+        "https://www.webmd.com/fitness-exercise/how-to-do-cobra-pose"
+      ]
+    },
     "concentration-curl": {
       "revision": "bfc685bc1880",
       "validated": "2026-12-08",
@@ -682,6 +702,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://totality360.com.au/exercises/cross-body-hammer-curl.html"
+      ]
+    },
+    "cross-body-shoulder-stretch": {
+      "revision": "e8f810215d99",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.onepeloton.com/blog/shoulder-stretches",
+        "https://fitbod.me/exercises/cross-body-arm-stretch"
       ]
     },
     "crunch": {
@@ -751,6 +781,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/56/diamond-push-up/",
         "https://www.masterclass.com/articles/diamond-push-up-guide"
+      ]
+    },
+    "doorway-chest-stretch": {
+      "revision": "0f5b3b85b7b4",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.ummhealth.org/health-library/doorway-pectoral-stretch-flexibility",
+        "https://www.strengthlog.com/chest-stretches/"
       ]
     },
     "dumbbell-bench-press": {
@@ -1375,6 +1415,16 @@
         "https://www.acefitness.org/continuing-education/certified/january-2025/8788/the-ace-do-it-better-series-the-two-handed-kettlebell-swing/"
       ]
     },
+    "kneeling-hip-flexor-stretch": {
+      "revision": "665590eb20bc",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthlinkbc.ca/healthwise/hip-flexor-stretch-kneeling",
+        "https://www.hingehealth.com/resources/articles/kneeling-hip-flexor-stretch/"
+      ]
+    },
     "kneeling-squat": {
       "revision": "a795587d28a1",
       "validated": "2026-12-09",
@@ -1680,6 +1730,16 @@
         "https://www.strengthlog.com/overhead-press/"
       ]
     },
+    "overhead-triceps-stretch": {
+      "revision": "927be0fb617b",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/",
+        "https://www.healthline.com/health/exercise-fitness/tricep-stretches"
+      ]
+    },
     "palms-down-dumbbell-wrist-curl": {
       "revision": "906c5f0420dd",
       "validated": "2026-12-08",
@@ -1969,6 +2029,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+      ]
+    },
+    "seated-hamstring-stretch": {
+      "revision": "03e00d67802f",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://exrx.net/Stretches/Hamstrings/SeatedSingleLeg",
+        "https://www.hingehealth.com/gb/en/resources/articles/seated-hamstring-stretch/"
       ]
     },
     "seated-leg-pull-in": {
@@ -2319,6 +2389,16 @@
         "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
       ]
     },
+    "standing-quad-stretch": {
+      "revision": "c6e0c62b304a",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://exrx.net/Stretches/Quadriceps/Standing",
+        "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.quad-stretch-standing.acl0236"
+      ]
+    },
     "stiff-legged-good-morning": {
       "revision": "5049cc60a07a",
       "validated": "2026-12-08",
@@ -2385,6 +2465,26 @@
       "references": [
         "https://www.exercise.com/exercises/walking-knee-hug/",
         "https://www.yourhousefitness.com/blog/knee-to-chest-stretch-walking-knee-hugs"
+      ]
+    },
+    "wall-biceps-stretch": {
+      "revision": "2f8fbd4c88a5",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.hingehealth.com/resources/articles/bicep-stretch/",
+        "https://us.physitrack.com/home-exercise-video/bicep-stretch-against-wall"
+      ]
+    },
+    "wall-calf-stretch": {
+      "revision": "8afa41db3a37",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.acl0360",
+        "https://eat-move-save.extension.illinois.edu/move/exercise/wall-calf-stretch"
       ]
     },
     "wide-grip-barbell-curl": {

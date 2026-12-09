@@ -104,7 +104,7 @@ for (const g of [...samples, ...shipped]) {
   const errs = problems(g, { slugs });
   check('passes the format checks, including contacts and fit', errs.length === 0, errs.join('; '));
   const c = checkLoop(g);
-  check(`contacts hold at every pose and between them (${c.frames} frames, worst ${c.contact.toExponential(1)})`, c.frames >= 20 && c.contact < 0.05);
+  check(`contacts hold at every pose and between them (${c.frames} frames, worst ${c.contact.toExponential(1)})`, c.frames >= (g.play === 'hold' ? 11 : 20) && c.contact < 0.05);
   check('the weights stay with the hands that hold them', c.handGap < 1e-9, String(c.handGap));
   check('the figure and equipment stay inside the picture', c.outside === 0, `${c.outside} at ${c.where2}`);
   // Limbs keep their length in 3D at every frame.
@@ -762,6 +762,31 @@ console.log('Format checks catch mistakes');
   check('roll and leg out are refused with a pinned foot; ball needs the ball and a pinned near foot', problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, roll: 20 } })) }, { slugs }).some((e) => /roll/.test(e))
     && problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, near_leg_out: 20 } })) }, { slugs }).some((e) => /leg_out/.test(e))
     && problems({ ...bridge, ball: 'feet' }, { slugs }).some((e) => /ball/.test(e)));
+  // Held stretches (#348).
+  const pz = (slug, k) => { const g = load(slug); return pose3d(RIGS3D[g.rig], g.poses[k].joints, g); };
+  const held = ['doorway-chest-stretch', 'cross-body-shoulder-stretch', 'overhead-triceps-stretch', 'wall-biceps-stretch', 'childs-pose', 'standing-quad-stretch', 'kneeling-hip-flexor-stretch', 'seated-hamstring-stretch', 'wall-calf-stretch', 'cobra-stretch'];
+  check('stretches open on their held pose: every #348 guide plays into a hold of at least 3 seconds', held.every((slug) => { const g = load(slug); return g.play === 'hold' && g.poses.length >= 2 && g.poses[g.poses.length - 1].hold_ms >= 3000; }));
+  const hc = load('childs-pose');
+  check('a held stretch skips the way back: the loop check stops at the held pose', checkLoop(hc).frames === (hc.poses.length - 1) * 10 + 1 && checkLoop({ ...hc, play: undefined }).frames === hc.poses.length * 10);
+  const xb = pz('cross-body-shoulder-stretch', 1);
+  check('cross-body: the straight arm crosses the chest past the other shoulder, and the other forearm holds it in front', xb.P.nearHand[0] > xb.P.farShoulder[0] + 20 && Math.abs(xb.P.nearHand[1] - xb.P.nearShoulder[1]) < 10
+    && (xb.P.farElbow[2] + xb.P.farHand[2]) / 2 > (xb.P.nearElbow[2] + xb.P.nearHand[2]) / 2);
+  const ot = pz('overhead-triceps-stretch', 1);
+  check('overhead triceps: the bent arm\'s hand drops behind the head and the other hand holds its elbow', ot.P.nearElbow[1] > ot.P.shoulderC[1] + 30 && ot.P.nearHand[2] < -10 && dist3(ot.P.farHand, ot.P.nearElbow) < 6);
+  const [wc0, wc1] = [0, 1].map((k) => pz('wall-calf-stretch', k));
+  check('wall calf: hands on the wall, back heel down and back knee straight while the front knee bends', [wc0, wc1].every(touch) && wc1.P.nearHand[0] === load('wall-calf-stretch').place['wall-v1']
+    && dist3(wc1.P.farKnee, wc1.P.farAnkle) + dist3(wc1.P.farHip || wc1.P.hip, wc1.P.farKnee) - dist3(wc1.P.farHip || wc1.P.hip, wc1.P.farAnkle) < 2
+    && wc1.P.nearKnee[0] > wc0.P.nearKnee[0] + 5);
+  const [dc0, dc1] = [0, 1].map((k) => pz('doorway-chest-stretch', k));
+  check('doorway chest: the palm stays on the far door jamb while the body steps through', Math.abs(dc0.P.farHand[0] - dc1.P.farHand[0]) < 1.5 && Math.abs(dc0.P.farHand[1] - dc1.P.farHand[1]) < 1.5 && dc0.P.farHand[2] < -73 + 3 && dc1.P.shoulderC[0] > dc0.P.shoulderC[0] + 12);
+  const [wb0, wb1] = [0, 1].map((k) => pz('wall-biceps-stretch', k));
+  check('wall biceps: the palm stays on the side wall while the chest turns away', Math.abs(wb0.P.farHand[0] - wb1.P.farHand[0]) < 1 && Math.abs(wb0.P.farHand[2] - wb1.P.farHand[2]) < 10 && load('wall-biceps-stretch').poses[1].joints.twist >= 40);
+  const sq = pz('standing-quad-stretch', 1);
+  check('standing quad: the hand holds the ankle with the heel up by the glute, the other hand on the wall', touch(sq) && dist3(sq.P.nearHand, sq.P.nearAnkle) < 8 && sq.P.nearAnkle[1] > sq.P.hip[1] - 10);
+  check('play and wall are checked: only "hold", and only "door" or "side" with wall-v1', problems({ ...hc, play: 'loop' }, { slugs }).some((e) => /play/.test(e))
+    && problems({ ...hc, play: 'hold', poses: hc.poses.slice(0, 1) }, { slugs }).some((e) => /play/.test(e))
+    && problems({ ...load('wall-calf-stretch'), wall: 'floor' }, { slugs }).some((e) => /wall/.test(e))
+    && problems({ ...hc, wall: 'door' }, { slugs }).some((e) => /wall/.test(e)));
 }
 
 {

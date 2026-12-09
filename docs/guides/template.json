@@ -2,7 +2,7 @@
   "format": "thoenefit-movement-guide",
   "version": 1,
   "_help": {
-    "note": "Delete this _help block before saving. Pick one rig; camera and equipment must be from that rig. Joints are degrees, [min, max]. Full meanings in docs/movement-guides.md. Start from the rig's sample file.",
+    "note": "Delete this _help block before saving. Pick one rig; camera and equipment must be from that rig. Joints are degrees, [min, max]. Full meanings in docs/movement-guides.md. Start from the rig's sample file. A held stretch sets \"play\": \"hold\" (#348): the player opens on the last pose and plays into it once.",
     "rigs": {
       "standing-side-v1": {
         "use": "Standing, arms only (the curl pilot). Camera is free text.",
@@ -523,6 +523,10 @@
             0,
             1
           ],
+          "near_sweep": [
+            -60,
+            120
+          ],
           "far_flex": [
             -40,
             180
@@ -542,6 +546,10 @@
           "far_palm": [
             0,
             1
+          ],
+          "far_sweep": [
+            -60,
+            120
           ],
           "bend": [
             -40,
@@ -591,7 +599,7 @@
           "far_elbow": 0,
           "far_palm": 0
         },
-        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load. \"stance\": \"wide\" (#324): width spreads the feet, turnout turns the toes out, drop lowers the hips (knee is not used). dumbbell-goblet-v1: one dumbbell hanging from both hands. cable-side-v1 (#323): one handle in the near hand from a high pulley on the far side, the cable crossing in front. Torso twists (#327): bend leans the torso sideways and twist turns it, positive toward the far side. stance side-step walks the feet with near_foot and far_foot (a foot lifts while it moves) and takes band (knees or ankles) with band-loop-v1. cable-column-v1 takes pulley {side near/far/behind/front, height, across (behind only)} and handle single/both/bar. hip-machine-v1 is seated with pads outside or inside and spread opening the thighs; it suits camera front.",
+        "use": "Standing, facing the camera, for arms that move out to the side or rotate: lateral raises, upright rows, rotations, cross-body curls. Per arm: flex, abduct, rotate, elbow, palm (0 neutral, 1 across). One load. \"stance\": \"wide\" (#324): width spreads the feet, turnout turns the toes out, drop lowers the hips (knee is not used). dumbbell-goblet-v1: one dumbbell hanging from both hands. cable-side-v1 (#323): one handle in the near hand from a high pulley on the far side, the cable crossing in front. Torso twists (#327): bend leans the torso sideways and twist turns it, positive toward the far side. stance side-step walks the feet with near_foot and far_foot (a foot lifts while it moves) and takes band (knees or ankles) with band-loop-v1. cable-column-v1 takes pulley {side near/far/behind/front, height, across (behind only)} and handle single/both/bar. hip-machine-v1 is seated with pads outside or inside and spread opening the thighs; it suits camera front. near_sweep and far_sweep (#348) turn the whole arm about the spine, positive across the chest.",
         "samples": [
           "docs/guides/samples/dumbbell-lateral-raise.json",
           "docs/guides/samples/lateral-to-front-raise.json",
@@ -712,7 +720,7 @@
         ]
       },
       "body-side-v1": {
-        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot).",
+        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot). wall-v1 (#348): a wall with its face at x = place; \"wall\": \"side\" puts it beside the body on the far side, \"wall\": \"door\" draws the far side of a door frame.",
         "sample": "web/guides/glute-bridge.json",
         "camera": "side",
         "equipment": [
@@ -724,7 +732,8 @@
           "dip-bars-v1",
           "pullup-bar-v1",
           "rack-bar-v1",
-          "captains-chair-v1"
+          "captains-chair-v1",
+          "wall-v1"
         ],
         "joints": {
           "trunk": [

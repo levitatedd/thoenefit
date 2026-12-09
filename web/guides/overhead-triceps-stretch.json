@@ -1,0 +1,67 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "overhead-triceps-stretch",
+  "title": "Overhead triceps stretch",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "play": "hold",
+  "equipment": [],
+  "timing": {
+    "move_ms": 1500,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with your arms relaxed.",
+      "hold_ms": 600,
+      "joints": {
+        "near_elbow": 6,
+        "far_elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "reach",
+      "label": "Reach back",
+      "description": "Reach one arm overhead, bend the elbow so the hand rests behind your upper back, and guide the elbow back gently with the other hand.",
+      "hold_ms": 3000,
+      "joints": {
+        "near_flex": 175,
+        "near_abduct": 15,
+        "near_sweep": 30,
+        "near_elbow": 140,
+        "near_rotate": -60,
+        "far_flex": 155,
+        "far_abduct": -10,
+        "far_sweep": -20,
+        "far_elbow": 105,
+        "far_rotate": -40
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall; one arm goes overhead with the elbow bent so the hand drops behind the upper back, and the other hand holds that elbow.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected both poses and the move into the hold for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/",
+      "https://www.healthline.com/health/exercise-fitness/tricep-stretches"
+    ],
+    "limitations": [
+      "Shows one side; switch sides."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
