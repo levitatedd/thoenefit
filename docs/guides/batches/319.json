@@ -17,7 +17,5 @@
     "ez-bar-pjr-pullover",
     "bird-dog-row"
   ],
-  "blocked": {
-    "bird-dog-row": "Needs floor support for the free hand and knee with the opposite leg extended."
-  }
+  "blocked": {}
 }

@@ -720,7 +720,7 @@
         ]
       },
       "body-side-v1": {
-        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot). wall-v1 (#348): a wall with its face at x = place; \"wall\": \"side\" puts it beside the body on the far side, \"wall\": \"door\" draws the far side of a door frame. Cardio machines (#350): stationary-bike-v1, elliptical-v1, treadmill-v1, stair-climber-v1 and rower-v1; cranks, pedals and the rowing handle are drawn to the pinned foot and hand targets.",
+        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot). wall-v1 (#348): a wall with its face at x = place; \"wall\": \"side\" puts it beside the body on the far side, \"wall\": \"door\" draws the far side of a door frame. Cardio machines (#350): stationary-bike-v1, elliptical-v1, treadmill-v1, stair-climber-v1 and rower-v1; cranks, pedals and the rowing handle are drawn to the pinned foot and hand targets. Turned views (#305): camera \"front-three-quarter\", \"front\" or \"above\" draws the figure in depth order; lie turns the whole body about the trunk line (90 puts a face-down body on its side, chest to the camera) and z moves it in depth. grip hand pins hold the hand at *_hand_z, and \"feet_depth\": true holds pinned feet at *_foot_z; *_hand_pin below 1 lets a pinned hand leave its spot. *_leg_turn and *_arm_turn turn the shin or forearm about the thigh or upper arm, *_leg_open lets a bent knee fall out. Loads: dumbbell-v1 in the near hand, kettlebell-v1 passed from the near hand to the far one by bell, medicine-ball-v1 at ball_x, ball_z.",
         "sample": "web/guides/glute-bridge.json",
         "camera": "side",
         "equipment": [
@@ -738,7 +738,10 @@
           "elliptical-v1",
           "treadmill-v1",
           "stair-climber-v1",
-          "rower-v1"
+          "rower-v1",
+          "dumbbell-v1",
+          "kettlebell-v1",
+          "medicine-ball-v1"
         ],
         "joints": {
           "trunk": [
@@ -768,6 +771,74 @@
           "y": [
             -20,
             260
+          ],
+          "lie": [
+            -180,
+            180
+          ],
+          "z": [
+            -120,
+            120
+          ],
+          "near_leg_turn": [
+            -90,
+            90
+          ],
+          "far_leg_turn": [
+            -90,
+            90
+          ],
+          "bell": [
+            0,
+            1
+          ],
+          "near_hand_z": [
+            -120,
+            120
+          ],
+          "far_hand_z": [
+            -120,
+            120
+          ],
+          "ball_x": [
+            -200,
+            200
+          ],
+          "ball_z": [
+            -120,
+            120
+          ],
+          "near_hand_pin": [
+            0,
+            1
+          ],
+          "far_hand_pin": [
+            0,
+            1
+          ],
+          "near_foot_z": [
+            -120,
+            120
+          ],
+          "far_foot_z": [
+            -120,
+            120
+          ],
+          "near_arm_turn": [
+            -120,
+            120
+          ],
+          "far_arm_turn": [
+            -120,
+            120
+          ],
+          "near_leg_open": [
+            -30,
+            90
+          ],
+          "far_leg_open": [
+            -30,
+            90
           ],
           "near_leg_out": [
             -40,

@@ -11,7 +11,5 @@
     "archer-pull-up",
     "hanging-knee-raise"
   ],
-  "blocked": {
-    "archer-pull-up": "The body shifts sideways along the bar toward one hand while the other arm straightens out to the side; from the side view the shift and the straight arm point at the camera, and the body rig has no front three-quarter camera yet."
-  }
+  "blocked": {}
 }
