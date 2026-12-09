@@ -1,0 +1,98 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-upright-row",
+  "title": "Cable upright row",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "pulley": {
+    "side": "front",
+    "height": 14
+  },
+  "handle": "bar",
+  "equipment": [
+    "cable-column-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hang",
+      "label": "Hang",
+      "description": "Stand facing a low pulley holding a straight bar at your thighs, hands about shoulder-width apart.",
+      "joints": {
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "description": "Pull the bar up close to your body, leading with your elbows.",
+      "joints": {
+        "far_abduct": 36,
+        "far_elbow": 75,
+        "far_flex": 15,
+        "far_rotate": -35,
+        "near_abduct": 36,
+        "near_elbow": 75,
+        "near_flex": 15,
+        "near_rotate": -35
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stop at mid-chest with your elbows higher than your hands.",
+      "joints": {
+        "near_abduct": 72,
+        "far_abduct": 72,
+        "near_flex": 30,
+        "far_flex": 30,
+        "near_elbow": 146,
+        "far_elbow": 146,
+        "near_rotate": -70,
+        "far_rotate": -70
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower the bar with control to your thighs.",
+      "joints": {
+        "far_abduct": 36,
+        "far_elbow": 75,
+        "far_flex": 15,
+        "far_rotate": -35,
+        "near_abduct": 36,
+        "near_elbow": 75,
+        "near_flex": 15,
+        "near_rotate": -35
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared standing at a low pulley with a straight bar, the shoulder-width grip, the elbows leading higher than the hands and the finish at mid-chest with the catalog cue and references.",
+      "Checked the cable runs from the low pulley to the middle of the bar and the bar stays level and close to the body."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/cable-upright-row.html",
+      "https://www.puregym.com/exercises/arms-and-shoulders/upright-rows/cable-upright-row/"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

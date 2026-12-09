@@ -176,6 +176,20 @@
     "leg-press-calf-raise": "leg-press-calf-raise.json",
     "seated-calf-raise": "seated-calf-raise.json",
     "seated-dumbbell-calf-raise": "seated-dumbbell-calf-raise.json",
-    "seated-single-leg-calf-raise": "seated-single-leg-calf-raise.json"
+    "seated-single-leg-calf-raise": "seated-single-leg-calf-raise.json",
+    "cable-external-rotation": "cable-external-rotation.json",
+    "cable-internal-rotation": "cable-internal-rotation.json",
+    "cable-internal-rotation-at-90": "cable-internal-rotation-at-90.json",
+    "dumbbell-side-bend": "dumbbell-side-bend.json",
+    "cable-standing-twist": "cable-standing-twist.json",
+    "cable-wood-chop": "cable-wood-chop.json",
+    "cable-upright-row": "cable-upright-row.json",
+    "hip-abductor-machine": "hip-abductor-machine.json",
+    "hip-adductor-machine": "hip-adductor-machine.json",
+    "mini-band-lateral-walk": "mini-band-lateral-walk.json",
+    "band-side-step": "band-side-step.json",
+    "glute-kickback-machine": "glute-kickback-machine.json",
+    "cable-crunch": "cable-crunch.json",
+    "ab-crunch-machine": "ab-crunch-machine.json"
   }
 }

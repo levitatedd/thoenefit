@@ -1,0 +1,90 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-crunch",
+  "title": "Cable crunch",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "kneel",
+  "equipment": [
+    "cable-high-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Kneel below a high pulley holding the rope beside your head, hips over your knees.",
+      "joints": {
+        "hipx": 2,
+        "torso": 12,
+        "crunch": 0,
+        "shoulder": 100,
+        "elbow": 165
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "curl",
+      "label": "Curl",
+      "description": "Curl your ribs toward your hips, rounding your back, while your hips stay over your knees.",
+      "joints": {
+        "hipx": 2,
+        "torso": 18,
+        "crunch": 24,
+        "shoulder": 100,
+        "elbow": 165
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Finish with your elbows toward your thighs and your back rounded, without sitting back onto your heels.",
+      "joints": {
+        "hipx": 2,
+        "torso": 24,
+        "crunch": 48,
+        "shoulder": 100,
+        "elbow": 165
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Uncurl slowly back to the start, keeping the rope beside your head.",
+      "joints": {
+        "hipx": 2,
+        "torso": 18,
+        "crunch": 24,
+        "shoulder": 100,
+        "elbow": 165
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared kneeling below a high pulley, the rope held beside the head, the curl of the ribs toward the hips with the back rounding and the hips kept over the knees with the catalog cue and references.",
+      "Checked the knees stay on the floor, the hands stay by the head through the curl, and the rope follows the hands from the pulley."
+    ],
+    "references": [
+      "https://bodybuilding.com/exercises/cable-crunch",
+      "https://repfitness.com/blogs/training/cable-crunches"
+    ],
+    "limitations": [
+      "Spinal flexion is drawn as the chest turning past the pelvis in two segments; a real spine rounds more smoothly."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "glute-kickback-machine",
+  "title": "Glute kickback machine",
+  "rig": "legs-side-v1",
+  "camera": "side",
+  "equipment": [
+    "glute-kickback-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Brace on the pads with your standing foot on the platform and the other foot on the plate, knee under your hip.",
+      "joints": {
+        "hip": -28,
+        "knee": 80
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "push",
+      "label": "Push",
+      "description": "Push the plate back and up by squeezing your glute, keeping your back flat.",
+      "joints": {
+        "hip": 0,
+        "knee": 80
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stop when your thigh is in line with your torso, without arching your lower back.",
+      "joints": {
+        "hip": 38,
+        "knee": 80
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Let the plate come forward slowly to the start. Count reps, then switch legs.",
+      "joints": {
+        "hip": 0,
+        "knee": 80
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the braced forward lean on the chest pad and forearm rest, the standing leg on the platform, the working foot on the plate and the back-and-up push to the line of the torso with the catalog cue and references.",
+      "Checked the torso and standing leg stay still, the knee angle stays constant, and the foot plate keeps its distance from the hip pivot through the push."
+    ],
+    "references": [
+      "https://www.strengthlog.com/machine-glute-kickbacks/",
+      "https://www.exercise.com/exercises/machine-glute-kickback/"
+    ],
+    "limitations": [
+      "Kickback machines vary: some have the plate on a lever as shown, others a cable or a pad behind the knee."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
