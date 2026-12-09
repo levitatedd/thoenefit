@@ -1,0 +1,93 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "push-up",
+  "title": "Push-up",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_toe",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Plank",
+      "description": "Hold a straight plank, hands under your shoulders.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 69,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 66,
+        "far_shoulder": 66,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -11,
+        "near_hand_y": 4,
+        "far_hand_x": -11,
+        "far_hand_y": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Bend your elbows to lower your chest toward the floor, body in one line.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 84,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 10,
+        "far_shoulder": 10,
+        "near_elbow": 95,
+        "far_elbow": 95,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -11,
+        "near_hand_y": 4,
+        "far_hand_x": -11,
+        "far_hand_y": 4
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands under the shoulders and toes on the floor; the body stays in one straight line from head to heels; the chest lowers toward the floor and presses back up.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/220/push-up/",
+      "https://www.masterclass.com/articles/plank-push-up-guide"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

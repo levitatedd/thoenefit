@@ -1,0 +1,21 @@
+{
+  "batch": "#345",
+  "slugs": [
+    "chest-dip",
+    "push-up",
+    "feet-elevated-push-up",
+    "pike-push-up",
+    "bench-dip",
+    "diamond-push-up",
+    "triceps-push-up",
+    "plank-surrender",
+    "prone-pulldown",
+    "alternating-medicine-ball-push-up",
+    "rotation-push-up"
+  ],
+  "blocked": {
+    "prone-pulldown": "The arms sweep in a horizontal plane from overhead down to the ribs; from the side the sweep reads as arms flapping toward and away from the camera, and the body rig has no front three-quarter camera yet.",
+    "alternating-medicine-ball-push-up": "The ball rolls sideways from one hand to the other; the side view cannot show the transfer, and there is no medicine-ball prop or front camera for the whole body yet.",
+    "rotation-push-up": "Turns the whole body about 90 degrees into a side plank; the body rig rolls the legs and twists the shoulders by at most 60 degrees and has no front three-quarter camera."
+  }
+}

@@ -710,6 +710,19 @@ console.log('Format checks catch mistakes');
   const pm = between(rig, p0, p1, 0.5);
   const pr = at(pike, pm);
   check('ball pike: the hips rise as the ball rolls toward the hands, the feet riding it without a step', at(pike, p1).P.hip[1] > at(pike, p0).P.hip[1] + 30 && p1.near_foot_x > p0.near_foot_x + 30 && touch(pr) && Math.abs(pr.P.nearAnkle[1] - p0.near_foot_y) < 0.5);
+  // Push-ups and dips (#345).
+  const pu = load('push-up');
+  const u0 = at(pu, pu.poses[0].joints);
+  const u1 = at(pu, pu.poses[1].joints);
+  const line = (r) => { const a = Math.atan2(r.P.hip[1] - r.P.nearAnkle[1], r.P.hip[0] - r.P.nearAnkle[0]); const b = Math.atan2(r.P.shoulderC[1] - r.P.hip[1], r.P.shoulderC[0] - r.P.hip[0]); return Math.abs(a - b) < 0.12; };
+  check('push-up: toes and hands stay put, the body stays in one line and the chest lowers', touch(u0) && touch(u1) && line(u0) && line(u1) && u1.P.shoulderC[1] < u0.P.shoulderC[1] - 30 && dist3(u0.P.nearToe, u1.P.nearToe) < 0.05);
+  const dip = load('chest-dip');
+  const c0d = at(dip, dip.poses[0].joints);
+  const c1d = at(dip, dip.poses[1].joints);
+  check('chest dip: hands stay on the bars while the shoulders lower to elbow height with a forward lean', touch(c0d) && touch(c1d) && Math.abs(c1d.P.shoulderC[1] - c1d.P.nearElbow[1]) < 6 && c1d.P.shoulderC[0] > c1d.P.hip[0] + 15 && Math.abs(c0d.P.nearHand[1] - 108) < 0.05);
+  const bd = load('bench-dip');
+  const bd1 = at(bd, bd.poses[1].joints);
+  check('bench dip: at the bottom the hips are below the bench top and in front of its edge, heels down', touch(bd1) && bd1.P.hip[1] < 44 && bd1.P.hip[0] > -20);
   check('roll and leg out are refused with a pinned foot; ball needs the ball and a pinned near foot', problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, roll: 20 } })) }, { slugs }).some((e) => /roll/.test(e))
     && problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, near_leg_out: 20 } })) }, { slugs }).some((e) => /leg_out/.test(e))
     && problems({ ...bridge, ball: 'feet' }, { slugs }).some((e) => /ball/.test(e)));
