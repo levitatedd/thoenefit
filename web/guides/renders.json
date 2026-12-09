@@ -241,6 +241,14 @@
     "bench-dip": "d3b7f46c29d416bddfb7053921b93229ebb5927f18e4e913c05d4ebe56e59c9d",
     "diamond-push-up": "19c834d1a3a87d4814b78a3e7bf0b0568fe95f64771ff4164f2ef1386c94eb3e",
     "triceps-push-up": "a57dd831fc5863537ef8918381abf7608d209d48d9a7cad917a5199b6b95e45b",
-    "plank-surrender": "fa83caed6fe7f22c415554e6f6f4ebffaef000760965f9c4fe5b0281d47804a5"
+    "plank-surrender": "fa83caed6fe7f22c415554e6f6f4ebffaef000760965f9c4fe5b0281d47804a5",
+    "pull-up": "754ace6a9e3f2f09378d85771cc4a3eac55c90e31ec329183db31b5ceef7323e",
+    "chin-up": "754ace6a9e3f2f09378d85771cc4a3eac55c90e31ec329183db31b5ceef7323e",
+    "inverted-row": "3352724366d8ecb529d349c370fd6c2404d4e4b2c9e0bb5f84c9c73aaa78ba63",
+    "hanging-leg-raise": "bfc1d5cd1b65c27ba4ea88e7eeec90eb8765a06e3affcbd232b0ef553ba43c2a",
+    "neutral-grip-pull-up": "754ace6a9e3f2f09378d85771cc4a3eac55c90e31ec329183db31b5ceef7323e",
+    "captain-s-chair-knee-raise": "17971a1d2fe371d46e9174fdabdd5eb288f96fd15a1aef1b172cfc25eb585340",
+    "wide-grip-pull-up": "754ace6a9e3f2f09378d85771cc4a3eac55c90e31ec329183db31b5ceef7323e",
+    "hanging-knee-raise": "d8d165f18035b2bf9d48fece248f5a192100afa16e1a660ca59bcd80ea36dd5f"
   }
 }

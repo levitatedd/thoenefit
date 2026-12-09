@@ -721,7 +721,10 @@
           "hyperextension-v1",
           "decline-bench-v1",
           "stability-ball-v1",
-          "dip-bars-v1"
+          "dip-bars-v1",
+          "pullup-bar-v1",
+          "rack-bar-v1",
+          "captains-chair-v1"
         ],
         "joints": {
           "trunk": [

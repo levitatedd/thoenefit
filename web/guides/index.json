@@ -228,6 +228,14 @@
     "bench-dip": "bench-dip.json",
     "diamond-push-up": "diamond-push-up.json",
     "triceps-push-up": "triceps-push-up.json",
-    "plank-surrender": "plank-surrender.json"
+    "plank-surrender": "plank-surrender.json",
+    "pull-up": "pull-up.json",
+    "chin-up": "chin-up.json",
+    "inverted-row": "inverted-row.json",
+    "hanging-leg-raise": "hanging-leg-raise.json",
+    "neutral-grip-pull-up": "neutral-grip-pull-up.json",
+    "captain-s-chair-knee-raise": "captain-s-chair-knee-raise.json",
+    "wide-grip-pull-up": "wide-grip-pull-up.json",
+    "hanging-knee-raise": "hanging-knee-raise.json"
   }
 }

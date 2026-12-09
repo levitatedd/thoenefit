@@ -578,6 +578,16 @@
         "https://sweat.com/exercises/standing-calf-raises"
       ]
     },
+    "captain-s-chair-knee-raise": {
+      "revision": "b7dad8b0632b",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/captains-chair-knee-raise/",
+        "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html"
+      ]
+    },
     "chest-dip": {
       "revision": "9d21d8c1b13b",
       "validated": "2026-12-09",
@@ -595,6 +605,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.puregym.com/exercises/back/rows/dumbbell-bent-over-row/"
+      ]
+    },
+    "chin-up": {
+      "revision": "b223867ee806",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/blog/chin-ups-vs-pull-ups-the-difference-the-benefits-muscles-worked",
+        "https://barbend.com/chin-up/"
       ]
     },
     "close-grip-bench-press": {
@@ -1130,6 +1150,26 @@
         "https://www.strengthlog.com/machine-shoulder-press/"
       ]
     },
+    "hanging-knee-raise": {
+      "revision": "831895c5ed82",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/hanging-knee-raise/",
+        "https://fitbod.me/exercises/hanging-knee-raise"
+      ]
+    },
+    "hanging-leg-raise": {
+      "revision": "1cfd48b74941",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.masterclass.com/articles/hanging-leg-raises-guide",
+        "https://barbend.com/hanging-leg-raises/"
+      ]
+    },
     "hip-abductor-machine": {
       "revision": "d99396c30fab",
       "validated": "2026-12-08",
@@ -1237,6 +1277,16 @@
       "references": [
         "https://www.muscleandstrength.com/exercises/incline-hammer-curl.html",
         "https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/"
+      ]
+    },
+    "inverted-row": {
+      "revision": "ca1d8d117ca2",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.strengthlog.com/inverted-row/",
+        "https://barbend.com/inverted-row-guide/"
       ]
     },
     "kettlebell-goblet-squat": {
@@ -1473,6 +1523,16 @@
         "https://www.mindbodygreen.com/articles/lateral-band-walk"
       ]
     },
+    "neutral-grip-pull-up": {
+      "revision": "7d7768b34c3e",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://catalystathletics.com/exercise/864/Neutral-Grip-Pull-Up",
+        "https://mirafit.co.uk/blog/neutral-grip-pull-ups/"
+      ]
+    },
     "no-money-curl": {
       "revision": "ab86af47aeca",
       "validated": "2026-12-08",
@@ -1627,6 +1687,16 @@
       "references": [
         "https://www.skelcore.com/guides/45-degree-leg-press-mastering-form-angles",
         "https://www.strengthlog.com/leg-press"
+      ]
+    },
+    "pull-up": {
+      "revision": "266f5089b541",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/pull-up",
+        "https://www.strengthlog.com/pull-ups/"
       ]
     },
     "push-up": {
@@ -2204,6 +2274,16 @@
       "references": [
         "https://www.puregym.com/exercises/back/lat-exercises/wide-grip-lat-pulldown/",
         "https://barbend.com/lat-pulldown/"
+      ]
+    },
+    "wide-grip-pull-up": {
+      "revision": "9ad4bed54194",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/wide-grip-pull-ups",
+        "https://fitbod.me/exercises/wide-grip-pull-up"
       ]
     },
     "zottman-curl": {
