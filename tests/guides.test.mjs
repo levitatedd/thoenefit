@@ -121,7 +121,8 @@ for (const g of [...samples, ...shipped]) {
           // With a wrist (#322), the hand stays a hand's length past it.
           P[`${side}Wrist`] ? Math.abs(dist3(P[`${side}Wrist`], P[`${side}Hand`]) - 8) : 0);
       }
-      worst = Math.max(worst, Math.abs(dist3(P.hip, P.shoulderC) - 54));
+      // A crunch (#327) rounds the spine in two halves: measure along it.
+      worst = Math.max(worst, Math.abs((P.waistTop ? dist3(P.hip, P.waistTop) + dist3(P.waistTop, P.shoulderC) : dist3(P.hip, P.shoulderC)) - 54));
     }
   }
   check('arms, legs and torso keep their length through the loop', worst < 1e-6, String(worst));
@@ -593,6 +594,61 @@ console.log('Leg machines and calf raises (#325)');
     && problems({ ...load('leg-curl'), poses: [{ ...load('leg-curl').poses[0], joints: { heel: 10 } }] }, { slugs }).some((e) => /heel is for calf raises/.test(e))
     && problems({ ...load('calf-raise'), poses: [{ ...load('calf-raise').poses[0], joints: { knee: 10 } }] }, { slugs }).some((e) => /knee is not used/.test(e))
     && problems({ ...lp, equipment: ['leg-press-v1', 'dumbbell-pair-v1'] }, { slugs }).some((e) => /takes no dumbbells/.test(e)));
+}
+
+console.log('Torso twists, hip machines, band walks, kickbacks and crunches (#327)');
+{
+  const load = (slug) => JSON.parse(read(`web/guides/${slug}.json`));
+  const at = (g, joints) => pose3d(RIGS3D[g.rig], between(RIGS3D[g.rig], joints, joints, 0), g);
+  const touch = (r) => r.contacts.every((c) => dist3(c.at, c.target) < 0.05);
+  // Twist and bend turn and lean the chest; the hips stay square and the feet stay down.
+  const twist = load('cable-standing-twist');
+  const t0 = at(twist, { twist: 0, near_flex: 88 });
+  const t1 = at(twist, { twist: 38, near_flex: 88 });
+  check('standing twist: the shoulders turn toward the far side, the hips stay square, both hands stay on the one handle', t1.P.farShoulder[2] < t0.P.farShoulder[2] - 5 && dist3(t0.P.nearHip, t1.P.nearHip) < 1e-9 && [t0, t1].every((r) => touch(r) && dist3(r.P.nearHand, r.P.farHand) < 6));
+  const chop = load('cable-wood-chop');
+  const hi = at(chop, chop.poses[0].joints);
+  const lo = at(chop, chop.poses[2].joints);
+  check('wood chop: the handle starts above the head toward the machine and finishes low across the body', hi.held[0].center[1] > hi.P.shoulderC[1] && lo.held[0].center[1] < lo.P.shoulderC[1] - 25 && hi.held[0].center[0] > lo.held[0].center[0]);
+  const bend = load('dumbbell-side-bend');
+  const b0 = at(bend, { bend: 0 });
+  const b1 = at(bend, { bend: -26, near_abduct: 26 });
+  check('side bend: the chest leans toward the dumbbell side and the hand slides down the leg', b1.P.shoulderC[0] < b0.P.shoulderC[0] - 10 && b1.held[0].center[1] < b0.held[0].center[1] - 5 && dist3(b0.P.hip, b1.P.hip) < 1e-9);
+  // Band walks: a foot only moves while it is lifted; the planted foot stays put.
+  const walk = load('mini-band-lateral-walk');
+  const rig = RIGS3D[walk.rig];
+  const [w0, w1] = [walk.poses[0].joints, walk.poses[1].joints];
+  const mid = pose3d(rig, between(rig, w0, w1, 0.5), walk).P;
+  const ends = [pose3d(rig, between(rig, w0, w1, 0), walk).P, pose3d(rig, between(rig, w0, w1, 1), walk).P];
+  check('lateral walk: the stepping foot lifts mid-step and lands, the other foot stays planted', mid.nearAnkle[1] > ends[0].nearAnkle[1] + 4 && Math.abs(ends[1].nearAnkle[1] - ends[0].nearAnkle[1]) < 1e-9 && dist3(mid.farAnkle, ends[0].farAnkle) < 1e-9 && ends[1].nearAnkle[0] < ends[0].nearAnkle[0] - 10);
+  check('band walks: the band sits above the knees on one and at the ankles on the other', load('mini-band-lateral-walk').band === 'knees' && load('band-side-step').band === 'ankles' && checkLoop(load('band-side-step')).contact <= 0.05);
+  // Hip machines: only the thighs swing on the levers, the knees on the pads.
+  const abd = load('hip-abductor-machine');
+  const closed = at(abd, { torso: -10, spread: 3 });
+  const open = at(abd, { torso: -10, spread: 32 });
+  check('hip abductor: the knees move apart with the pads, the hips and hands stay put', dist3(open.P.nearKnee, open.P.farKnee) > dist3(closed.P.nearKnee, closed.P.farKnee) + 20 && dist3(open.P.hip, closed.P.hip) < 1e-9 && dist3(open.P.nearHand, closed.P.nearHand) < 1e-9 && [open, closed].every(touch));
+  // Kickback: the thigh swings about the hip at a fixed knee bend, the plate on its circle.
+  const kick = load('glute-kickback-machine');
+  const k0 = at(kick, kick.poses[0].joints);
+  const k2 = at(kick, kick.poses[2].joints);
+  const r = (k) => dist3(k.legs.kick.pivot, k.legs.kick.sole);
+  check('glute kickback: the hip stays put, the foot plate stays on its lever circle, the knee rises behind', dist3(k0.P.hip, k2.P.hip) < 1e-9 && Math.abs(r(k0) - r(k2)) < 1e-6 && k2.P.nearKnee[0] < k0.P.nearKnee[0] - 20);
+  // Crunches: the upper back rounds forward over a still pelvis.
+  for (const slug of ['cable-crunch', 'ab-crunch-machine']) {
+    const g = load(slug);
+    const a = at(g, g.poses[0].joints);
+    const c = at(g, g.poses[2].joints);
+    check(`${slug}: the chest curls down toward the hips while the hips stay put`, dist3(a.P.hip, c.P.hip) < 1e-9 && c.P.shoulderC[1] < a.P.shoulderC[1] - 8 && touch(c));
+  }
+  // Format rules.
+  const walkG = load('band-side-step');
+  check('new rules: no knee in a side-step, a band needs a place, both hands means no far arm joints, spread needs the hip machine, hip needs the kickback machine',
+    problems({ ...walkG, poses: [{ ...walkG.poses[0], joints: { knee: 10 } }] }, { slugs }).some((e) => /knee is not used/.test(e))
+    && problems({ ...walkG, band: undefined }, { slugs }).some((e) => /band-loop-v1 needs/.test(e))
+    && problems({ ...twist, poses: [{ ...twist.poses[0], joints: { far_flex: 30 } }] }, { slugs }).some((e) => /far arm joints are not used/.test(e))
+    && problems({ ...twist, poses: [{ ...twist.poses[0], joints: { spread: 10 } }] }, { slugs }).some((e) => /spread is for hip-machine-v1/.test(e))
+    && problems({ ...load('leg-press'), poses: [{ ...load('leg-press').poses[0], joints: { hip: 10 } }] }, { slugs }).some((e) => /hip is for glute-kickback-v1/.test(e))
+    && problems({ ...twist, pulley: { side: 'front', height: 120 } }, { slugs }).some((e) => /low floor pulley/.test(e)));
 }
 
 console.log('Format checks catch mistakes');

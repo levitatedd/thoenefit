@@ -1,0 +1,111 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "mini-band-lateral-walk",
+  "title": "Mini band lateral walk",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "side-step",
+  "band": "knees",
+  "equipment": [
+    "band-loop-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Loop the band around your legs above your knees and sit into a quarter squat, feet hip-width apart.",
+      "joints": {
+        "near_foot": -11,
+        "far_foot": 11,
+        "drop": 14,
+        "torso": 14,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "out",
+      "label": "Step out",
+      "description": "Step sideways with the leading foot, keeping the band tight and your hips level.",
+      "joints": {
+        "near_foot": -30,
+        "far_foot": 11,
+        "drop": 14,
+        "torso": 14,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "follow",
+      "label": "Follow",
+      "description": "Bring the trailing foot in to hip-width, never letting the feet touch. Take the set number of steps.",
+      "joints": {
+        "near_foot": -30,
+        "far_foot": -8,
+        "drop": 14,
+        "torso": 14,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "back",
+      "label": "Step back",
+      "description": "Then step back the other way with the other foot leading, staying low in the quarter squat.",
+      "joints": {
+        "near_foot": -30,
+        "far_foot": 11,
+        "drop": 14,
+        "torso": 14,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the band above the knees, the quarter squat, the hip-width base and the step-and-follow pattern under constant band tension with the catalog cue and references.",
+      "Checked a foot only moves while it is off the floor, the planted foot stays put, and the hips stay at the same height through each step."
+    ],
+    "references": [
+      "https://library.theprehabguys.com/vimeo-video/band-placement-for-sidesteps/",
+      "https://www.mindbodygreen.com/articles/lateral-band-walk"
+    ],
+    "limitations": [
+      "One step each way is shown; the set number of steps is in the written cue. The hands are held together at the waist."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "band-side-step",
+  "title": "Band side step",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "stance": "side-step",
+  "band": "ankles",
+  "equipment": [
+    "band-loop-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Loop the band around your ankles and stand with your feet hip-width apart, knees soft and toes forward.",
+      "joints": {
+        "near_foot": -11,
+        "far_foot": 11,
+        "drop": 8,
+        "torso": 8,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "out",
+      "label": "Step out",
+      "description": "Step sideways with the leading foot, keeping tension on the band and your toes pointing forward.",
+      "joints": {
+        "near_foot": -32,
+        "far_foot": 11,
+        "drop": 8,
+        "torso": 8,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "follow",
+      "label": "Follow",
+      "description": "Bring the trailing foot in to hip-width so the band stays tight. Count steps each way.",
+      "joints": {
+        "near_foot": -32,
+        "far_foot": -10,
+        "drop": 8,
+        "torso": 8,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    },
+    {
+      "id": "back",
+      "label": "Step back",
+      "description": "Then step back the other way with the other foot leading, toes still forward.",
+      "joints": {
+        "near_foot": -32,
+        "far_foot": 11,
+        "drop": 8,
+        "torso": 8,
+        "near_abduct": 35,
+        "far_abduct": 35,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_rotate": -75,
+        "far_rotate": -75
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the band at the ankles, the toes-forward athletic stance, and the step-and-follow pattern with tension kept on the band with the catalog cue and references.",
+      "Checked a foot only moves while it is off the floor, the planted foot stays put, and the toes stay pointing forward."
+    ],
+    "references": [
+      "https://library.theprehabguys.com/vimeo-video/band-placement-for-sidesteps/",
+      "https://www.mindbodygreen.com/articles/lateral-band-walk"
+    ],
+    "limitations": [
+      "One step each way is shown; the number of steps is in the written cue. The hands are held together at the waist."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

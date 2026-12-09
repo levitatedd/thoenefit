@@ -1,0 +1,86 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-standing-twist",
+  "title": "Cable standing twist",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "pulley": {
+    "side": "far",
+    "height": 140
+  },
+  "handle": "both",
+  "equipment": [
+    "cable-column-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Stand side-on to a chest-height pulley, both hands on the handle with arms straight, turned toward the machine.",
+      "joints": {
+        "twist": 38,
+        "near_flex": 88,
+        "near_abduct": -14
+      },
+      "arrow": null
+    },
+    {
+      "id": "turn",
+      "label": "Turn",
+      "description": "Turn your torso away from the machine, keeping your arms straight in front of your chest.",
+      "joints": {
+        "twist": 0,
+        "near_flex": 88,
+        "near_abduct": -14
+      },
+      "arrow": null
+    },
+    {
+      "id": "end",
+      "label": "End",
+      "description": "Finish turned away from the machine with your hips facing forward and feet planted.",
+      "joints": {
+        "twist": -38,
+        "near_flex": 88,
+        "near_abduct": -14
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Turn back slowly toward the machine. Count reps, then switch sides.",
+      "joints": {
+        "twist": 0,
+        "near_flex": 88,
+        "near_abduct": -14
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared standing side-on to a chest-height pulley, both hands on one handle with straight arms, and the turn of the torso away from the machine with the catalog cue and references.",
+      "Checked the hands stay together in front of the chest and move only with the torso, with the feet planted."
+    ],
+    "references": [
+      "https://www.coachweb.com/abs-exercises/9094/cable-rotation",
+      "https://us.physitrack.com/home-exercise-video/cable-upright-trunk-rotation"
+    ],
+    "limitations": [
+      "The hips are drawn square; a little hip and pivot-foot turn is common in practice."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

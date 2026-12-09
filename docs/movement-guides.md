@@ -35,11 +35,11 @@ becomes available to guides. Claude does both (#305).
 | `grounded-side-v1` with a barbell | curls, deadlifts, presses (`barbell-v1`), back squats (`barbell-back-v1`) | `side` | `barbell-v1` or `barbell-back-v1` | `barbell-curl`, `deadlift`, `overhead-press`, `back-squat` in `docs/guides/samples/` |
 | `grounded-side-v1` with two dumbbells | RDLs, carries, any standing lift with a dumbbell in each hand | `side` | `dumbbell-pair-v1` | `docs/guides/samples/dumbbell-rdl.json` |
 | `supine-barbell-v1` | lying face up on a flat, incline or decline bench with a barbell, free or on a Smith machine | `front-three-quarter` | `flat-bench-v1`, `incline-bench-v1` or `decline-bench-v1`, `barbell-v1`, optional `smith-v1` | `docs/guides/samples/barbell-bench-press.json` |
-| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated) | `front-three-quarter` or `side-front-three-quarter` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
+| `standing-front-v1` | standing, facing the camera; arms out to the side or rotating; wide-stance squats; flies and rear-delt raises (split or seated); torso twists, cable columns, band walks and hip machines (#327) | `front-three-quarter`, `side-front-three-quarter` or `front` | `dumbbell-v1`, `dumbbell-pair-v1`, `barbell-v1` or `dumbbell-goblet-v1` (one dumbbell hanging in both hands) | `dumbbell-lateral-raise` and six more in `docs/guides/samples/` |
 | `seated-side-v1` | seated at a cable or pressing machine | `side` | `lat-pulldown-v1`, `seated-row-v1` a pressing machine (#318) or a row machine (#321) | `lat-pulldown`, `seated-cable-row` in `docs/guides/samples/` |
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
-| `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
+| `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises; glute kickback machine (#327) | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1`, `glute-kickback-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -121,6 +121,7 @@ viewBox `44 40 168 196`, origin (118, 224). Arrows sit 24 units behind the hips.
 | `shoulder` | upper arm from the line of the torso; positive forward, 180 straight overhead. For arms hanging straight down while hinged, use minus the torso angle | -90 to 180 | 0 |
 | `elbow` | bend; 0 is a straight arm | 0 to 160 | 0 |
 | `supination` | `dumbbell-v1` grip turn: 0 palm facing the thigh, 1 palm up | 0 to 1 | 0 |
+| `crunch` | rounds the upper back forward over the waist (#327): the lower half of the spine turns by a quarter of it and the upper half by three quarters, the arms turning with the chest. Kneeling cable crunch: `"stance": "kneel"` with `cable-high-v1`, whose pulley then sits in front of the head. On `seated-bench-v1`, `ab-crunch-v1` is a seated ab crunch machine (stack, lever, roller pad on the chest; no load). Samples: `cable-crunch`, `ab-crunch-machine` | 0 to 60 | 0 |
 
 Arm angles follow the torso, so a hold at the chest stays at the chest as the
 torso leans. Contacts: near and far foot on the floor.
@@ -288,8 +289,12 @@ on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
 | `torso` | lean forward from straight up | -10 to 90 | 0 |
+| `bend` | side bend of the chest over the waist (#327); positive toward the far side, negative toward the near side | -40 to 40 | 0 |
+| `twist` | the chest turned over the hips about the spine (#327); positive turns toward the far side. The waist takes half of it and the hips stay square | -70 to 70 | 0 |
 | `knee` | a soft bend; the shin tips forward by half of it | 0 to 30 | 0 |
 | `stride` | split stance only: how far apart the feet are front to back | 0 to 40 | 0 |
+| `near_foot`, `far_foot` | side-step stance only (#327): each foot's x on the floor | -60 to 30, -30 to 60 | -9, 9 |
+| `spread` | `hip-machine-v1` only (#327): each thigh turned out from straight ahead | 0 to 45 | 0 |
 | `near_flex`, `far_flex` | upper arm from hanging (0) forward: 90 straight ahead, 180 overhead | -40 to 180 | 0 |
 | `near_abduct`, `far_abduct` | upper arm out to the side: 90 at shoulder height, 180 overhead; negative brings it across the body | -30 to 180 | 0 |
 | `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
@@ -346,6 +351,30 @@ Flies and rear delts (#317):
 
 Samples: `cable-fly`, `pec-deck`, `face-pull`, `bent-over-reverse-fly`.
 
+Twists, columns, band walks and hip machines (#327):
+
+- `bend` and `twist` move the chest over a still pelvis: side bends, standing twists
+  and wood chops. The head is drawn facing the camera so it never thins.
+- `cable-column-v1` is one cable column. `"pulley": { "side", "height" }` places it:
+  `near` or `far` beside the figure, `behind` (with `across`, -60 to 60, to move it
+  sideways) or `front` (a floor pulley, height at most 30). The column is drawn behind
+  the figure unless it stands in front. `"handle"`: `single` (near hand; the far arm
+  hangs), `both` (both hands on one handle: the near arm's joints aim it, the handle
+  sits as far out as both arms reach, and far arm joints are not used) or `bar` (a
+  short straight bar between the posed hands). Samples: `cable-external-rotation`,
+  `cable-internal-rotation-at-90`, `cable-wood-chop`, `cable-upright-row`.
+- `"stance": "side-step"` walks: each foot sits at `near_foot` / `far_foot`, the hips
+  midway and lowered by `drop`, sitting back by the same amount. A foot that moves
+  between two poses lifts off the floor mid-move and lands again; the other stays
+  planted. `band-loop-v1` with `"band": "knees"` or `"ankles"` draws a mini band round
+  the legs. Samples: `mini-band-lateral-walk`, `band-side-step`.
+- `hip-machine-v1` with `"stance": "seated"` seats the figure on an abductor/adductor
+  machine: back pad, hands on the handles beside the seat (arm joints are not used),
+  feet on pegs. `"pads": "outside"` (abductor) or `"inside"` (adductor) puts the knee
+  pads on that side; `spread` swings both thighs out on the levers. Use
+  `"camera": "front"`, a straight-on view turned 22 degrees the other way, so the
+  thighs opening read. Samples: `hip-abductor-machine`, `hip-adductor-machine`.
+
 ### `seated-bench-v1`
 
 Seated on a bench facing right, seen from the side (#320). Hips on the seat at (0, 52),
@@ -358,6 +387,7 @@ feet planted at (40, 4, ±10); the upper body and arms work as on `grounded-side
 | `shoulder` | upper arm from the line of the torso; positive forward | -90 to 180 | 0 |
 | `elbow` | bend; 0 is a straight arm | 0 to 160 | 0 |
 | `supination` | one dumbbell: 0 palm in (handle front to back), 1 palm up | 0 to 1 | 0 |
+| `crunch` | rounds the upper back forward over the waist (#327); see `grounded-side-v1` | 0 to 60 | 0 |
 | `wrist` | only with `"rest": "thighs"`: the hand bent up (positive) or down (negative) from the line of the forearm | -70 to 70 | 0 |
 
 `equipment` names exactly one support and one load:
@@ -467,6 +497,13 @@ Contacts: the soles on the footplate or platform, the roller on the shins, the b
 of each working foot on its edge, the hands on their handles, pad or bench; on the
 floor, the knees, forearms and toes stay out of it. Feet are drawn together from the
 side; stance width is in the written cue.
+
+Glute kickback machine (#327): `glute-kickback-v1` leans the figure forward on a chest
+pad and forearm rest, the far foot on the platform. `hip` (-70 to 70, only on this
+machine) swings the near thigh back (positive) or forward from hanging and `knee` sets
+its bend; the sole stays on a plate whose lever turns about a pivot by the hip, so it
+keeps its first-pose distance from it. `heel` is not used. Sample:
+`glute-kickback-machine`.
 
 ### `seated-side-v1`
 

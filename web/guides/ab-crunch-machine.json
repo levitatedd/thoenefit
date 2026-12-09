@@ -1,0 +1,85 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "ab-crunch-machine",
+  "title": "Ab crunch machine",
+  "rig": "seated-bench-v1",
+  "camera": "side",
+  "equipment": [
+    "ab-crunch-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Sit tall with the pads at chest height, hands on the handles and feet hooked under the rollers.",
+      "joints": {
+        "torso": -4,
+        "crunch": 0,
+        "shoulder": 104,
+        "elbow": 160
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "crunch",
+      "label": "Crunch",
+      "description": "Curl your ribs toward your hips to crunch forward, keeping your hips on the seat.",
+      "joints": {
+        "torso": 2,
+        "crunch": 24,
+        "shoulder": 104,
+        "elbow": 160
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "pause",
+      "label": "Pause",
+      "description": "Pause with your back rounded and your abs squeezed.",
+      "joints": {
+        "torso": 8,
+        "crunch": 48,
+        "shoulder": 104,
+        "elbow": 160
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Return slowly, stopping before the weight stack touches down.",
+      "joints": {
+        "torso": 2,
+        "crunch": 24,
+        "shoulder": 104,
+        "elbow": 160
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the pads set at chest height, the curl of the ribs toward the hips with the back rounding, the pause and the slow return with the catalog cue and references.",
+      "Checked the hips stay on the seat and the feet under the rollers while the chest pads and handles ride with the upper body."
+    ],
+    "references": [
+      "https://www.strengthlog.com/machine-crunch/",
+      "https://bodybuilding.com/exercises/ab-crunch-machine"
+    ],
+    "limitations": [
+      "Ab crunch machines differ: some have handles overhead and chest pads, others only handles; a generic plate-on-lever layout is drawn. The stack is shown, not its plates moving."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

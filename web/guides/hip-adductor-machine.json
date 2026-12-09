@@ -1,0 +1,79 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "hip-adductor-machine",
+  "title": "Hip adductor machine",
+  "rig": "standing-front-v1",
+  "camera": "front",
+  "stance": "seated",
+  "pads": "inside",
+  "equipment": [
+    "hip-machine-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Open",
+      "description": "Sit back with the pads on the inside of your knees, legs open to a comfortable stretch.",
+      "joints": {
+        "torso": -10,
+        "spread": 33
+      },
+      "arrow": null
+    },
+    {
+      "id": "squeeze",
+      "label": "Squeeze",
+      "description": "Squeeze your knees together, keeping your back against the pad.",
+      "joints": {
+        "torso": -10,
+        "spread": 16
+      },
+      "arrow": null
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "description": "Pause with your knees together.",
+      "joints": {
+        "torso": -10,
+        "spread": 3
+      },
+      "arrow": null
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Let your knees open slowly back to a comfortable stretch.",
+      "joints": {
+        "torso": -10,
+        "spread": 16
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared sitting with the pads on the inside of the knees, the squeeze together with a pause and the slow return to a comfortable stretch with the catalog cue and references.",
+      "Checked the torso, hips and hands on the handles stay still while only the thighs swing on the levers."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/hip-adduction-machine.html",
+      "https://www.puregym.com/exercises/legs/inner-outer-thigh/seated-hip-adduction/"
+    ],
+    "limitations": [
+      "The seat and foot pegs are a generic selectorized design; machines differ in back angle and foot position."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

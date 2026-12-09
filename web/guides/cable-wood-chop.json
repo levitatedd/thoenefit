@@ -1,0 +1,86 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cable-wood-chop",
+  "title": "Cable wood chop",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "pulley": {
+    "side": "far",
+    "height": 186
+  },
+  "handle": "both",
+  "equipment": [
+    "cable-column-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "start",
+      "label": "Start",
+      "description": "Stand side-on to a high pulley, both hands on the handle up toward the machine, arms long.",
+      "joints": {
+        "twist": 40,
+        "near_flex": 125,
+        "near_abduct": -30
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "chop",
+      "label": "Chop",
+      "description": "Pull the handle down and across your body by turning your torso, keeping your arms long.",
+      "joints": {
+        "twist": 0,
+        "near_flex": 85,
+        "near_abduct": -10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "finish",
+      "label": "Finish",
+      "description": "Finish by the opposite hip, torso turned away from the machine.",
+      "joints": {
+        "twist": -45,
+        "near_flex": 35,
+        "near_abduct": 12
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "description": "Return slowly up and across to the start. Count reps, then switch sides.",
+      "joints": {
+        "twist": 0,
+        "near_flex": 85,
+        "near_abduct": -10
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-08",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared standing side-on to a high pulley, both hands on one handle, the diagonal path from high toward the machine to the opposite hip, and the torso turn driving it with the catalog cue and references.",
+      "Checked the hands stay together on the handle with long arms, and the feet stay planted through the chop."
+    ],
+    "references": [
+      "https://www.strengthlog.com/cable-machine-wood-chop-high-to-low/",
+      "https://bodybuilding.com/exercises/standing-cable-wood-chop"
+    ],
+    "limitations": [
+      "The hips are drawn square; most coaches let the back foot pivot slightly as the torso turns."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
