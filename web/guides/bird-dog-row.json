@@ -1,0 +1,138 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bird-dog-row",
+  "title": "Bird dog row",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_knee",
+  "pins": {
+    "far_hand": "hand"
+  },
+  "equipment": [
+    "dumbbell-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Set up",
+      "description": "On hands and knees with one hand on a dumbbell under your shoulder.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 72.0,
+        "x": 0,
+        "y": 5,
+        "near_hip": 72.0,
+        "far_hip": 72.0,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 75,
+        "far_ankle": 75,
+        "far_shoulder": 70,
+        "far_elbow": 6,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "near_shoulder": 49.25,
+        "near_elbow": 54.25
+      },
+      "arrow": null
+    },
+    {
+      "id": "extend",
+      "label": "Extend",
+      "description": "Reach the opposite leg straight back, hips level.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 72.0,
+        "x": 0,
+        "y": 5,
+        "near_hip": 72.0,
+        "far_hip": -19.25,
+        "near_knee": 90,
+        "far_knee": 0,
+        "near_ankle": 75,
+        "far_ankle": 10.0,
+        "far_shoulder": 70,
+        "far_elbow": 6,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "near_shoulder": 49.25,
+        "near_elbow": 54.25
+      },
+      "arrow": null
+    },
+    {
+      "id": "row",
+      "label": "Row",
+      "description": "Row the dumbbell to your hip, keeping your hips square.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 72.0,
+        "x": 0,
+        "y": 5,
+        "near_hip": 72.0,
+        "far_hip": -19.25,
+        "near_knee": 90,
+        "far_knee": 0,
+        "near_ankle": 75,
+        "far_ankle": 10.0,
+        "far_shoulder": 70,
+        "far_elbow": 6,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "near_shoulder": -36.0,
+        "near_elbow": 94.5,
+        "twist": 0.0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Lower the dumbbell to the floor with the leg still extended.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 72.0,
+        "x": 0,
+        "y": 5,
+        "near_hip": 72.0,
+        "far_hip": -19.25,
+        "near_knee": 90,
+        "far_knee": 0,
+        "near_ankle": 75,
+        "far_ankle": 10.0,
+        "far_shoulder": 70,
+        "far_elbow": 6,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "near_shoulder": 49.25,
+        "near_elbow": 54.25
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the hands-and-knees setup, the extended opposite leg and the row to the hip with the catalog cue and both references.",
+      "Checked the support hand and knee stay planted, the hips stay level and the dumbbell returns to the floor."
+    ],
+    "references": [
+      "https://experiencelife.lifetime.life/article/how-to-do-the-bird-dog-row/",
+      "https://fitnessvolt.com/bird-dog-rows/"
+    ],
+    "limitations": [
+      "Shows one side; count reps per side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

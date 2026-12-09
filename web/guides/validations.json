@@ -22,6 +22,36 @@
         "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/"
       ]
     },
+    "alternating-medicine-ball-push-up": {
+      "revision": "9407e8ef8a21",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/alternating-medicine-ball-push-up",
+        "https://fitbod.me/exercises/alternating-medicine-ball-push-up"
+      ]
+    },
+    "alternating-single-arm-kettlebell-swing": {
+      "revision": "b9ae43532c04",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://fitbod.me/exercises/alternating-single-arm-kettlebell-swing",
+        "https://us.physitrack.com/home-exercise-video/kettlebell-alternating-arm-swings"
+      ]
+    },
+    "archer-pull-up": {
+      "revision": "e25dd9aadf22",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/archer-pull-up",
+        "https://exrx.net/WeightExercises/LatissimusDorsi/BWArcherPullup"
+      ]
+    },
     "arm-circles": {
       "revision": "cd60a0683024",
       "validated": "2026-12-09",
@@ -347,6 +377,16 @@
       "references": [
         "https://livestrong.com/article/13776959-bicycle-crunch-exercise-guide",
         "https://www.masterclass.com/articles/how-to-do-bicycle-crunches"
+      ]
+    },
+    "bird-dog-row": {
+      "revision": "2a7421135260",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://experiencelife.lifetime.life/article/how-to-do-the-bird-dog-row/",
+        "https://fitnessvolt.com/bird-dog-rows/"
       ]
     },
     "bodyweight-bulgarian-split-squat": {
@@ -1101,6 +1141,16 @@
         "https://www.masterclass.com/articles/decline-push-up-guide"
       ]
     },
+    "figure-four-glute-stretch": {
+      "revision": "20786b104f1c",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.hingehealth.com/resources/articles/figure-four/",
+        "https://www.onepeloton.com/blog/figure-4-stretch"
+      ]
+    },
     "flutter-kick": {
       "revision": "904c16d0096a",
       "validated": "2026-12-09",
@@ -1829,6 +1879,16 @@
         "https://www.strengthlog.com/leg-press"
       ]
     },
+    "prone-pulldown": {
+      "revision": "b6400ff1aa65",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://fitwill.app/exercise/4957/bodyweight-lying-on-stomach-lat-pulldown",
+        "https://learn.athleanx.com/articles/back-for-men/bodyweight-back-workout"
+      ]
+    },
     "pull-up": {
       "revision": "266f5089b541",
       "validated": "2026-12-09",
@@ -1943,6 +2003,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/"
+      ]
+    },
+    "rotation-push-up": {
+      "revision": "72f2d2e404f5",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.onepeloton.com/blog/t-push-ups",
+        "https://www.masterclass.com/articles/t-push-up-guide"
       ]
     },
     "rowing-machine": {
@@ -2109,6 +2179,16 @@
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/50/side-lunge/",
         "https://www.masterclass.com/articles/side-lunge-guide"
+      ]
+    },
+    "side-plank-leg-lift": {
+      "revision": "f8ba93166e78",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.ucalgary.ca/shred-injuries/all-sports/soccer/side-plank-leg-lifts",
+        "https://us.physitrack.com/home-exercise-video/hip-abduction-in-side-plank"
       ]
     },
     "single-arm-cable-curl": {

@@ -15,7 +15,5 @@
     "stiff-legged-good-morning",
     "alternating-single-arm-kettlebell-swing"
   ],
-  "blocked": {
-    "alternating-single-arm-kettlebell-swing": "Needs per-pose hand ownership and a hand-switch frame at the float."
-  }
+  "blocked": {}
 }

@@ -806,6 +806,61 @@ console.log('Format checks catch mistakes');
   check('a single-pose guide passes the checks as a still picture', ['stationary-bike', 'elliptical', 'treadmill', 'stair-climber'].every((slug) => load(slug).poses.length === 1 && problems(load(slug), { slugs }).length === 0));
 }
 
+// Turned views, side planks, rotations and one-hand loads on body-side-v1 (#305).
+{
+  const load = (slug) => JSON.parse(read(`web/guides/${slug}.json`));
+  const pz = (slug, k) => { const g = load(slug); return pose3d(RIGS3D[g.rig], g.poses[k].joints, g); };
+  const touch = (r) => r.contacts.every((c) => dist3(c.at, c.target) < 0.05);
+  const all = (slug) => load(slug).poses.map((p, k) => pz(slug, k));
+  const svg = (slug) => render(load(slug), load(slug).poses[0]);
+  const turned = ['side-plank-leg-lift', 'rotation-push-up', 'alternating-medicine-ball-push-up', 'prone-pulldown', 'archer-pull-up', 'figure-four-glute-stretch', 'alternating-single-arm-kettlebell-swing'];
+  check('turned views and lie draw every part as a solid, with no inline styles', turned.every((slug) => { const s = svg(slug); return /<svg/.test(s) && !/style=/.test(s); }));
+  const base = load('push-up');
+  const cam = (c) => problems({ ...base, camera: c }, { slugs });
+  check('body-side-v1 takes the side, front-three-quarter, front and above cameras and nothing else', ['side', 'front-three-quarter', 'front', 'above'].every((c) => !cam(c).some((e) => /camera/.test(e))) && cam('behind').some((e) => /camera/.test(e)));
+  check('feet_depth is reported off body-side-v1', problems({ ...load('dumbbell-curl'), feet_depth: true }, { slugs }).some((e) => /feet_depth/.test(e)));
+
+  // lie: a side plank stacks the shoulders and hips on their sides.
+  const [sp0, sp1] = all('side-plank-leg-lift');
+  check('side plank: lie 90 stacks the shoulders, the forearm on the floor under the shoulder, hips lifted', sp0.P.nearShoulder[1] - sp0.P.farShoulder[1] > 20 && sp0.P.farHand[1] < 6 && sp0.P.hip[1] > 25 && touch(sp0) && touch(sp1));
+  check('side plank leg lift: the top leg rises while the hips and the bottom foot stay put', sp1.P.nearAnkle[1] > sp0.P.nearAnkle[1] + 40 && dist3(sp1.P.hip, sp0.P.hip) < 0.5 && dist3(sp1.P.farAnkle, sp0.P.farAnkle) < 0.5);
+
+  // Grip pins with depth, feet_depth and a hand that lifts off (hand_pin).
+  const rp = all('rotation-push-up');
+  const rg = load('rotation-push-up');
+  check('rotation push-up: hands gripped at their depth and toes held at theirs in every pose', rp.every(touch) && rg.pins.near_hand === 'grip' && rg.feet_depth === true && Math.abs(rp[0].P.nearHand[2] - rg.poses[0].joints.near_hand_z) < 0.05);
+  check('rotation push-up: lowers, then turns to each side with the free hand to the ceiling and the other planted', rp[1].P.shoulderC[1] < rp[0].P.shoulderC[1] - 25
+    && rp[2].P.nearHand[1] > 120 && Math.abs(rp[2].P.farHand[1] - 4) < 0.1 && rp[5].P.farHand[1] > 120 && Math.abs(rp[5].P.nearHand[1] - 4) < 0.1);
+  const mb = all('alternating-medicine-ball-push-up');
+  check('medicine ball push-up: one hand on top of the ball (y 26), the other on the floor, swapping sides', mb.every(touch) && Math.abs(mb[0].P.nearHand[1] - 26) < 0.5 && Math.abs(mb[0].P.farHand[1] - 4) < 0.5 && Math.abs(mb[3].P.farHand[1] - 26) < 0.5 && Math.abs(mb[3].P.nearHand[1] - 4) < 0.5 && mb[1].P.shoulderC[1] < mb[0].P.shoulderC[1] - 20);
+
+  // arm_turn and the above camera: hands stay just off the floor as the elbows draw in.
+  const [pr, pp] = all('prone-pulldown');
+  check('prone pulldown: arms reach past the head, then elbows draw toward the ribs, hands just off the floor', pr.P.nearHand[0] > pr.P.shoulderC[0] + 50 && pp.P.nearHand[0] < pr.P.nearHand[0] - 40 && [pr, pp].every((r) => r.P.nearHand[1] > 4 && r.P.nearHand[1] < 20) && load('prone-pulldown').camera === 'above');
+
+  // A wide grip on the bar seen from the front.
+  const ap = all('archer-pull-up');
+  check('archer pull-up: both hands stay on the bar; the body pulls toward one hand, then the other', ap.every(touch) && ap.every((r) => Math.abs(r.P.nearHand[1] - 228) < 0.1 && Math.abs(r.P.farHand[1] - 228) < 0.1)
+    && ap[1].P.shoulderC[2] > 15 && ap[3].P.shoulderC[2] < -15 && ap[1].P.shoulderC[1] > ap[0].P.shoulderC[1] + 15 && load('archer-pull-up').camera === 'front');
+
+  // leg_turn and leg_open: an ankle crossed over the other knee.
+  const ff = all('figure-four-glute-stretch');
+  check('figure four: the crossed ankle rests on the other knee, the knee open, and the thigh draws in', ff.every((r) => dist3(r.P.nearAnkle, r.P.farKnee) < 25) && ff.every((r) => r.P.nearKnee[2] > 20) && ff[1].P.farKnee[0] < ff[0].P.farKnee[0] - 20 && ff.every(touch));
+
+  // dumbbell-v1 in the near hand.
+  const bd = all('bird-dog-row');
+  check('bird dog row: the dumbbell rests on the floor, the opposite leg reaches back level with the hips, the row reaches the hip', bd.every(touch) && bd[0].held[0].id === 'dumbbell-v1' && bd[0].rests.find((q) => q.name === 'dumbbell').at[1] > 3.5
+    && Math.abs(bd[1].P.farAnkle[1] - bd[1].P.hip[1]) < 8 && Math.abs(bd[2].P.nearHand[0] - bd[2].P.hip[0]) < 20 && bd[2].P.nearHand[1] > bd[0].P.nearHand[1] + 30);
+
+  // kettlebell-v1: bell passes between the hands at the top of the swing.
+  const kg = load('alternating-single-arm-kettlebell-swing');
+  const ks = all('alternating-single-arm-kettlebell-swing');
+  const mid = pose3d(RIGS3D['body-side-v1'], { ...kg.poses[1].joints, bell: 0.5 }, kg);
+  check('kettlebell swing: the bell hangs between the thighs in the backswing and floats to chest height', ks[0].held[0].center[1] < ks[0].P.hip[1] && ks[1].held[0].hand[1] > ks[1].P.hip[1] + 35 && ks[0].held[0].owner === 'near' && ks[3].held[0].owner === 'far');
+  check('kettlebell swing: the handle changes hands only at the float, where the hands meet', touch(mid) && mid.contacts.some((c) => c.name === 'both hands on the handle') && kg.poses.every((p) => p.joints.bell === 0 || p.joints.bell === 1));
+  check('every #305 guide passes the checks through a full loop', [...turned, 'bird-dog-row'].every((slug) => problems(load(slug), { slugs }).length === 0));
+}
+
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));
   check('the template lists every rig, camera and equipment id the renderer supports', Object.keys(tpl._help.rigs).sort().join() === [...Object.keys(RIGS), ...Object.keys(RIGS3D)].sort().join()

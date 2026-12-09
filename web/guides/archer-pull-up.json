@@ -1,0 +1,164 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "archer-pull-up",
+  "title": "Archer pull-up",
+  "rig": "body-side-v1",
+  "camera": "front",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "grip",
+    "far_hand": "grip"
+  },
+  "equipment": [
+    "pullup-bar-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hang",
+      "label": "Hang",
+      "description": "Hang from a wide grip with your arms almost straight.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -4,
+        "x": -2.0,
+        "y": 119.5,
+        "z": 0,
+        "near_hip": 10.0,
+        "far_hip": 10.0,
+        "near_knee": 30.0,
+        "far_knee": 30.0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "near_hand_z": 44.0,
+        "far_hand_x": 0,
+        "far_hand_y": 228,
+        "far_hand_z": -44.0,
+        "near_shoulder": 175,
+        "far_shoulder": 175,
+        "near_arm_out": 30,
+        "far_arm_out": 30,
+        "near_elbow": 10,
+        "far_elbow": 10
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull-near",
+      "label": "Pull to one",
+      "description": "Pull yourself up toward one hand while the other arm straightens along the bar.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": -4.0,
+        "x": 7.5,
+        "y": 144.5,
+        "z": 25.0,
+        "near_hip": 10.0,
+        "far_hip": 10.0,
+        "near_knee": 30.0,
+        "far_knee": 30.0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "near_hand_z": 44.0,
+        "far_hand_x": 0,
+        "far_hand_y": 228,
+        "far_hand_z": -44.0,
+        "near_shoulder": 150.0,
+        "far_shoulder": 175.0,
+        "near_arm_out": 60.0,
+        "far_arm_out": 90.0,
+        "near_elbow": 120.0,
+        "far_elbow": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "hang2",
+      "label": "Lower",
+      "description": "Lower under control back to the middle.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -4,
+        "x": -2.0,
+        "y": 119.5,
+        "z": 0,
+        "near_hip": 10.0,
+        "far_hip": 10.0,
+        "near_knee": 30.0,
+        "far_knee": 30.0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "near_hand_z": 44.0,
+        "far_hand_x": 0,
+        "far_hand_y": 228,
+        "far_hand_z": -44.0,
+        "near_shoulder": 175,
+        "far_shoulder": 175,
+        "near_arm_out": 30,
+        "far_arm_out": 30,
+        "near_elbow": 10,
+        "far_elbow": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "pull-far",
+      "label": "Other side",
+      "description": "Pull up toward the other hand.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": -4.0,
+        "x": 7.5,
+        "y": 144.5,
+        "z": -25.0,
+        "near_hip": 10.0,
+        "far_hip": 10.0,
+        "near_knee": 30.0,
+        "far_knee": 30.0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "near_hand_z": 44.0,
+        "far_hand_x": 0,
+        "far_hand_y": 228,
+        "far_hand_z": -44.0,
+        "near_shoulder": 175.0,
+        "far_shoulder": 150.0,
+        "near_arm_out": 90.0,
+        "far_arm_out": 60.0,
+        "near_elbow": 0,
+        "far_elbow": 120.0
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the wide grip, the pull toward one hand and the straight far arm with the catalog cue and both references.",
+      "Checked both hands stay on the bar and the body lowers to a full hang before the other side."
+    ],
+    "references": [
+      "https://www.muscleandstrength.com/exercises/archer-pull-up",
+      "https://exrx.net/WeightExercises/LatissimusDorsi/BWArcherPullup"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

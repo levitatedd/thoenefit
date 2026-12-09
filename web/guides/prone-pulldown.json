@@ -1,0 +1,90 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "prone-pulldown",
+  "title": "Prone pulldown",
+  "rig": "body-side-v1",
+  "camera": "above",
+  "anchor": "hip",
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Lie face down with both arms reaching overhead, hands lifted just off the floor.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": 90,
+        "x": 0,
+        "y": 11,
+        "head": -15.0,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 75.0,
+        "far_ankle": 75.0,
+        "near_shoulder": -2.75,
+        "far_shoulder": -2.75,
+        "near_arm_out": 165.0,
+        "far_arm_out": 165.0,
+        "near_elbow": 10.75,
+        "far_elbow": 10.75,
+        "near_arm_turn": 92.5,
+        "far_arm_turn": 92.5
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Draw your elbows down toward your ribs, squeezing your shoulder blades.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": 90,
+        "x": 0,
+        "y": 11,
+        "head": -15.0,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 75.0,
+        "far_ankle": 75.0,
+        "near_shoulder": 0.0,
+        "far_shoulder": 0.0,
+        "near_arm_out": 55.25,
+        "far_arm_out": 55.25,
+        "near_elbow": 126.5,
+        "far_elbow": 126.5,
+        "near_arm_turn": 92.5,
+        "far_arm_turn": 92.5
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the overhead reach and the pull with the catalog cue and both references.",
+      "Checked the hands stay just off the floor and the elbows draw down toward the ribs."
+    ],
+    "references": [
+      "https://fitwill.app/exercise/4957/bodyweight-lying-on-stomach-lat-pulldown",
+      "https://learn.athleanx.com/articles/back-for-men/bodyweight-back-workout"
+    ],
+    "limitations": [
+      "Seen from above so both arms show."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

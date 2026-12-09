@@ -1,0 +1,199 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "alternating-single-arm-kettlebell-swing",
+  "title": "Alternating single-arm kettlebell swing",
+  "rig": "body-side-v1",
+  "camera": "front-three-quarter",
+  "anchor": "hip",
+  "pins": {
+    "near_foot": "flat",
+    "far_foot": "flat"
+  },
+  "feet_depth": true,
+  "equipment": [
+    "kettlebell-v1"
+  ],
+  "timing": {
+    "move_ms": 650,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "back",
+      "label": "Backswing",
+      "description": "Hinge at the hips and let the bell swing back between your thighs.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": 68.0,
+        "x": -16.0,
+        "y": 74.0,
+        "head": -25,
+        "near_shoulder": 22.75,
+        "near_elbow": 0,
+        "near_arm_out": -10.75,
+        "far_shoulder": 30.0,
+        "far_elbow": 15.0,
+        "far_arm_out": 15.0,
+        "bell": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "float",
+      "label": "Float",
+      "description": "Snap your hips through so the bell floats to chest height.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": -4,
+        "x": 0,
+        "y": 90.5,
+        "head": 0,
+        "near_shoulder": 78.5,
+        "near_elbow": 0,
+        "near_arm_out": -40.0,
+        "far_shoulder": 66.0,
+        "far_elbow": 24.5,
+        "far_arm_out": -37.25,
+        "bell": 0
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "switch",
+      "label": "Switch",
+      "description": "At the top, pass the handle to your other hand.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": -4,
+        "x": 0,
+        "y": 90.5,
+        "head": 0,
+        "near_shoulder": 78.5,
+        "near_elbow": 0,
+        "near_arm_out": -40.0,
+        "far_shoulder": 66.0,
+        "far_elbow": 24.5,
+        "far_arm_out": -37.25,
+        "bell": 1
+      },
+      "arrow": null
+    },
+    {
+      "id": "back2",
+      "label": "Backswing",
+      "description": "Hinge back as the bell drops between your thighs in the new hand.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": 68.0,
+        "x": -16.0,
+        "y": 74.0,
+        "head": -25,
+        "near_shoulder": 30.0,
+        "near_elbow": 15.0,
+        "near_arm_out": 15.0,
+        "far_shoulder": 22.75,
+        "far_elbow": 0,
+        "far_arm_out": -10.75,
+        "bell": 1
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "float2",
+      "label": "Float",
+      "description": "Drive your hips through again to float the bell.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": -4,
+        "x": 0,
+        "y": 90.5,
+        "head": 0,
+        "near_shoulder": 66.0,
+        "near_elbow": 24.5,
+        "near_arm_out": -37.25,
+        "far_shoulder": 78.5,
+        "far_elbow": 0,
+        "far_arm_out": -40.0,
+        "bell": 1
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "switch2",
+      "label": "Switch",
+      "description": "Pass the handle back at the top of the swing.",
+      "hold_ms": 200,
+      "joints": {
+        "near_foot_x": 4.0,
+        "near_foot_y": 0,
+        "far_foot_x": 4.0,
+        "far_foot_y": 0,
+        "near_foot_z": 14.0,
+        "far_foot_z": -14.0,
+        "trunk": -4,
+        "x": 0,
+        "y": 90.5,
+        "head": 0,
+        "near_shoulder": 66.0,
+        "near_elbow": 24.5,
+        "near_arm_out": -37.25,
+        "far_shoulder": 78.5,
+        "far_elbow": 0,
+        "far_arm_out": -40.0,
+        "bell": 0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the hinge, hip snap and chest-height float with the catalog cue and both references.",
+      "Checked the handle changes hands only at the top of the swing, where the bell floats."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/alternating-single-arm-kettlebell-swing",
+      "https://us.physitrack.com/home-exercise-video/kettlebell-alternating-arm-swings"
+    ],
+    "limitations": [
+      "The loop shows continuous reps; start the set with the bell on the floor just ahead of you."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
