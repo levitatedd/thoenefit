@@ -1,0 +1,145 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "mountain-climber",
+  "title": "Mountain climber",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_foot": "ankle",
+    "far_foot": "ankle"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 350,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "plank",
+      "label": "High plank",
+      "description": "Start in a high plank, hands under your shoulders.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 72,
+        "x": 0,
+        "y": 4,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_foot_x": -121,
+        "near_foot_y": 13,
+        "far_foot_x": -121,
+        "far_foot_y": 13
+      },
+      "arrow": null
+    },
+    {
+      "id": "a",
+      "label": "Knee in",
+      "description": "Drive one knee toward your chest, keeping your hips level.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 72,
+        "x": 0,
+        "y": 4,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 105,
+        "far_hip": 0,
+        "near_knee": 115,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_foot_x": -40,
+        "near_foot_y": 22,
+        "far_foot_x": -121,
+        "far_foot_y": 13
+      },
+      "arrow": null
+    },
+    {
+      "id": "plank-b",
+      "label": "Switch",
+      "description": "Step that foot back as you switch legs.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 72,
+        "x": 0,
+        "y": 4,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_foot_x": -121,
+        "near_foot_y": 13,
+        "far_foot_x": -121,
+        "far_foot_y": 13
+      },
+      "arrow": null
+    },
+    {
+      "id": "b",
+      "label": "Other knee",
+      "description": "Drive the other knee in, then keep switching quickly.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 72,
+        "x": 0,
+        "y": 4,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 0,
+        "far_hip": 105,
+        "near_knee": 0,
+        "far_knee": 115,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_foot_x": -121,
+        "near_foot_y": 13,
+        "far_foot_x": -40,
+        "far_foot_y": 22
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "High plank with the hands under the shoulders; one knee drives toward the chest and the legs switch, the hips staying level and the hands planted.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.masterclass.com/articles/mountain-climber-exercise",
+      "https://fitbod.me/exercises/mountain-climber"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

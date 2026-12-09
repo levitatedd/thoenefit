@@ -1,0 +1,88 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "walking-knee-hug",
+  "title": "Walking knee hug",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "far_ball",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand tall",
+      "description": "Stand tall.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "far_knee": 2,
+        "near_hand_x": -8,
+        "near_hand_y": 83,
+        "far_hand_x": -8,
+        "far_hand_y": 83
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "hug",
+      "label": "Hug",
+      "description": "Bring one knee toward your chest and hold it gently with both hands.",
+      "hold_ms": 600,
+      "joints": {
+        "trunk": -3,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 45,
+        "far_shoulder": 45,
+        "near_elbow": 70,
+        "far_elbow": 70,
+        "near_hip": 140,
+        "near_knee": 150,
+        "near_ankle": 20,
+        "far_knee": 2,
+        "near_hand_x": 12,
+        "near_hand_y": 110,
+        "far_hand_x": 12,
+        "far_hand_y": 110
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall; one knee comes up toward the chest and both hands hold it at the shin; the standing leg stays straight and the back upright.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.exercise.com/exercises/walking-knee-hug/",
+      "https://www.yourhousefitness.com/blog/knee-to-chest-stretch-walking-knee-hugs"
+    ],
+    "limitations": [
+      "Shows one leg; release, step forward and repeat on the other leg."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

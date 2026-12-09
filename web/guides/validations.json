@@ -22,6 +22,16 @@
         "https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/"
       ]
     },
+    "arm-circles": {
+      "revision": "cd60a0683024",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.bodybuilding.com/exercises/arm-circles",
+        "https://www.thegymgroup.com/exercises/stretching-and-warmups-exercises/how-to-do-arm-circles"
+      ]
+    },
     "arnold-press": {
       "revision": "55e92d605770",
       "validated": "2026-12-08",
@@ -586,6 +596,16 @@
       "references": [
         "https://www.strengthlog.com/captains-chair-knee-raise/",
         "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html"
+      ]
+    },
+    "cat-cow": {
+      "revision": "7139fcb88fc6",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/",
+        "https://health.clevelandclinic.org/cat-cow-stretch"
       ]
     },
     "chest-dip": {
@@ -1219,6 +1239,16 @@
         "https://learn.athleanx.com/articles/best-tricep-cable-exercises"
       ]
     },
+    "inchworm": {
+      "revision": "dbe530d04222",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/254/inchworms/",
+        "https://www.onepeloton.com/blog/inchworm-exercise"
+      ]
+    },
     "incline-barbell-press": {
       "revision": "8a71ae57af24",
       "validated": "2026-12-08",
@@ -1287,6 +1317,16 @@
       "references": [
         "https://www.strengthlog.com/inverted-row/",
         "https://barbend.com/inverted-row-guide/"
+      ]
+    },
+    "iron-cross": {
+      "revision": "d5039c628326",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://calisthenics.github.io/exercise/iron-cross",
+        "https://fitbod.me/exercises/iron-cross"
       ]
     },
     "kettlebell-goblet-squat": {
@@ -1403,6 +1443,16 @@
         "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise"
       ]
     },
+    "leg-swings": {
+      "revision": "cbfd0360b5a9",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://fitbod.me/exercises/leg-swing",
+        "https://www.jefit.com/exercises/1419/Front-to-Back-Leg-Swings"
+      ]
+    },
     "low-to-high-cable-fly": {
       "revision": "6b78003e859a",
       "validated": "2026-12-08",
@@ -1411,6 +1461,16 @@
       "references": [
         "https://www.legionathletics.com/low-to-high-cable-fly/",
         "https://www.muscleandstrength.com/node/3815"
+      ]
+    },
+    "lunge-with-twist": {
+      "revision": "1dc06063ec29",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.masterclass.com/articles/lunge-twist-guide",
+        "https://fitbod.me/exercises/forward-lunge-with-twist"
       ]
     },
     "lying-leg-curl": {
@@ -1521,6 +1581,16 @@
       "references": [
         "https://library.theprehabguys.com/vimeo-video/band-placement-for-sidesteps/",
         "https://www.mindbodygreen.com/articles/lateral-band-walk"
+      ]
+    },
+    "mountain-climber": {
+      "revision": "16d87b6a2dcd",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.masterclass.com/articles/mountain-climber-exercise",
+        "https://fitbod.me/exercises/mountain-climber"
       ]
     },
     "neutral-grip-pull-up": {
@@ -2040,6 +2110,16 @@
         "https://www.strengthlog.com/glute-bridge/"
       ]
     },
+    "single-leg-kickback": {
+      "revision": "c470b3f5fcc9",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/fitness-exercise/donkey-kick",
+        "https://www.coachweb.com/glute-exercises/8105/donkey-kicks"
+      ]
+    },
     "single-leg-rdl": {
       "revision": "f50f0571a726",
       "validated": "2026-12-09",
@@ -2169,6 +2249,26 @@
         "https://fitnessvolt.com/smith-machine-squat/"
       ]
     },
+    "stability-ball-crunch": {
+      "revision": "ab90f26ac133",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/68/stability-ball-sit-ups-crunches/",
+        "https://www.coachweb.com/exercises/3056/how-do-perfect-crunch"
+      ]
+    },
+    "stability-ball-knee-tuck": {
+      "revision": "d0d7547cea52",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/60/stability-ball-knee-tucks/",
+        "https://www.health.harvard.edu/staying-healthy/core-exercises-knee-tuck-on-stability-ball"
+      ]
+    },
     "stability-ball-pike": {
       "revision": "2ff443102dc9",
       "validated": "2026-12-09",
@@ -2228,6 +2328,16 @@
         "https://www.nasm.org/resource-center/exercise-library/good-mornings"
       ]
     },
+    "superman": {
+      "revision": "e4befc192e7d",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/fitness/superman-exercise",
+        "https://www.masterclass.com/articles/superman-exercise-guide"
+      ]
+    },
     "tate-press": {
       "revision": "e5aefa10f6d7",
       "validated": "2026-12-08",
@@ -2235,6 +2345,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://catalystathletics.com/exercise/909/Tate-Press/"
+      ]
+    },
+    "torso-twists": {
+      "revision": "9386b639e685",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.physitrack.com/en-gb/exercise-library/how-to-perform-the-standing-twisting-exercise",
+        "https://www.webmd.com/fitness-exercise/how-to-do-trunk-rotation-exercise"
       ]
     },
     "triceps-push-up": {
@@ -2255,6 +2375,16 @@
       "references": [
         "https://powerliftingtechnique.com/waiter-curls/",
         "https://fitnessvolt.com/waiter-curl/"
+      ]
+    },
+    "walking-knee-hug": {
+      "revision": "9a35d6dfbe4c",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.exercise.com/exercises/walking-knee-hug/",
+        "https://www.yourhousefitness.com/blog/knee-to-chest-stretch-walking-knee-hugs"
       ]
     },
     "wide-grip-barbell-curl": {
@@ -2284,6 +2414,16 @@
       "references": [
         "https://www.healthline.com/health/wide-grip-pull-ups",
         "https://fitbod.me/exercises/wide-grip-pull-up"
+      ]
+    },
+    "worlds-greatest-stretch": {
+      "revision": "dc0717758310",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.onepeloton.com/blog/worlds-greatest-stretch",
+        "https://www.sweat.com/exercises/worlds-greatest-stretch"
       ]
     },
     "zottman-curl": {

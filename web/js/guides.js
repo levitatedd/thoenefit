@@ -595,6 +595,8 @@ export const RIGS3D = {
     defaults: { torso: 0, bend: 0, twist: 0, near_foot: -9, far_foot: 9, shift: 0, spread: 0, knee: 0, width: 0, turnout: 0, drop: 0, stride: 0, near_flex: 0, near_abduct: 0, near_rotate: 0, near_elbow: 0, near_palm: 0, far_flex: 0, far_abduct: 0, far_rotate: 0, far_elbow: 0, far_palm: 0 },
     // A side lunge (#346) reaches past the usual picture.
     fitWhen: ['shift'],
+    // Bodyweight moves with no load (#349: arm circles, torso twists) are framed to fit too.
+    fitBare: true,
     arrowAt: 'nearHand',
     arrowDx: -22,
     arrowFit: true, // the framing makes room for the arrow beside the hand
@@ -734,7 +736,8 @@ export function viewBoxOf(rig, guide) {
     || !!(rig.fitWhen && guide && (guide.poses || []).some((p) => rig.fitWhen.some((k) => p.joints && p.joints[k])))
     // Arms overhead reach above the usual picture (#323).
     || !!(rig.fitOver && guide && (guide.poses || []).some((p) => p.joints && (p.joints[rig.fitOver[0]] || 0) > rig.fitOver[1]));
-  if (!fit || !guide.poses || !guide.poses.length) return rig.viewBox;
+  const bare = !!(rig.fitBare && guide && !((guide.equipment || []).length));
+  if ((!fit && !bare) || !guide.poses || !guide.poses.length) return rig.viewBox;
   if (fitted.has(guide)) return fitted.get(guide);
   const [x0, y0, x1, y1] = checkLoop(guide, 10, true).box;
   const pad = 6;

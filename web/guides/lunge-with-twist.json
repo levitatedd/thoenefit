@@ -1,0 +1,131 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "lunge-with-twist",
+  "title": "Lunge with twist",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "far_toe",
+  "pins": {
+    "near_foot": "flat"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with your feet together.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "far_ankle": 2,
+        "near_foot_x": -16,
+        "near_foot_y": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "lunge",
+      "label": "Lunge",
+      "description": "Step forward into a lunge, both knees bent.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 10,
+        "far_shoulder": 10,
+        "near_elbow": 80,
+        "far_elbow": 80,
+        "near_hip": 90,
+        "near_knee": 90,
+        "far_hip": 0,
+        "far_knee": 80,
+        "far_ankle": -40,
+        "near_foot_x": 80,
+        "near_foot_y": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "twist",
+      "label": "Twist",
+      "description": "Turn your torso toward your front leg.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 10,
+        "far_shoulder": 10,
+        "near_elbow": 80,
+        "far_elbow": 80,
+        "near_hip": 90,
+        "near_knee": 90,
+        "far_hip": 0,
+        "far_knee": 80,
+        "far_ankle": -40,
+        "near_foot_x": 80,
+        "near_foot_y": 0,
+        "twist": 50
+      },
+      "arrow": null
+    },
+    {
+      "id": "centre",
+      "label": "Centre",
+      "description": "Turn back to centre, then push back to standing.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 10,
+        "far_shoulder": 10,
+        "near_elbow": 80,
+        "far_elbow": 80,
+        "near_hip": 90,
+        "near_knee": 90,
+        "far_hip": 0,
+        "far_knee": 80,
+        "far_ankle": -40,
+        "near_foot_x": 80,
+        "near_foot_y": 0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Steps forward into a lunge with both knees bent and the front knee over the ankle; the torso turns toward the front leg and back; pushes back to standing.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.masterclass.com/articles/lunge-twist-guide",
+      "https://fitbod.me/exercises/forward-lunge-with-twist"
+    ],
+    "limitations": [
+      "Shows one side; repeat with the other leg forward."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

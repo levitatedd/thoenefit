@@ -1,0 +1,90 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "arm-circles",
+  "title": "Arm circles",
+  "rig": "standing-front-v1",
+  "camera": "front-three-quarter",
+  "equipment": [],
+  "timing": {
+    "move_ms": 300,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "up",
+      "label": "Up",
+      "description": "Stand tall with your arms out to the sides; circle them up,",
+      "joints": {
+        "near_abduct": 110,
+        "far_abduct": 110,
+        "near_flex": 0,
+        "far_flex": 0,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "fwd",
+      "label": "Forward",
+      "description": "forward,",
+      "joints": {
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": 22,
+        "far_flex": 22,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "down",
+      "label": "Down",
+      "description": "down,",
+      "joints": {
+        "near_abduct": 70,
+        "far_abduct": 70,
+        "near_flex": 0,
+        "far_flex": 0,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "description": "and back. Grow the circles bigger, then reverse direction halfway.",
+      "joints": {
+        "near_abduct": 90,
+        "far_abduct": 90,
+        "near_flex": -22,
+        "far_flex": -22,
+        "near_elbow": 4,
+        "far_elbow": 4
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall with the arms out at shoulder height; the hands trace circles up, forward, down and back, then reverse.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.bodybuilding.com/exercises/arm-circles",
+      "https://www.thegymgroup.com/exercises/stretching-and-warmups-exercises/how-to-do-arm-circles"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

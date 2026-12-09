@@ -236,6 +236,20 @@
     "neutral-grip-pull-up": "neutral-grip-pull-up.json",
     "captain-s-chair-knee-raise": "captain-s-chair-knee-raise.json",
     "wide-grip-pull-up": "wide-grip-pull-up.json",
-    "hanging-knee-raise": "hanging-knee-raise.json"
+    "hanging-knee-raise": "hanging-knee-raise.json",
+    "arm-circles": "arm-circles.json",
+    "leg-swings": "leg-swings.json",
+    "worlds-greatest-stretch": "worlds-greatest-stretch.json",
+    "cat-cow": "cat-cow.json",
+    "inchworm": "inchworm.json",
+    "torso-twists": "torso-twists.json",
+    "walking-knee-hug": "walking-knee-hug.json",
+    "single-leg-kickback": "single-leg-kickback.json",
+    "superman": "superman.json",
+    "lunge-with-twist": "lunge-with-twist.json",
+    "iron-cross": "iron-cross.json",
+    "stability-ball-knee-tuck": "stability-ball-knee-tuck.json",
+    "mountain-climber": "mountain-climber.json",
+    "stability-ball-crunch": "stability-ball-crunch.json"
   }
 }
