@@ -1,0 +1,108 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bodyweight-bulgarian-split-squat",
+  "title": "Bodyweight Bulgarian split squat",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [
+    "flat-bench-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Set up",
+      "description": "Rest the top of your back foot on a bench, front foot far enough forward to balance.",
+      "hold_ms": 700,
+      "joints": {
+        "front": 24,
+        "back": -56,
+        "rearLift": 42,
+        "laces": 1,
+        "drop": 7,
+        "hipx": -6,
+        "torso": 6,
+        "shoulder": -6,
+        "elbow": 6
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Bend both knees to lower your back knee toward the floor.",
+      "joints": {
+        "front": 24,
+        "back": -56,
+        "rearLift": 42,
+        "laces": 1,
+        "drop": 18,
+        "hipx": -10,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 6
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Stop with your front thigh about level and your front foot flat.",
+      "joints": {
+        "front": 24,
+        "back": -56,
+        "rearLift": 42,
+        "laces": 1,
+        "drop": 34,
+        "hipx": -14,
+        "torso": 14,
+        "shoulder": -14,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "rise",
+      "label": "Rise",
+      "description": "Push through your whole front foot to rise, then switch sides.",
+      "joints": {
+        "front": 24,
+        "back": -56,
+        "rearLift": 42,
+        "laces": 1,
+        "drop": 17,
+        "hipx": -10,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 6
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Top of the rear foot on the bench, front foot well forward; both knees bend until the back knee nears the floor; the whole front foot drives back up.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, the bench and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/bulgarian-split-squat/",
+      "https://www.masterclass.com/articles/bulgarian-split-squat-guide"
+    ],
+    "limitations": [
+      "One side is shown; switch legs as the cue says."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
