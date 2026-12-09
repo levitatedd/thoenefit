@@ -1,0 +1,104 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bicycle-crunch",
+  "title": "Bicycle crunch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "equipment": [],
+  "timing": {
+    "move_ms": 700,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "a",
+      "label": "Elbow in",
+      "description": "With hands by your head and shoulders curled up, bring one elbow toward the opposite knee as the other leg extends.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "crunch": 28,
+        "head": 12,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -64,
+        "near_hand_y": 32,
+        "far_hand_x": -64,
+        "far_hand_y": 32,
+        "twist": 30,
+        "near_hip": 20,
+        "near_knee": 10,
+        "far_hip": 100,
+        "far_knee": 100,
+        "near_ankle": 20,
+        "far_ankle": 10
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "b",
+      "label": "Switch",
+      "description": "Switch sides in a pedaling motion.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "crunch": 28,
+        "head": 12,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -64,
+        "near_hand_y": 32,
+        "far_hand_x": -64,
+        "far_hand_y": 32,
+        "twist": -30,
+        "near_hip": 100,
+        "near_knee": 100,
+        "far_hip": 20,
+        "far_knee": 10,
+        "near_ankle": 10,
+        "far_ankle": 20
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Shoulders stay curled up with hands by the head; one knee draws in while the other leg extends; the chest turns the elbow toward the bent knee; the legs pedal between sides.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://livestrong.com/article/13776959-bicycle-crunch-exercise-guide",
+      "https://www.masterclass.com/articles/how-to-do-bicycle-crunches"
+    ],
+    "limitations": [
+      "Seen from the side, the turn shows as the shoulders turning toward and away from the viewer."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

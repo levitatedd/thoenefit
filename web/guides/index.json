@@ -205,6 +205,21 @@
     "feet-elevated-glute-bridge": "feet-elevated-glute-bridge.json",
     "single-leg-glute-bridge": "single-leg-glute-bridge.json",
     "kneeling-squat": "kneeling-squat.json",
-    "bodyweight-forward-lunge": "bodyweight-forward-lunge.json"
+    "bodyweight-forward-lunge": "bodyweight-forward-lunge.json",
+    "lying-leg-raise": "lying-leg-raise.json",
+    "crunch": "crunch.json",
+    "dead-bug": "dead-bug.json",
+    "oblique-crunch": "oblique-crunch.json",
+    "russian-twist": "russian-twist.json",
+    "sit-up": "sit-up.json",
+    "bicycle-crunch": "bicycle-crunch.json",
+    "scissor-kick": "scissor-kick.json",
+    "reverse-crunch": "reverse-crunch.json",
+    "seated-leg-pull-in": "seated-leg-pull-in.json",
+    "scissor-crossover-kick": "scissor-crossover-kick.json",
+    "flutter-kick": "flutter-kick.json",
+    "decline-crunch": "decline-crunch.json",
+    "decline-oblique-crunch": "decline-oblique-crunch.json",
+    "stability-ball-pike": "stability-ball-pike.json"
   }
 }

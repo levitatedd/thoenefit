@@ -712,13 +712,15 @@
         ]
       },
       "body-side-v1": {
-        "use": "The whole body from the side (#346): standing, kneeling, lying, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1.",
+        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot).",
         "sample": "web/guides/glute-bridge.json",
         "camera": "side",
         "equipment": [
           "step-box-v1",
           "flat-bench-v1",
-          "hyperextension-v1"
+          "hyperextension-v1",
+          "decline-bench-v1",
+          "stability-ball-v1"
         ],
         "joints": {
           "trunk": [
@@ -733,6 +735,14 @@
             -60,
             60
           ],
+          "twist": [
+            -60,
+            60
+          ],
+          "roll": [
+            -60,
+            60
+          ],
           "x": [
             -200,
             200
@@ -740,6 +750,22 @@
           "y": [
             -20,
             260
+          ],
+          "near_leg_out": [
+            -40,
+            70
+          ],
+          "far_leg_out": [
+            -40,
+            70
+          ],
+          "near_arm_out": [
+            -40,
+            180
+          ],
+          "far_arm_out": [
+            -40,
+            180
           ],
           "near_hip": [
             -60,

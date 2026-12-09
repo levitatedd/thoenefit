@@ -1,0 +1,85 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "reverse-crunch",
+  "title": "Reverse crunch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "shoulders",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "down",
+      "label": "Set",
+      "description": "Lie on your back with your knees bent at 90 degrees and arms by your sides.",
+      "hold_ms": 300,
+      "joints": {
+        "x": -54,
+        "y": 11,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "trunk": -90,
+        "near_hip": 90,
+        "far_hip": 90
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "up",
+      "label": "Curl",
+      "description": "Curl your hips off the floor toward your chest.",
+      "hold_ms": 300,
+      "joints": {
+        "x": -54,
+        "y": 11,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "near_hand_x": 8,
+        "near_hand_y": 4,
+        "far_hand_x": 8,
+        "far_hand_y": 4,
+        "trunk": -118,
+        "near_hip": 125,
+        "far_hip": 125,
+        "head": 50
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Knees stay bent at 90 degrees; the hips curl off the floor toward the chest and lower slowly; shoulders and arms stay down; no swinging.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.healthline.com/health/reverse-crunches",
+      "https://www.masterclass.com/articles/reverse-crunch-guide"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

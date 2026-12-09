@@ -319,6 +319,16 @@
         "https://www.acefitness.org/resources/everyone/blog/4918/super-charge-the-biceps-curl/"
       ]
     },
+    "bicycle-crunch": {
+      "revision": "5f592bd9a1e4",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://livestrong.com/article/13776959-bicycle-crunch-exercise-guide",
+        "https://www.masterclass.com/articles/how-to-do-bicycle-crunches"
+      ]
+    },
     "bodyweight-bulgarian-split-squat": {
       "revision": "fea2e89764d1",
       "validated": "2026-12-09",
@@ -614,6 +624,16 @@
         "https://totality360.com.au/exercises/cross-body-hammer-curl.html"
       ]
     },
+    "crunch": {
+      "revision": "0cc0bbf1bf80",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.masterclass.com/articles/crunches-exercise-guide",
+        "https://www.nike.com/a/how-to-do-crunches"
+      ]
+    },
     "cuban-rotation": {
       "revision": "b8fdc06efe53",
       "validated": "2026-12-08",
@@ -624,6 +644,16 @@
         "https://weighttraining.guide/exercises/dumbbell-cuban-rotation"
       ]
     },
+    "dead-bug": {
+      "revision": "dd23a28c4281",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/dead-bug",
+        "https://www.health.harvard.edu/exercise-and-fitness/the-many-benefits-of-the-dead-bug"
+      ]
+    },
     "deadlift": {
       "revision": "f490fdda7122",
       "validated": "2026-12-08",
@@ -631,6 +661,26 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+      ]
+    },
+    "decline-crunch": {
+      "revision": "6ed5926ab00c",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://catalystathletics.com/exercise/704/Decline-Crunch/",
+        "https://fitbod.me/exercises/decline-crunch"
+      ]
+    },
+    "decline-oblique-crunch": {
+      "revision": "3a54c3b88f80",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://fitbod.me/exercises/decline-oblique-crunch",
+        "https://www.bodybuilding.com/exercises/decline-oblique-crunch"
       ]
     },
     "dumbbell-bench-press": {
@@ -919,6 +969,16 @@
       "references": [
         "https://acefitness.org/education-and-resources/lifestyle/exercise-library/367/elevated-glute-bridge",
         "https://www.sussex.ac.uk/sport/documents/hip-bridge-feet-elevated.pdf"
+      ]
+    },
+    "flutter-kick": {
+      "revision": "904c16d0096a",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.masterclass.com/articles/flutter-kicks-workout-guide",
+        "https://coachweb.com/abs-exercises/8505/flutter-kicks"
       ]
     },
     "front-squat": {
@@ -1273,6 +1333,16 @@
         "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl"
       ]
     },
+    "lying-leg-raise": {
+      "revision": "e554dbea0ce3",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.muscleandstrength.com/exercises/lying-floor-leg-raise.html",
+        "https://stylist.co.uk/fitness-health/workouts/abdominal-core-exercise-leg-raise/474869"
+      ]
+    },
     "machine-biceps-curl": {
       "revision": "2955187c084f",
       "validated": "2026-12-08",
@@ -1371,6 +1441,16 @@
       "references": [
         "https://learn.athleanx.com/articles/no-money-curl-biceps",
         "https://www.motra.com/exercises/dumbbellNoMoneyCurl"
+      ]
+    },
+    "oblique-crunch": {
+      "revision": "53b58f4494c5",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.garagegymreviews.com/how-to-do-side-crunches",
+        "https://www.masterclass.com/articles/oblique-crunches-guide"
       ]
     },
     "one-arm-dumbbell-floor-press": {
@@ -1489,6 +1569,16 @@
         "https://www.strengthlog.com/leg-press"
       ]
     },
+    "reverse-crunch": {
+      "revision": "e50af8aa65c0",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/reverse-crunches",
+        "https://www.masterclass.com/articles/reverse-crunch-guide"
+      ]
+    },
     "reverse-dumbbell-curl": {
       "revision": "893eda7d0d3a",
       "validated": "2026-12-08",
@@ -1575,6 +1665,36 @@
         "https://catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/"
       ]
     },
+    "russian-twist": {
+      "revision": "852ae8b7b675",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/russian-twist",
+        "https://www.onepeloton.com/en-GB/blog/russian-twist"
+      ]
+    },
+    "scissor-crossover-kick": {
+      "revision": "c56f48ccd4f6",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://fitbod.me/exercises/scissor-crossover-kick",
+        "https://www.tomsguide.com/how-to/scissor-kicks-how-to-do-them-and-the-benefits-for-building-core-strength"
+      ]
+    },
+    "scissor-kick": {
+      "revision": "2a38b94ed63c",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/scissor-kicks",
+        "https://www.masterclass.com/articles/scissor-kicks-exercise-guide"
+      ]
+    },
     "seated-back-extension-machine": {
       "revision": "557766b652f6",
       "validated": "2026-12-08",
@@ -1639,6 +1759,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+      ]
+    },
+    "seated-leg-pull-in": {
+      "revision": "130c73466fa6",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://bodysolid.com/exercises/article/192/Knee_Tucks",
+        "https://www.setforset.com/blogs/news/in-and-out-abs-exercise"
       ]
     },
     "seated-rear-delt-raise": {
@@ -1780,6 +1910,16 @@
         "https://www.onepeloton.com/en-GB/blog/single-leg-deadlift"
       ]
     },
+    "sit-up": {
+      "revision": "8cdfeeebd87f",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.crossfit.com/sport/cfg21-foundations-su",
+        "https://catalystathletics.com/exercise/432/Sit-Up/"
+      ]
+    },
     "skull-crusher": {
       "revision": "fd10971c1241",
       "validated": "2026-12-08",
@@ -1887,6 +2027,16 @@
       "references": [
         "https://powerliftingtechnique.com/smith-machine-squat/",
         "https://fitnessvolt.com/smith-machine-squat/"
+      ]
+    },
+    "stability-ball-pike": {
+      "revision": "2ff443102dc9",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/61/stability-ball-pikes/",
+        "https://fitbod.me/exercises/stability-ball-pike"
       ]
     },
     "standing-bodyweight-calf-raise": {
