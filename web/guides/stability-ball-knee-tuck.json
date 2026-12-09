@@ -1,0 +1,100 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "stability-ball-knee-tuck",
+  "title": "Stability ball knee tuck",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand",
+    "near_foot": "ankle",
+    "far_foot": "ankle"
+  },
+  "ball": "feet",
+  "arrow_at": "nearKnee",
+  "arrow_dx": 0,
+  "equipment": [
+    "stability-ball-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "plank",
+      "label": "Plank",
+      "description": "Start in a push-up position with your shins on the ball.",
+      "hold_ms": 300,
+      "joints": {
+        "x": 0,
+        "y": 4,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4,
+        "near_shoulder": 90,
+        "far_shoulder": 90,
+        "near_ankle": -35,
+        "far_ankle": -35,
+        "trunk": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_foot_x": -141,
+        "near_foot_y": 64,
+        "far_foot_x": -141,
+        "far_foot_y": 64
+      },
+      "arrow": null
+    },
+    {
+      "id": "tuck",
+      "label": "Tuck",
+      "description": "Pull your knees toward your chest, rolling the ball in.",
+      "hold_ms": 400,
+      "joints": {
+        "x": 0,
+        "y": 4,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4,
+        "near_shoulder": 133,
+        "far_shoulder": 133,
+        "near_ankle": -35,
+        "far_ankle": -35,
+        "trunk": 133,
+        "near_hip": 140,
+        "far_hip": 140,
+        "near_foot_x": -95,
+        "near_foot_y": 64,
+        "far_foot_x": -95,
+        "far_foot_y": 64,
+        "near_knee": 90,
+        "far_knee": 90
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "High plank with the shins on the ball; the knees pull in toward the chest as the hips rise and the ball rolls in under the shins, then the legs extend back.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, ball contact and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/60/stability-ball-knee-tucks/",
+      "https://www.health.harvard.edu/staying-healthy/core-exercises-knee-tuck-on-stability-ball"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

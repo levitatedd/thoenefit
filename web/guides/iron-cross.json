@@ -1,0 +1,137 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "iron-cross",
+  "title": "Iron cross",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "arrow_at": "nearAnkle",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "up",
+      "label": "Legs up",
+      "description": "Lie on your back, arms out to the sides, legs raised straight up.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_arm_out": 90,
+        "far_arm_out": 90,
+        "near_hip": 90,
+        "far_hip": 90,
+        "near_knee": 4,
+        "far_knee": 4,
+        "near_ankle": 10,
+        "far_ankle": 10
+      },
+      "arrow": null
+    },
+    {
+      "id": "near",
+      "label": "One side",
+      "description": "Lower your legs to one side without lifting your shoulders.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_arm_out": 90,
+        "far_arm_out": 90,
+        "near_hip": 90,
+        "far_hip": 90,
+        "near_knee": 4,
+        "far_knee": 4,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "roll": 60
+      },
+      "arrow": null
+    },
+    {
+      "id": "up2",
+      "label": "Back up",
+      "description": "Bring them back up to the middle.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_arm_out": 90,
+        "far_arm_out": 90,
+        "near_hip": 90,
+        "far_hip": 90,
+        "near_knee": 4,
+        "far_knee": 4,
+        "near_ankle": 10,
+        "far_ankle": 10
+      },
+      "arrow": null
+    },
+    {
+      "id": "far",
+      "label": "Other side",
+      "description": "Lower them to the other side, then come back up.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_arm_out": 90,
+        "far_arm_out": 90,
+        "near_hip": 90,
+        "far_hip": 90,
+        "near_knee": 4,
+        "far_knee": 4,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "roll": -60
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "On the back with the arms out to the sides and the legs straight up; the legs lower to one side and back up, then to the other, with the shoulders down.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://calisthenics.github.io/exercise/iron-cross",
+      "https://fitbod.me/exercises/iron-cross"
+    ],
+    "limitations": [
+      "The legs are drawn lowered about 60 degrees to each side; go as low as you can control with your shoulders down."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -285,7 +285,8 @@ high end and the ankles under its rollers (contact "foot under the rollers"). Sa
 Standing, facing the camera, seen through the `front-three-quarter` camera (#362). For
 arms that move out of the side view's plane: lateral raises, upright rows, rotations
 and cross-body curls. The figure's right side (the near side, `near_` joints) is at -x,
-on the left of the picture. Feet are planted at x ±9; guides are framed to fit.
+on the left of the picture. Feet are planted at x ±9; guides are framed to fit, including
+bodyweight guides with no equipment (#349: `arm-circles`, `torso-twists`).
 
 | joint | meaning | allowed | default |
 | --- | --- | --- | --- |
@@ -570,7 +571,15 @@ dips (#345): `push-up` (anchored at the toes, hands pinned), `pike-push-up`, `be
 (anchored at the hands, heels pinned), `chest-dip` (bars), `plank-surrender` (hands stepping
 between forearm and high plank); bars (#344): `pull-up` and `hanging-leg-raise` (anchored at
 the hands on `pullup-bar-v1`), `inverted-row` (anchored at the heel, hands on `rack-bar-v1`),
-`captain-s-chair-knee-raise` (anchored at the elbows).
+`captain-s-chair-knee-raise` (anchored at the elbows).; mobility and floor transitions (#349): `cat-cow` and
+`single-leg-kickback` (anchored at the knees, hands pinned; the trunk tilts up so the
+arms stay vertical, and `crunch` with a matching trunk tilt rounds or arches the back),
+`superman`, `iron-cross` (roll), `mountain-climber` (anchored at the hands, ankles
+pinned), `inchworm` (anchored at the toes, hands stepping out and back),
+`lunge-with-twist` and `worlds-greatest-stretch` (anchored at the back toe, front foot
+pinned), `leg-swings`, `walking-knee-hug` (hands pinned to the shin),
+`stability-ball-knee-tuck` (ball under the shins) and `stability-ball-crunch` (back over
+a fixed ball, hands by the temples).
 
 Bodyweight on the other rigs (#346): `grounded-side-v1` takes no equipment for squats and
 split-stance lunges (`bodyweight-squat`, `reverse-lunge`, `bodyweight-step-up`);

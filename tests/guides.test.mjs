@@ -739,6 +739,26 @@ console.log('Format checks catch mistakes');
   const ir0 = at(ir, ir.poses[0].joints);
   const ir1 = at(ir, ir.poses[1].joints);
   check('inverted row: heels stay down and hands on the bar while the chest rises toward it', touch(ir0) && touch(ir1) && Math.abs(ir0.P.nearHand[1] - 90) < 0.05 && ir1.P.shoulderC[1] > ir0.P.shoulderC[1] + 15 && ir0.contacts.some((c) => /heel/.test(c.name)));
+  // Mobility and floor transitions (#349).
+  const cc2 = load('cat-cow');
+  const [ct, cca, ccw] = cc2.poses.map((p) => at(cc2, p.joints));
+  const backMid = (r) => (r.P.hip[1] + r.P.shoulderC[1]) / 2;
+  check('cat-cow: hands and knees stay put while the back rounds up (cat) and sags (cow)', [ct, cca, ccw].every(touch) && dist3(ct.P.nearKnee, cca.P.nearKnee) < 0.05 && dist3(ct.P.nearKnee, ccw.P.nearKnee) < 0.05
+    && Math.abs(cca.P.shoulderC[1] - ct.P.shoulderC[1]) < 3 && Math.abs(ccw.P.shoulderC[1] - ct.P.shoulderC[1]) < 3);
+  const kb = load('single-leg-kickback');
+  const kb1 = at(kb, kb.poses[1].joints);
+  check('single-leg kickback: the kicking thigh ends level with the hip, the other knee still down', touch(kb1) && Math.abs(kb1.P.nearKnee[1] - kb1.P.hip[1]) < 4 && kb1.P.farKnee[1] < 8);
+  const mc = load('mountain-climber');
+  const mcs = mc.poses.map((p) => at(mc, p.joints));
+  check('mountain climber: hands stay planted while each knee in turn drives up under the chest', mcs.every(touch) && mcs[1].P.nearKnee[0] > mcs[0].P.nearKnee[0] + 50 && mcs[3].P.farKnee[0] > mcs[0].P.farKnee[0] + 50);
+  const ic = load('iron-cross');
+  const ic1 = at(ic, ic.poses[1].joints);
+  const ic3 = at(ic, ic.poses[3].joints);
+  check('iron cross: the raised legs drop toward one side then the other', ic1.P.nearAnkle[2] > 20 && ic3.P.nearAnkle[2] < -20);
+  const bt = load('stability-ball-knee-tuck');
+  const bt0 = at(bt, bt.poses[0].joints);
+  const bt1 = at(bt, bt.poses[1].joints);
+  check('ball knee tuck: the hips rise and the knees come in as the ball rolls toward the hands', touch(bt0) && touch(bt1) && bt1.P.hip[1] > bt0.P.hip[1] + 25 && bt.poses[1].joints.near_foot_x > bt.poses[0].joints.near_foot_x + 30);
   check('roll and leg out are refused with a pinned foot; ball needs the ball and a pinned near foot', problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, roll: 20 } })) }, { slugs }).some((e) => /roll/.test(e))
     && problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, near_leg_out: 20 } })) }, { slugs }).some((e) => /leg_out/.test(e))
     && problems({ ...bridge, ball: 'feet' }, { slugs }).some((e) => /ball/.test(e)));

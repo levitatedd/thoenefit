@@ -1,0 +1,197 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "inchworm",
+  "title": "Inchworm",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_toe",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 800,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with your feet hip-width apart.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 10,
+        "far_shoulder": 10,
+        "near_elbow": 40,
+        "far_elbow": 40,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 2,
+        "far_ankle": 2,
+        "near_hand_x": 10,
+        "near_hand_y": 92.89,
+        "far_hand_x": 10,
+        "far_hand_y": 92.89
+      },
+      "arrow": null
+    },
+    {
+      "id": "fold",
+      "label": "Fold",
+      "description": "Fold forward and put your hands on the floor, knees as straight as is comfortable.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 160,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 160,
+        "far_shoulder": 160,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 160,
+        "far_hip": 160,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 2,
+        "far_ankle": 2,
+        "near_hand_x": 48,
+        "near_hand_y": 4,
+        "far_hand_x": 48,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "out",
+      "label": "Walk out",
+      "description": "Walk your hands forward one at a time,",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 114.5,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 113,
+        "far_shoulder": 113,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_hip": 80,
+        "far_hip": 80,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 21,
+        "far_ankle": 21,
+        "near_hand_x": 95.3,
+        "near_hand_y": 4,
+        "far_hand_x": 95.3,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "plank",
+      "label": "Plank",
+      "description": "out to a push-up position, wrists under your shoulders.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": 69,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 66,
+        "far_shoulder": 66,
+        "near_elbow": 20,
+        "far_elbow": 20,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": 139,
+        "near_hand_y": 4,
+        "far_hand_x": 139,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "in",
+      "label": "Walk back",
+      "description": "Walk your hands back toward your feet,",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 114.5,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 113,
+        "far_shoulder": 113,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_hip": 80,
+        "far_hip": 80,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 21,
+        "far_ankle": 21,
+        "near_hand_x": 95.3,
+        "near_hand_y": 4,
+        "far_hand_x": 95.3,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "fold2",
+      "label": "Fold",
+      "description": "then roll up to standing.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 160,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 160,
+        "far_shoulder": 160,
+        "near_elbow": 4,
+        "far_elbow": 4,
+        "near_hip": 160,
+        "far_hip": 160,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 2,
+        "far_ankle": 2,
+        "near_hand_x": 48,
+        "near_hand_y": 4,
+        "far_hand_x": 48,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "From standing the body folds forward with the hands to the floor, the hands walk out to a high plank and back in, with the knees as straight as is comfortable.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/254/inchworms/",
+      "https://www.onepeloton.com/blog/inchworm-exercise"
+    ],
+    "limitations": [
+      "Shown in place with the hands walking back in; walking the feet up to the hands instead moves you forward a body length each rep."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
