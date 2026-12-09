@@ -1,0 +1,65 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "stair-climber",
+  "title": "Stair climber",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_foot": "flat",
+    "far_foot": "flat"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [
+    "stair-climber-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 1000
+  },
+  "poses": [
+    {
+      "id": "step",
+      "label": "Step",
+      "description": "Step with your whole foot onto the next stair and stand tall without leaning on the rails.",
+      "hold_ms": 1000,
+      "joints": {
+        "trunk": 8.0,
+        "x": -6.0,
+        "y": 104.0,
+        "near_elbow": 80,
+        "far_elbow": 80,
+        "near_shoulder": -15,
+        "far_shoulder": 15,
+        "near_hip": 55.0,
+        "near_knee": 60.0,
+        "near_foot_x": 14.0,
+        "near_foot_y": 40,
+        "far_foot_x": -12.0,
+        "far_foot_y": 20
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall with a slight forward lean, one whole foot on a stair and the other stepping onto the next one up, the hands off the rails.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the frames between them for contacts, joint ranges, machine contact and framing."
+    ],
+    "references": [
+      "https://www.dummies.com/article/body-mind-spirit/physical-health-well-being/exercise-movement/cardio/how-to-use-a-stair-climber-198441",
+      "https://www.livestrong.com/article/347162-tips-on-using-the-stairmaster/"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1014,6 +1014,16 @@
         "https://www.strengthlog.com/triceps-muscles-exercises-workout/"
       ]
     },
+    "elliptical": {
+      "revision": "0d7dc0bb2a59",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.garagegymreviews.com/how-to-use-an-elliptical",
+        "https://www.livestrong.com/article/377498-proper-elliptical-posture/"
+      ]
+    },
     "ez-bar-curl": {
       "revision": "3fcf20f7f503",
       "validated": "2026-12-08",
@@ -1935,6 +1945,16 @@
         "https://catalystathletics.com/exercise/101/Romanian-Deadlift-RDL/"
       ]
     },
+    "rowing-machine": {
+      "revision": "1e26f5789028",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.concept2.com/technique",
+        "https://www.onepeloton.com/en-CA/blog/proper-rowing-machine-form"
+      ]
+    },
     "russian-twist": {
       "revision": "852ae8b7b675",
       "validated": "2026-12-09",
@@ -2349,6 +2369,16 @@
         "https://fitbod.me/exercises/stability-ball-pike"
       ]
     },
+    "stair-climber": {
+      "revision": "d9f7f5e0d731",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.dummies.com/article/body-mind-spirit/physical-health-well-being/exercise-movement/cardio/how-to-use-a-stair-climber-198441",
+        "https://www.livestrong.com/article/347162-tips-on-using-the-stairmaster/"
+      ]
+    },
     "standing-bodyweight-calf-raise": {
       "revision": "9b850a460c99",
       "validated": "2026-12-09",
@@ -2399,6 +2429,16 @@
         "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.quad-stretch-standing.acl0236"
       ]
     },
+    "stationary-bike": {
+      "revision": "8894c0af340f",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.hss.edu/health-library/move-better/set-up-exercise-bike",
+        "https://open.online.uga.edu/cycling/chapter/bikesetup"
+      ]
+    },
     "stiff-legged-good-morning": {
       "revision": "5049cc60a07a",
       "validated": "2026-12-08",
@@ -2435,6 +2475,16 @@
       "references": [
         "https://www.physitrack.com/en-gb/exercise-library/how-to-perform-the-standing-twisting-exercise",
         "https://www.webmd.com/fitness-exercise/how-to-do-trunk-rotation-exercise"
+      ]
+    },
+    "treadmill": {
+      "revision": "d88208020280",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.asics.com/gb/en-gb/running-advice/running-on-a-treadmill/",
+        "https://blog.myfitnesspal.com/6-treadmill-walking-mistakes-to-avoid/"
       ]
     },
     "triceps-push-up": {

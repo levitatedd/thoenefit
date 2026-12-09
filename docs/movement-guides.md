@@ -40,7 +40,7 @@ becomes available to guides. Claude does both (#305).
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 | `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises; glute kickback machine (#327) | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1`, `glute-kickback-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
-| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars, held stretches (#344 to #348) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, `wall-v1`, or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
+| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars, held stretches (#344 to #348) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, `wall-v1`, cardio machines (#350), or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -563,6 +563,15 @@ Guides are framed to fit their loop.
   side of a door frame (a jamb centred on `place` at z -73 to -81, with the header), because
   the near jamb would hide the body. Pins solve x and y only, so on a side wall or door frame
   pose the far arm directly and put the prop where the hand lands in every pose.
+  Cardio machines (#350), each from x = `place`: `stationary-bike-v1` (saddle top at y 98,
+  crank hub at (20, 30) with 17-long cranks, bars at (52, 112)), `elliptical-v1` (pedals and
+  handle levers pivoting at (46, 150)), `treadmill-v1` (belt top at y 12, console in front),
+  `stair-climber-v1` (stairs 20 high and 26 deep: the tread from x -26 to 0 is at y 20, the
+  next at y 40) and `rower-v1` (rail at y 22, seat top 34 under the seat anchor, foot
+  stretcher at x 92, flywheel in front). Their cranks, pedals, levers and the rowing handle
+  and chain are drawn to the pinned foot and hand targets, so they move with the body: pin
+  the balls of the feet on bike pedals, the feet flat on the elliptical, and the hands on
+  the handle.
 - Hands by the temples: pin the hands and set their targets just beside the head (about 30%
   of the way from the head toward the shoulders) in every pose, with the arms posed out
   wide (`near_shoulder` 40, `near_arm_out` 130) so the elbows bend out to the sides.
@@ -593,7 +602,10 @@ a fixed ball, hands by the temples); held stretches (#348, `"play": "hold"`): `c
 `wall-calf-stretch` and `standing-quad-stretch` (`wall-v1` ahead), `doorway-chest-stretch`
 (`"wall": "door"`) and `wall-biceps-stretch` (`"wall": "side"`, the chest turned away with
 `twist`). On `standing-front-v1`: `cross-body-shoulder-stretch` (`near_sweep` carries the
-straight arm across the chest) and `overhead-triceps-stretch`.
+straight arm across the chest) and `overhead-triceps-stretch`; cardio (#350):
+`stationary-bike`, `elliptical`, `treadmill` and `stair-climber` are single-pose setup
+pictures, `rowing-machine` loops catch, drive, finish and recovery (anchored at the seat,
+ankles pinned to the stretcher, hands to the handle).
 
 Bodyweight on the other rigs (#346): `grounded-side-v1` takes no equipment for squats and
 split-stance lunges (`bodyweight-squat`, `reverse-lunge`, `bodyweight-step-up`);
@@ -775,7 +787,8 @@ it). Fields:
   last once and stops there. The checks skip the way back from the last pose to the first,
   which is never shown. Needs at least two poses; give the last one a long `hold_ms`.
 - `poses`: 1 to 6, in order. The player loops back from the last to the first,
-  so the last pose should lead naturally into the first. Each has:
+  so the last pose should lead naturally into the first. A single pose (#350) is shown as a
+  still picture with its description and no controls. Each has:
   - `id`: lower case, unique in the file.
   - `label`: one or two words, at most 12 characters (it sits under a thumbnail).
   - `description`: one sentence, at most 160 characters, agreeing with the
@@ -880,6 +893,8 @@ The tests for the command itself are `node tests/guide-batch.test.mjs`.
   without movement.
 - A held stretch (`"play": "hold"`, #348) opens still on its held pose. Play moves from the
   setup into the hold once and stops.
+- A single-pose guide (#350, cardio machine setups) is a still picture with its
+  description: no Play, Previous, Next, status line or thumbnails.
 - Previous, Next and the pose thumbnails pause it on the chosen pose. Thumbnails
   use the same mint selected style as Pick muscle groups (#194).
 - The status line ("2 / 4 · Lift") is announced by screen readers when someone

@@ -104,7 +104,7 @@ for (const g of [...samples, ...shipped]) {
   const errs = problems(g, { slugs });
   check('passes the format checks, including contacts and fit', errs.length === 0, errs.join('; '));
   const c = checkLoop(g);
-  check(`contacts hold at every pose and between them (${c.frames} frames, worst ${c.contact.toExponential(1)})`, c.frames >= (g.play === 'hold' ? 11 : 20) && c.contact < 0.05);
+  check(`contacts hold at every pose and between them (${c.frames} frames, worst ${c.contact.toExponential(1)})`, c.frames >= (g.play === 'hold' ? 11 : g.poses.length === 1 ? 10 : 20) && c.contact < 0.05);
   check('the weights stay with the hands that hold them', c.handGap < 1e-9, String(c.handGap));
   check('the figure and equipment stay inside the picture', c.outside === 0, `${c.outside} at ${c.where2}`);
   // Limbs keep their length in 3D at every frame.
@@ -787,6 +787,23 @@ console.log('Format checks catch mistakes');
     && problems({ ...hc, play: 'hold', poses: hc.poses.slice(0, 1) }, { slugs }).some((e) => /play/.test(e))
     && problems({ ...load('wall-calf-stretch'), wall: 'floor' }, { slugs }).some((e) => /wall/.test(e))
     && problems({ ...hc, wall: 'door' }, { slugs }).some((e) => /wall/.test(e)));
+  // Cardio machines (#350).
+  const bike = pz('stationary-bike', 0);
+  const bj = load('stationary-bike').poses[0].joints;
+  const crank = (x, y) => Math.hypot(x - 20, y - 30);
+  const legSlack = (r, side) => dist3(r.P.hip, r.P[`${side}Knee`]) + dist3(r.P[`${side}Knee`], r.P[`${side}Ankle`]) - dist3(r.P.hip, r.P[`${side}Ankle`]);
+  check('stationary bike: both feet on pedals 17 from the hub, hands on the bars, the bottom knee still slightly bent', touch(bike) && Math.abs(crank(bj.near_foot_x, bj.near_foot_y) - 17) < 0.01 && Math.abs(crank(bj.far_foot_x, bj.far_foot_y) - 17) < 0.01
+    && bj.near_foot_y < 20 && legSlack(bike, 'near') > 1 && legSlack(bike, 'near') < 15, String(legSlack(bike, 'near')));
+  const sc = pz('stair-climber', 0);
+  const sj = load('stair-climber').poses[0].joints;
+  check('stair climber: each foot flat on a tread, one stair apart, hands off the rails', touch(sc) && sj.near_foot_y - sj.far_foot_y === 20 && !load('stair-climber').pins.near_hand);
+  check('treadmill and elliptical: feet on the belt or pedals; the treadmill hands swing free', touch(pz('treadmill', 0)) && touch(pz('elliptical', 0)) && !load('treadmill').pins.near_hand && load('elliptical').pins.near_hand === 'hand');
+  const rows = load('rowing-machine').poses.map((p, k) => pz('rowing-machine', k));
+  const [rc, rd, rf, rr] = rows;
+  check('rowing machine: feet stay strapped and hands on the handle at every pose', rows.every(touch) && rows.every((r) => dist3(r.P.nearAnkle, rows[0].P.nearAnkle) < 0.05));
+  check('rowing machine: arms straight at the catch, drive and recovery; legs drive first; handle to the lower ribs at the finish, leaning back', [rc, rd, rr].every((r) => dist3(r.P.nearShoulder || r.P.shoulderC, r.P.nearHand) > 55)
+    && rd.P.hip[0] < rc.P.hip[0] - 25 && rf.P.shoulderC[0] < rf.P.hip[0] && rf.P.nearHand[1] > rf.P.hip[1] + 15 && rf.P.nearHand[1] < rf.P.shoulderC[1] && rr.P.shoulderC[0] > rr.P.hip[0]);
+  check('a single-pose guide passes the checks as a still picture', ['stationary-bike', 'elliptical', 'treadmill', 'stair-climber'].every((slug) => load(slug).poses.length === 1 && problems(load(slug), { slugs }).length === 0));
 }
 
 {
