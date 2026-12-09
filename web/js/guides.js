@@ -32,7 +32,7 @@ export const RIGS = {
  * Equipment a guide can list. Each draws itself from the pose: held weights at
  * their hands, benches under the body. Which rigs support each is in RIGS3D.
  */
-export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'cable-face-v1', 'decline-bench-v1', 'chest-press-v1', 'lever-chest-press-v1', 'lever-incline-press-v1', 'lever-decline-press-v1', 'shoulder-press-v1', 'lever-shoulder-press-v1', 'dip-machine-v1', 'triceps-machine-v1', 'assisted-dip-v1', 'row-machine-v1', 'lever-row-v1', 'cable-mid-v1', 'band-mid-v1', 'assisted-pullup-v1', 'cable-crossover-high-v1', 'leg-press-v1', 'leg-press-45-v1', 'hack-squat-v1', 'leg-curl-v1', 'lying-leg-curl-v1', 'band-leg-curl-v1', 'leg-extension-v1', 'bench-leg-extension-v1', 'calf-machine-v1', 'seated-calf-v1', 'calf-block-v1', 'cable-column-v1', 'band-loop-v1', 'hip-machine-v1', 'glute-kickback-v1', 'ab-crunch-v1', 'hyperextension-v1', 'stability-ball-v1', 'dip-bars-v1'];
+export const EQUIPMENT = ['dumbbell-v1', 'dumbbell-goblet-v1', 'dumbbell-pair-v1', 'flat-bench-v1', 'barbell-v1', 'barbell-back-v1', 'lat-pulldown-v1', 'seated-row-v1', 'incline-bench-v1', 'floor-v1', 'preacher-bench-v1', 'ez-bar-v1', 'kettlebell-v1', 'thigh-brace-v1', 'smith-v1', 'kettlebell-two-hand-v1', 'cable-low-v1', 'back-extension-v1', 'step-box-v1', 'kettlebell-goblet-v1', 'cable-high-v1', 'band-high-v1', 'cable-side-v1', 'cable-low-front-v1', 'band-floor-v1', 'single-handle-v1', 'cable-crossover-v1', 'curl-machine-v1', 'cable-crossover-low-v1', 'cable-side-low-v1', 'band-behind-v1', 'band-hands-v1', 'pec-deck-v1', 'pec-deck-reverse-v1', 'cable-face-v1', 'decline-bench-v1', 'chest-press-v1', 'lever-chest-press-v1', 'lever-incline-press-v1', 'lever-decline-press-v1', 'shoulder-press-v1', 'lever-shoulder-press-v1', 'dip-machine-v1', 'triceps-machine-v1', 'assisted-dip-v1', 'row-machine-v1', 'lever-row-v1', 'cable-mid-v1', 'band-mid-v1', 'assisted-pullup-v1', 'cable-crossover-high-v1', 'leg-press-v1', 'leg-press-45-v1', 'hack-squat-v1', 'leg-curl-v1', 'lying-leg-curl-v1', 'band-leg-curl-v1', 'leg-extension-v1', 'bench-leg-extension-v1', 'calf-machine-v1', 'seated-calf-v1', 'calf-block-v1', 'cable-column-v1', 'band-loop-v1', 'hip-machine-v1', 'glute-kickback-v1', 'ab-crunch-v1', 'hyperextension-v1', 'stability-ball-v1', 'dip-bars-v1', 'pullup-bar-v1', 'rack-bar-v1', 'captains-chair-v1'];
 
 const rad = (d) => (d * Math.PI) / 180;
 const down = (a, l) => [Math.sin(rad(a)) * l, Math.cos(rad(a)) * l];
@@ -697,7 +697,7 @@ export const RIGS3D = {
     viewBox: [20, 20, 200, 216],
     origin: [118, 224],
     fit: 'always',
-    equipment: ['step-box-v1', 'flat-bench-v1', 'hyperextension-v1', 'decline-bench-v1', 'stability-ball-v1', 'dip-bars-v1'],
+    equipment: ['step-box-v1', 'flat-bench-v1', 'hyperextension-v1', 'decline-bench-v1', 'stability-ball-v1', 'dip-bars-v1', 'pullup-bar-v1', 'rack-bar-v1', 'captains-chair-v1'],
     limits: {
       trunk: [-180, 180], crunch: [-45, 80], head: [-60, 60], twist: [-60, 60], roll: [-60, 60], x: [-200, 200], y: [-20, 260],
       near_leg_out: [-40, 70], far_leg_out: [-40, 70], near_arm_out: [-40, 180], far_arm_out: [-40, 180],
@@ -1359,6 +1359,16 @@ export const BODY_PROPS = {
   // Parallel dip bars (#345): two bars 60 long centred on place, 104 high, either side of the
   // body; a hand on a bar is at y 108.
   'dip-bars-v1': { x: [-30, 30], top: 104, z: 14, bar: 4 },
+  // A pull-up bar across the body at x = place (#344), its top 226 high; a hand on it is at
+  // y 228 (the bar's centre). Hung from a beam above.
+  'pullup-bar-v1': { top: 226, z: 34, bar: 4 },
+  // A bar set low in a rack for inverted rows (#344): top 88 at x = place, between two
+  // uprights; a hand on it is at y 90.
+  'rack-bar-v1': { top: 88, z: 34, bar: 4, upright: 120 },
+  // A captain's chair (#344): forearm pads 138 high from x = place - 6 forward 40, either side
+  // of the body, and a back pad from y 96 to 196 behind them (x = place - 22). Elbows rest at
+  // (place, 142).
+  'captains-chair-v1': { pad: { x: [-6, 34], top: 138, z: 18 }, back: { x: -22, y: [96, 196] } },
 };
 /** The ball's centre for a pose. */
 function ballAt(guide, j) {
@@ -1561,6 +1571,29 @@ function bodyPropParts(rig, guide, layer, j = null) {
       out += `<g class="g-bench">${orientedBox(rig, [d.x[0] + px, d.top - d.bar, z - 2.5], [X, Y, Z], [d.x[1] - d.x[0], d.bar, 5], metal)}</g>`;
     }
   }
+  if (eq.includes('pullup-bar-v1') || eq.includes('rack-bar-v1')) {
+    const id = eq.includes('pullup-bar-v1') ? 'pullup-bar-v1' : 'rack-bar-v1';
+    const d = BODY_PROPS[id];
+    const px = placeOf(guide, id);
+    // The bar runs across the body (z); its far half and supports behind, near half in front.
+    const half = layer === 'back' ? [-d.z, 0] : [0, d.z];
+    out += `<g class="g-bench">${orientedBox(rig, [px - d.bar / 2, d.top - d.bar, half[0]], [X, Y, Z], [d.bar, d.bar, half[1] - half[0]], metal)}</g>`;
+    const zEnd = layer === 'back' ? -d.z : d.z;
+    // Both rack uprights stand behind the body so they never cover it.
+    if (id === 'rack-bar-v1' && layer === 'back') for (const z of [-d.z - 6, d.z]) out = `<g class="g-bench">${orientedBox(rig, [px - 3, 0, z], [X, Y, Z], [6, d.upright, 6], wood)}</g>` + out;
+    else out += `<g class="g-bench">${orientedBox(rig, [px - 2, d.top, zEnd + (layer === 'back' ? -4 : 0)], [X, Y, Z], [4, 26, 4], metal)}</g>`;
+  }
+  if (eq.includes('captains-chair-v1')) {
+    const c = BODY_PROPS['captains-chair-v1'];
+    const px = placeOf(guide, 'captains-chair-v1');
+    const z = layer === 'back' ? -c.pad.z : c.pad.z;
+    if (layer === 'back') {
+      out += `<g class="g-bench">${orientedBox(rig, [c.back.x + px - 8, c.back.y[0], -14], [X, Y, Z], [8, c.back.y[1] - c.back.y[0], 28], pad)}</g>`;
+      out += `<g class="g-bench">${orientedBox(rig, [c.back.x + px - 12, 0, -3], [X, Y, Z], [4, c.back.y[1], 6], metal)}</g>`;
+    }
+    out += `<g class="g-bench">${orientedBox(rig, [c.pad.x[1] + px - 4, 0, z - 2], [X, Y, Z], [4, c.pad.top - 6, 4], metal)}</g>`;
+    out += `<g class="g-bench">${orientedBox(rig, [c.pad.x[0] + px, c.pad.top - 6, z - 5], [X, Y, Z], [c.pad.x[1] - c.pad.x[0], 6, 10], pad)}</g>`;
+  }
   if (layer === 'back' && eq.includes('stability-ball-v1') && j) {
     const S = project(rig);
     const c = ballAt(guide, j);
@@ -1601,6 +1634,9 @@ function bodyPropCorners(rig, guide, j = null) {
   if (eq.includes('decline-bench-v1')) out.push(...declineBenchCorners(rig));
   if (eq.includes('stability-ball-v1') && j) { const c = S(ballAt(guide, j)); const R = BODY_PROPS['stability-ball-v1'].radius; out.push([c[0] - R, c[1] - R], [c[0] + R, c[1] + R]); }
   const corners = (x, y, z) => { for (const a of x) for (const b of y) for (const c of z) out.push(S([a, b, c])); };
+  if (eq.includes('pullup-bar-v1')) { const d = BODY_PROPS['pullup-bar-v1']; const px = placeOf(guide, 'pullup-bar-v1'); corners([px - 2, px + 2], [d.top - d.bar, d.top + 26], [-d.z, d.z]); }
+  if (eq.includes('rack-bar-v1')) { const d = BODY_PROPS['rack-bar-v1']; const px = placeOf(guide, 'rack-bar-v1'); corners([px - 3, px + 3], [0, d.upright], [-d.z, d.z]); }
+  if (eq.includes('captains-chair-v1')) { const c = BODY_PROPS['captains-chair-v1']; const px = placeOf(guide, 'captains-chair-v1'); corners([c.back.x + px - 12, c.pad.x[1] + px], [0, c.back.y[1]], [-c.pad.z, c.pad.z]); }
   if (eq.includes('dip-bars-v1')) { const d = BODY_PROPS['dip-bars-v1']; const px = placeOf(guide, 'dip-bars-v1'); corners(d.x.map((v) => v + px), [0, d.top], [-d.z, d.z]); }
   if (eq.includes('step-box-v1')) { const b = BODY_PROPS['step-box-v1'].box; const px = placeOf(guide, 'step-box-v1'); corners(b.x.map((v) => v + px), b.y, b.z); }
   if (eq.includes('flat-bench-v1')) { const b = BODY_PROPS['flat-bench-v1'].bench; const px = placeOf(guide, 'flat-bench-v1'); corners(b.x.map((v) => v + px), [0, b.top], b.z); }

@@ -30,7 +30,7 @@ export class UsageError extends Error {}
 /** Built-in exercise slugs, read from the catalog the same way the guide suite does. */
 export function catalogSlugs(root) {
   const php = readFileSync(new URL('web/private/src/Catalog.php', root), 'utf8');
-  return [...php.matchAll(/^\s*\['([a-z0-9-]+)', '[^']+', '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
+  return [...php.matchAll(/^\s*\['([a-z0-9-]+)', '(?:[^'\\]|\\.)+', '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
 }
 
 /** The command line as { slugs, blocked, batch, root }, or a UsageError. */

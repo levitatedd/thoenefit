@@ -1,0 +1,95 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "inverted-row",
+  "title": "Inverted row",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_heel",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 0,
+  "equipment": [
+    "rack-bar-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "reach",
+      "label": "Reach",
+      "description": "Lie under the bar, grip it slightly wider than your shoulders, heels on the floor and body straight.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -80,
+        "x": 125,
+        "y": 0,
+        "near_shoulder": 90,
+        "far_shoulder": 90,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_hand_x": 0,
+        "near_hand_y": 90,
+        "far_hand_x": 0,
+        "far_hand_y": 90
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Pull your chest toward the bar, then lower until your arms straighten.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -67,
+        "x": 125,
+        "y": 0,
+        "near_shoulder": 120,
+        "far_shoulder": 120,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_hand_x": 0,
+        "near_hand_y": 90,
+        "far_hand_x": 0,
+        "far_hand_y": 90
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hangs under a racked bar with heels on the floor and the body straight; the chest pulls up to the bar and lowers until the arms are straight.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, bar contact and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/inverted-row/",
+      "https://barbend.com/inverted-row-guide/"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "captain-s-chair-knee-raise",
+  "title": "Captain's chair knee raise",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "elbows",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "arrow_dx": 30,
+  "equipment": [
+    "captains-chair-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hang",
+      "label": "Support",
+      "description": "Support yourself on your forearms with your back against the pad, legs hanging.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 142,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 90,
+        "far_elbow": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 10,
+        "far_knee": 10,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 28,
+        "near_hand_y": 142,
+        "far_hand_x": 28,
+        "far_hand_y": 142
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise your knees toward your chest by curling your pelvis up, then lower slowly.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 141.3,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 88,
+        "far_elbow": 88,
+        "near_hip": 115,
+        "far_hip": 115,
+        "near_knee": 105,
+        "far_knee": 105,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 27.75,
+        "near_hand_y": 138.25,
+        "far_hand_x": 27.75,
+        "far_hand_y": 138.25,
+        "crunch": 18
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Forearms on the pads with the back against the back pad; the knees rise toward the chest as the pelvis curls up; lowers slowly.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, pad contact and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/captains-chair-knee-raise/",
+      "https://www.uwo.ca/campusrec/orientation/equipment_guides/abs.html"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

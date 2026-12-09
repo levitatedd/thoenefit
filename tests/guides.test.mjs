@@ -22,8 +22,8 @@ const v3unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0
 const v3mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
 // Built-in exercise slugs, straight from the catalog.
-const slugs = [...read('web/private/src/Catalog.php').matchAll(/^\s*\['([a-z0-9-]+)', '[^']+', '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
-check(`the catalog has built-in exercises to map guides to (${slugs.length})`, slugs.length > 100 && slugs.includes('dumbbell-curl'));
+const slugs = [...read('web/private/src/Catalog.php').matchAll(/^\s*\['([a-z0-9-]+)', '(?:[^'\\]|\\.)+', '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
+check(`the catalog has built-in exercises to map guides to (${slugs.length})`, slugs.length > 100 && slugs.includes('dumbbell-curl') && slugs.includes('captain-s-chair-knee-raise'));
 
 const index = JSON.parse(read('web/guides/index.json'));
 check('the index has the expected format', index.format === 'thoenefit-movement-guides-index' && index.version === 1 && typeof index.guides === 'object');
@@ -723,6 +723,22 @@ console.log('Format checks catch mistakes');
   const bd = load('bench-dip');
   const bd1 = at(bd, bd.poses[1].joints);
   check('bench dip: at the bottom the hips are below the bench top and in front of its edge, heels down', touch(bd1) && bd1.P.hip[1] < 44 && bd1.P.hip[0] > -20);
+  // Bars and the captain's chair (#344).
+  const pl = load('pull-up');
+  const pl0 = at(pl, pl.poses[0].joints);
+  const pl1 = at(pl, pl.poses[1].joints);
+  check('pull-up: hands stay on the bar while the chin rises to it from a full hang', touch(pl0) && touch(pl1) && Math.abs(pl0.P.nearHand[1] - 228) < 0.05 && pl1.P.head[1] > pl0.P.head[1] + 40 && pl1.P.head[1] > 200);
+  const hl = load('hanging-leg-raise');
+  const hl1 = at(hl, hl.poses[1].joints);
+  check('hanging leg raise: straight legs rise to about hip height with the hands on the bar', touch(hl1) && hl1.P.nearAnkle[1] > hl1.P.hip[1] - 25 && dist3(hl1.P.hip, hl1.P.nearAnkle) > 0.95 * (dist3(hl1.P.hip, hl1.P.nearKnee) + dist3(hl1.P.nearKnee, hl1.P.nearAnkle)));
+  const cc = load('captain-s-chair-knee-raise');
+  const cc0 = at(cc, cc.poses[0].joints);
+  const cc1 = at(cc, cc.poses[1].joints);
+  check('captain\'s chair: elbows stay on the pads while the knees rise above the hips', touch(cc0) && touch(cc1) && Math.abs(cc1.P.nearElbow[1] - 142) < 0.5 && cc1.P.nearKnee[1] > cc1.P.hip[1]);
+  const ir = load('inverted-row');
+  const ir0 = at(ir, ir.poses[0].joints);
+  const ir1 = at(ir, ir.poses[1].joints);
+  check('inverted row: heels stay down and hands on the bar while the chest rises toward it', touch(ir0) && touch(ir1) && Math.abs(ir0.P.nearHand[1] - 90) < 0.05 && ir1.P.shoulderC[1] > ir0.P.shoulderC[1] + 15 && ir0.contacts.some((c) => /heel/.test(c.name)));
   check('roll and leg out are refused with a pinned foot; ball needs the ball and a pinned near foot', problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, roll: 20 } })) }, { slugs }).some((e) => /roll/.test(e))
     && problems({ ...bridge, poses: bridge.poses.map((p) => ({ ...p, joints: { ...p.joints, near_leg_out: 20 } })) }, { slugs }).some((e) => /leg_out/.test(e))
     && problems({ ...bridge, ball: 'feet' }, { slugs }).some((e) => /ball/.test(e)));
