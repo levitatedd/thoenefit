@@ -250,6 +250,16 @@
     "iron-cross": "iron-cross.json",
     "stability-ball-knee-tuck": "stability-ball-knee-tuck.json",
     "mountain-climber": "mountain-climber.json",
-    "stability-ball-crunch": "stability-ball-crunch.json"
+    "stability-ball-crunch": "stability-ball-crunch.json",
+    "doorway-chest-stretch": "doorway-chest-stretch.json",
+    "cross-body-shoulder-stretch": "cross-body-shoulder-stretch.json",
+    "overhead-triceps-stretch": "overhead-triceps-stretch.json",
+    "wall-biceps-stretch": "wall-biceps-stretch.json",
+    "childs-pose": "childs-pose.json",
+    "standing-quad-stretch": "standing-quad-stretch.json",
+    "kneeling-hip-flexor-stretch": "kneeling-hip-flexor-stretch.json",
+    "seated-hamstring-stretch": "seated-hamstring-stretch.json",
+    "wall-calf-stretch": "wall-calf-stretch.json",
+    "cobra-stretch": "cobra-stretch.json"
   }
 }

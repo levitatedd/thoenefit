@@ -1457,9 +1457,12 @@ function guidePlayer(g, { flag = true } = {}) {
   const n = poses.length;
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const holdOf = (k) => (reduced ? 1800 : poses[k].hold_ms ?? g.timing.hold_ms);
-  let i = 0;
+  // A held stretch (#348, "play": "hold") opens on its held pose and does not loop: Play
+  // shows the setup, moves into the hold once and stops there.
+  const held = g.play === 'hold';
+  let i = held ? n - 1 : 0;
   let playing = false;
-  let userPaused = reduced; // reduced motion: still until Play is pressed
+  let userPaused = reduced || held; // reduced motion: still until Play is pressed
   let onScreen = false;
   let t0 = 0;
   let raf = 0;
@@ -1518,6 +1521,10 @@ function guidePlayer(g, { flag = true } = {}) {
       if (k >= 1) {
         i = (i + 1) % n;
         t0 = now;
+        if (held && i === n - 1) {
+          userPaused = true;
+          return stop();
+        }
         still();
         paint();
       } else {
@@ -1528,6 +1535,10 @@ function guidePlayer(g, { flag = true } = {}) {
   };
   function start() {
     if (playing) return;
+    if (held && i === n - 1) {
+      i = 0;
+      still();
+    }
     playing = true;
     t0 = performance.now();
     raf = requestAnimationFrame(frame);

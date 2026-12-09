@@ -40,7 +40,7 @@ becomes available to guides. Claude does both (#305).
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 | `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises; glute kickback machine (#327) | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1`, `glute-kickback-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
-| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars (#344 to #347) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
+| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars, held stretches (#344 to #348) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, `wall-v1`, or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -302,6 +302,7 @@ bodyweight guides with no equipment (#349: `arm-circles`, `torso-twists`).
 | `near_rotate`, `far_rotate` | the upper arm turned about its length: positive outward (external), negative inward. With the elbow bent this swings the forearm | -90 to 90 | 0 |
 | `near_elbow`, `far_elbow` | bend; 0 is a straight arm. The forearm bends forward from a hanging arm, turned by flex, abduct and rotate | 0 to 150 | 0 |
 | `near_palm`, `far_palm` | dumbbell handle: 0 front to back (neutral), 1 across (palms forward, up or toward the face) | 0 to 1 | 0 |
+| `near_sweep`, `far_sweep` | (#348) the whole arm turned about the spine after the rest: positive carries it across the chest toward the other side, negative opens it out behind. Abduct cannot do this once the arm points forward | -60 to 120 | 0 |
 
 The arm is turned in that order: flex (forward about the shoulder line), then abduct
 (out about the line through the chest), then rotate. Loads, exactly one:
@@ -555,6 +556,13 @@ Guides are framed to fit their loop.
   `rack-bar-v1` is a bar racked at y 88 (hand at y 90) between two uprights drawn behind the
   body; `captains-chair-v1` has forearm pads with their top at y 138 (elbows at y 142,
   anchor `"elbows"`) and a back pad at x -22.
+  `wall-v1` (#348) is a wall 200 high with its face at x = `place`: ahead of the figure when
+  `place` is 0 or more, behind it otherwise; a hand pressed flat on it is at x = `place`.
+  `"wall": "side"` stands it beside the body on the far side instead, its face at z -72
+  where a far arm held straight out to the side reaches; `"wall": "door"` draws only the far
+  side of a door frame (a jamb centred on `place` at z -73 to -81, with the header), because
+  the near jamb would hide the body. Pins solve x and y only, so on a side wall or door frame
+  pose the far arm directly and put the prop where the hand lands in every pose.
 - Hands by the temples: pin the hands and set their targets just beside the head (about 30%
   of the way from the head toward the shoulders) in every pose, with the arms posed out
   wide (`near_shoulder` 40, `near_arm_out` 130) so the elbows bend out to the sides.
@@ -579,7 +587,13 @@ pinned), `inchworm` (anchored at the toes, hands stepping out and back),
 `lunge-with-twist` and `worlds-greatest-stretch` (anchored at the back toe, front foot
 pinned), `leg-swings`, `walking-knee-hug` (hands pinned to the shin),
 `stability-ball-knee-tuck` (ball under the shins) and `stability-ball-crunch` (back over
-a fixed ball, hands by the temples).
+a fixed ball, hands by the temples); held stretches (#348, `"play": "hold"`): `childs-pose`
+(anchored at the knees, a middle Fold pose so the arms reach forward before they land),
+`cobra-stretch`, `seated-hamstring-stretch`, `kneeling-hip-flexor-stretch`,
+`wall-calf-stretch` and `standing-quad-stretch` (`wall-v1` ahead), `doorway-chest-stretch`
+(`"wall": "door"`) and `wall-biceps-stretch` (`"wall": "side"`, the chest turned away with
+`twist`). On `standing-front-v1`: `cross-body-shoulder-stretch` (`near_sweep` carries the
+straight arm across the chest) and `overhead-triceps-stretch`.
 
 Bodyweight on the other rigs (#346): `grounded-side-v1` takes no equipment for squats and
 split-stance lunges (`bodyweight-squat`, `reverse-lunge`, `bodyweight-step-up`);
@@ -756,6 +770,10 @@ it). Fields:
   be the rig's camera id and `equipment` lists only ids that rig supports.
 - `timing`: `move_ms` (time to move between poses, 300 to 3000) and `hold_ms`
   (pause on each pose, 200 to 3000). A pose can set its own `hold_ms`.
+- `play` (optional, #348): `"hold"` for a held stretch. The player opens on the last pose
+  (the hold) and does not play by itself; Play shows the first pose, moves through to the
+  last once and stops there. The checks skip the way back from the last pose to the first,
+  which is never shown. Needs at least two poses; give the last one a long `hold_ms`.
 - `poses`: 1 to 6, in order. The player loops back from the last to the first,
   so the last pose should lead naturally into the first. Each has:
   - `id`: lower case, unique in the file.
@@ -860,6 +878,8 @@ The tests for the command itself are `node tests/guide-batch.test.mjs`.
   away, when the app is hidden, and stops for good when the page or sheet closes.
 - People who ask for reduced motion see a still pose; Play steps through poses
   without movement.
+- A held stretch (`"play": "hold"`, #348) opens still on its held pose. Play moves from the
+  setup into the hold once and stops.
 - Previous, Next and the pose thumbnails pause it on the chosen pose. Thumbnails
   use the same mint selected style as Pick muscle groups (#194).
 - The status line ("2 / 4 · Lift") is announced by screen readers when someone

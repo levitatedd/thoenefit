@@ -1,0 +1,91 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "wall-biceps-stretch",
+  "title": "Wall biceps stretch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "play": "hold",
+  "anchor": "hip",
+  "pins": {
+    "near_foot": "flat",
+    "far_foot": "flat"
+  },
+  "place": {
+    "wall-v1": -10
+  },
+  "wall": "side",
+  "arrow_at": "shoulderC",
+  "arrow_dx": 0,
+  "equipment": [
+    "wall-v1"
+  ],
+  "timing": {
+    "move_ms": 1500,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Set up",
+      "description": "Stand side-on to the wall with your arm straight at shoulder height and your palm flat on the wall just behind you.",
+      "hold_ms": 600,
+      "joints": {
+        "x": 0,
+        "y": 90,
+        "near_shoulder": 4,
+        "far_shoulder": -10,
+        "near_elbow": 8,
+        "far_elbow": 0,
+        "far_arm_out": 90,
+        "near_foot_x": 2,
+        "near_foot_y": 0,
+        "far_foot_x": 0,
+        "far_foot_y": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "turn",
+      "label": "Turn away",
+      "description": "Keep the arm straight and the palm down, and slowly turn your chest away from the wall.",
+      "hold_ms": 3000,
+      "joints": {
+        "x": 0,
+        "y": 90,
+        "near_shoulder": 4,
+        "far_shoulder": -80,
+        "near_elbow": 8,
+        "far_elbow": 0,
+        "far_arm_out": 90,
+        "twist": 60,
+        "near_foot_x": 2,
+        "near_foot_y": 0,
+        "far_foot_x": 0,
+        "far_foot_y": 0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Side-on to the wall with the arm straight at shoulder height and the palm flat on the wall just behind; the chest turns away while the hand stays put.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected both poses and the move into the hold for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.hingehealth.com/resources/articles/bicep-stretch/",
+      "https://us.physitrack.com/home-exercise-video/bicep-stretch-against-wall"
+    ],
+    "limitations": [
+      "Shows one side; switch sides."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
