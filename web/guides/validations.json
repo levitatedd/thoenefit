@@ -298,6 +298,16 @@
         "https://www.catalystathletics.com/exercise/805/Barbell-Upright-Row/"
       ]
     },
+    "bench-dip": {
+      "revision": "4745ef8eb2b7",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/bench-dips",
+        "https://www.healthline.com/health/fitness-exercise/bench-dips"
+      ]
+    },
     "bent-over-reverse-fly": {
       "revision": "6e76572c6048",
       "validated": "2026-12-08",
@@ -568,6 +578,16 @@
         "https://sweat.com/exercises/standing-calf-raises"
       ]
     },
+    "chest-dip": {
+      "revision": "9d21d8c1b13b",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://stronglifts.com/dips/",
+        "https://www.puregym.com/exercises/chest/dips/"
+      ]
+    },
     "chest-supported-row": {
       "revision": "83192be25718",
       "validated": "2026-12-08",
@@ -681,6 +701,16 @@
       "references": [
         "https://fitbod.me/exercises/decline-oblique-crunch",
         "https://www.bodybuilding.com/exercises/decline-oblique-crunch"
+      ]
+    },
+    "diamond-push-up": {
+      "revision": "a141f6959fa5",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/56/diamond-push-up/",
+        "https://www.masterclass.com/articles/diamond-push-up-guide"
       ]
     },
     "dumbbell-bench-press": {
@@ -969,6 +999,16 @@
       "references": [
         "https://acefitness.org/education-and-resources/lifestyle/exercise-library/367/elevated-glute-bridge",
         "https://www.sussex.ac.uk/sport/documents/hip-bridge-feet-elevated.pdf"
+      ]
+    },
+    "feet-elevated-push-up": {
+      "revision": "816698e6309b",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/decline-push-up",
+        "https://www.masterclass.com/articles/decline-push-up-guide"
       ]
     },
     "flutter-kick": {
@@ -1549,6 +1589,16 @@
         "https://www.catalystathletics.com/exercise/867/Pendlay-Row/"
       ]
     },
+    "pike-push-up": {
+      "revision": "2631de5183cb",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.nasm.org/resource-center/exercise-library/pike-push-up",
+        "https://www.hingehealth.com/resources/articles/pike-push-up"
+      ]
+    },
     "pistol-squat": {
       "revision": "a5f293c8d275",
       "validated": "2026-12-09",
@@ -1559,6 +1609,16 @@
         "https://www.onepeloton.com/en-GB/blog/pistol-squat"
       ]
     },
+    "plank-surrender": {
+      "revision": "f530179d3707",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.tomsguide.com/how-to/how-to-do-up-down-plank",
+        "https://www.masterclass.com/articles/high-plank-exercise-guide"
+      ]
+    },
     "plate-loaded-leg-press": {
       "revision": "efde67a215bd",
       "validated": "2026-12-08",
@@ -1567,6 +1627,16 @@
       "references": [
         "https://www.skelcore.com/guides/45-degree-leg-press-mastering-form-angles",
         "https://www.strengthlog.com/leg-press"
+      ]
+    },
+    "push-up": {
+      "revision": "2bb3389c1d6c",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.acefitness.org/resources/everyone/exercise-library/220/push-up/",
+        "https://www.masterclass.com/articles/plank-push-up-guide"
       ]
     },
     "reverse-crunch": {
@@ -2095,6 +2165,16 @@
       "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
       "references": [
         "https://catalystathletics.com/exercise/909/Tate-Press/"
+      ]
+    },
+    "triceps-push-up": {
+      "revision": "4ba9d1558301",
+      "validated": "2026-12-09",
+      "by": "Claude (agent)",
+      "checks": "Rendered sheet and in-between frames inspected; setup, grip, contacts, range and path compared with the written cue and the references; descriptions agree with the cue.",
+      "references": [
+        "https://www.healthline.com/health/fitness-exercise/push-ups-for-triceps",
+        "https://www.coachweb.com/bodyweight-exercises/7297/how-to-do-a-diamond-push-up"
       ]
     },
     "waiter-curl": {

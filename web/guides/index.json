@@ -220,6 +220,14 @@
     "flutter-kick": "flutter-kick.json",
     "decline-crunch": "decline-crunch.json",
     "decline-oblique-crunch": "decline-oblique-crunch.json",
-    "stability-ball-pike": "stability-ball-pike.json"
+    "stability-ball-pike": "stability-ball-pike.json",
+    "chest-dip": "chest-dip.json",
+    "push-up": "push-up.json",
+    "feet-elevated-push-up": "feet-elevated-push-up.json",
+    "pike-push-up": "pike-push-up.json",
+    "bench-dip": "bench-dip.json",
+    "diamond-push-up": "diamond-push-up.json",
+    "triceps-push-up": "triceps-push-up.json",
+    "plank-surrender": "plank-surrender.json"
   }
 }
