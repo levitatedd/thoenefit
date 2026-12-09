@@ -1,0 +1,97 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "stability-ball-pike",
+  "title": "Stability ball pike",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand",
+    "near_foot": "ankle",
+    "far_foot": "ankle"
+  },
+  "ball": "feet",
+  "arrow_at": "hip",
+  "equipment": [
+    "stability-ball-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "plank",
+      "label": "Plank",
+      "description": "Start in a push-up position with your shins on the ball.",
+      "hold_ms": 300,
+      "joints": {
+        "x": 0,
+        "y": 4,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4,
+        "near_shoulder": 90,
+        "far_shoulder": 90,
+        "near_ankle": -35,
+        "far_ankle": -35,
+        "trunk": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_foot_x": -141,
+        "near_foot_y": 64,
+        "far_foot_x": -141,
+        "far_foot_y": 64
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "pike",
+      "label": "Pike",
+      "description": "Lift your hips high, rolling the ball toward your hands.",
+      "hold_ms": 300,
+      "joints": {
+        "x": 0,
+        "y": 4,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4,
+        "near_shoulder": 158,
+        "far_shoulder": 158,
+        "near_ankle": -35,
+        "far_ankle": -35,
+        "trunk": 158,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_foot_x": -87,
+        "near_foot_y": 64,
+        "far_foot_x": -87,
+        "far_foot_y": 64
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands under the shoulders and the lower legs on the ball in a straight plank; the hips lift high as the ball rolls toward the hands, then lower back to the plank.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/61/stability-ball-pikes/",
+      "https://fitbod.me/exercises/stability-ball-pike"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

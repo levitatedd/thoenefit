@@ -1,0 +1,108 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bench-dip",
+  "title": "Bench dip",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand",
+    "near_foot": "heel",
+    "far_foot": "heel"
+  },
+  "place": {
+    "flat-bench-v1": -80
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 30,
+  "equipment": [
+    "flat-bench-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Extend",
+      "description": "Sit on the bench edge, hands beside your hips, then slide off with straight arms and legs out.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -6,
+        "x": -24,
+        "y": 48,
+        "near_shoulder": -22,
+        "far_shoulder": -22,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_hip": 75,
+        "far_hip": 75,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": -10,
+        "far_ankle": -10,
+        "near_hand_x": -24,
+        "near_hand_y": 48,
+        "far_hand_x": -24,
+        "far_hand_y": 48,
+        "near_foot_x": 58,
+        "near_foot_y": 0,
+        "far_foot_x": 58,
+        "far_foot_y": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Bend your elbows straight back to lower your hips toward the floor.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 14,
+        "x": -24,
+        "y": 48,
+        "near_shoulder": -85,
+        "far_shoulder": -85,
+        "near_elbow": 95,
+        "far_elbow": 95,
+        "near_hip": 95,
+        "far_hip": 95,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": -10,
+        "far_ankle": -10,
+        "near_hand_x": -24,
+        "near_hand_y": 48,
+        "far_hand_x": -24,
+        "far_hand_y": 48,
+        "near_foot_x": 58,
+        "near_foot_y": 0,
+        "far_foot_x": 58,
+        "far_foot_y": 0
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands on the bench edge behind the hips with the heels on the floor; the elbows bend straight back to lower the hips, then the arms straighten; the hips stay close to the bench.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, bench contact and framing."
+    ],
+    "references": [
+      "https://www.nasm.org/resource-center/exercise-library/bench-dips",
+      "https://www.healthline.com/health/fitness-exercise/bench-dips"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "plank-surrender",
+  "title": "Plank surrender",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_toe",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 30,
+  "equipment": [],
+  "timing": {
+    "move_ms": 700,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hands",
+      "label": "High plank",
+      "description": "Start in a high plank, hands under your shoulders.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 69,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 69,
+        "far_shoulder": 69,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -6,
+        "near_hand_y": 4,
+        "far_hand_x": -6,
+        "far_hand_y": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "One forearm",
+      "description": "Lower to one forearm, keeping your hips steady.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 74,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 40,
+        "far_shoulder": 90,
+        "near_elbow": 20,
+        "far_elbow": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -6,
+        "near_hand_y": 4,
+        "far_hand_x": 22,
+        "far_hand_y": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "forearm",
+      "label": "Forearms",
+      "description": "Lower the other forearm into a forearm plank.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 80.5,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 90,
+        "far_shoulder": 90,
+        "near_elbow": 90,
+        "far_elbow": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": 22,
+        "near_hand_y": 4,
+        "far_hand_x": 22,
+        "far_hand_y": 4
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "one",
+      "label": "One hand",
+      "description": "Press back up one hand at a time.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 74,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 40,
+        "far_shoulder": 90,
+        "near_elbow": 20,
+        "far_elbow": 90,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -6,
+        "near_hand_y": 4,
+        "far_hand_x": 22,
+        "far_hand_y": 4
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Starts in a high plank; lowers to one forearm then the other with the elbows under the shoulders, then presses back up one hand at a time; the hips stay level and the body stays in one line.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.tomsguide.com/how-to/how-to-do-up-down-plank",
+      "https://www.masterclass.com/articles/high-plank-exercise-guide"
+    ],
+    "limitations": [
+      "From the side, one arm at a time shows as the near arm leading; the slight sideways tilt of the shoulders is not drawn."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

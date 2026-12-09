@@ -1,0 +1,109 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bodyweight-step-up",
+  "title": "Bodyweight step-up",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [
+    "step-box-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "plant",
+      "label": "Foot up",
+      "description": "Plant your whole front foot on a stable step or box.",
+      "hold_ms": 700,
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "drop": 4,
+        "hipx": 2,
+        "back": -8,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "drive",
+      "label": "Stand up",
+      "description": "Stand up using the top leg, without pushing off the floor.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 8,
+        "rearLift": 8,
+        "toes": 20,
+        "drop": -11,
+        "hipx": 18,
+        "torso": 12,
+        "shoulder": -12,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Stand tall on the step.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 28,
+        "rearLift": 36,
+        "drop": -34,
+        "hipx": 30,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Step the back foot down and lower yourself slowly.",
+      "joints": {
+        "front": 30,
+        "lift": 36,
+        "back": 6,
+        "rearLift": 10,
+        "toes": 25,
+        "drop": -14,
+        "hipx": 16,
+        "torso": 10,
+        "shoulder": -10,
+        "elbow": 6
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Whole front foot planted on the box; the top leg does the work to stand tall on the box; the back foot steps down slowly.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, the box and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/step-up/",
+      "https://www.muscleandstrength.com/exercises/bodyweight-step-up.html"
+    ],
+    "limitations": [
+      "One side is shown; switch legs as the cue says."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

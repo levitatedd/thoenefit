@@ -1,0 +1,173 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "decline-oblique-crunch",
+  "title": "Decline oblique crunch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand",
+    "near_foot": "ankle",
+    "far_foot": "ankle"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 18,
+  "equipment": [
+    "decline-bench-v1"
+  ],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "down",
+      "label": "Lie back",
+      "description": "Hook your feet on a decline bench and lie back, hands by your temples.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -108,
+        "x": 0,
+        "y": 66,
+        "near_foot_x": 40,
+        "near_foot_y": 50,
+        "far_foot_x": 40,
+        "far_foot_y": 50,
+        "near_hip": 60,
+        "far_hip": 60,
+        "near_knee": 100,
+        "far_knee": 100,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -65,
+        "near_hand_y": 45,
+        "far_hand_x": -65,
+        "far_hand_y": 45
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "a",
+      "label": "Curl, turn",
+      "description": "Curl up and turn one shoulder toward the opposite knee.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -108,
+        "x": 0,
+        "y": 66,
+        "near_foot_x": 40,
+        "near_foot_y": 50,
+        "far_foot_x": 40,
+        "far_foot_y": 50,
+        "near_hip": 60,
+        "far_hip": 60,
+        "near_knee": 100,
+        "far_knee": 100,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -66,
+        "near_hand_y": 74,
+        "far_hand_x": -66,
+        "far_hand_y": 74,
+        "crunch": 40,
+        "head": 12,
+        "twist": 32
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "down2",
+      "label": "Lower",
+      "description": "Lower slowly.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -108,
+        "x": 0,
+        "y": 66,
+        "near_foot_x": 40,
+        "near_foot_y": 50,
+        "far_foot_x": 40,
+        "far_foot_y": 50,
+        "near_hip": 60,
+        "far_hip": 60,
+        "near_knee": 100,
+        "far_knee": 100,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -65,
+        "near_hand_y": 45,
+        "far_hand_x": -65,
+        "far_hand_y": 45
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "b",
+      "label": "Other side",
+      "description": "Curl up and turn the other shoulder toward the opposite knee.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -108,
+        "x": 0,
+        "y": 66,
+        "near_foot_x": 40,
+        "near_foot_y": 50,
+        "far_foot_x": 40,
+        "far_foot_y": 50,
+        "near_hip": 60,
+        "far_hip": 60,
+        "near_knee": 100,
+        "far_knee": 100,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_hand_x": -66,
+        "near_hand_y": 74,
+        "far_hand_x": -66,
+        "far_hand_y": 74,
+        "crunch": 40,
+        "head": 12,
+        "twist": -32
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Feet hooked under the rollers and the back on the decline pad; each rep curls up and turns one shoulder toward the opposite knee, lowering between sides.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/decline-oblique-crunch",
+      "https://www.bodybuilding.com/exercises/decline-oblique-crunch"
+    ],
+    "limitations": [
+      "Seen from the side, the turn shows as the shoulders turning toward and away from the viewer."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

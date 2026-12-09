@@ -1,0 +1,95 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "diamond-push-up",
+  "title": "Diamond push-up",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_toe",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 30,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Plank",
+      "description": "Place your hands together under your chest, thumbs and index fingers touching, in a straight plank.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 69,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -13,
+        "near_hand_y": 4,
+        "far_hand_x": -13,
+        "far_hand_y": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Lower your chest to your hands, elbows close to your sides, then press back up.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 84,
+        "x": -150,
+        "y": 0,
+        "near_shoulder": 0,
+        "far_shoulder": 0,
+        "near_elbow": 110,
+        "far_elbow": 110,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 40,
+        "far_ankle": 40,
+        "near_hand_x": -13,
+        "near_hand_y": 4,
+        "far_hand_x": -13,
+        "far_hand_y": 4
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands together under the chest in a diamond; the body stays in one line; the elbows bend back close to the sides as the chest lowers to the hands.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/56/diamond-push-up/",
+      "https://www.masterclass.com/articles/diamond-push-up-guide"
+    ],
+    "limitations": [
+      "From the side the hands overlap, so the diamond shape itself is not visible."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

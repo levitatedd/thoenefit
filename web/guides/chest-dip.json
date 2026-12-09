@@ -1,0 +1,97 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "chest-dip",
+  "title": "Chest dip",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 34,
+  "equipment": [
+    "dip-bars-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Top",
+      "description": "Support yourself on the bars with straight arms, knees bent, leaning forward slightly.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 12,
+        "x": 0,
+        "y": 108,
+        "near_shoulder": 14,
+        "far_shoulder": 14,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_hip": -15,
+        "far_hip": -15,
+        "near_knee": 85,
+        "far_knee": 85,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 108,
+        "far_hand_x": 0,
+        "far_hand_y": 108
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Lean forward and bend your elbows until your upper arms are about parallel to the floor, then press up.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 35,
+        "x": 0,
+        "y": 108,
+        "near_shoulder": -55,
+        "far_shoulder": -55,
+        "near_elbow": 90,
+        "far_elbow": 90,
+        "near_hip": -5,
+        "far_hip": -5,
+        "near_knee": 85,
+        "far_knee": 85,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 108,
+        "far_hand_x": 0,
+        "far_hand_y": 108
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Supported on straight arms on parallel bars with knees bent; the torso leans forward as the elbows bend back and the shoulders lower to about elbow height, then the arms press back to straight.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, bar contact and framing."
+    ],
+    "references": [
+      "https://stronglifts.com/dips/",
+      "https://www.puregym.com/exercises/chest/dips/"
+    ],
+    "limitations": [
+      "The near and far bars overlap from the side."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

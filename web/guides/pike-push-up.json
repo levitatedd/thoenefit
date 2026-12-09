@@ -1,0 +1,93 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "pike-push-up",
+  "title": "Pike push-up",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_toe",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "neck",
+  "arrow_dx": 26,
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Pike",
+      "description": "Walk your feet in so your hips are high and your body makes an upside-down V.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 140,
+        "x": -100,
+        "y": 0,
+        "near_shoulder": 180,
+        "far_shoulder": 180,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_hip": 115,
+        "far_hip": 115,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Bend your elbows to lower the top of your head toward the floor between your hands.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 137,
+        "x": -100,
+        "y": 0,
+        "near_shoulder": 60,
+        "far_shoulder": 60,
+        "near_elbow": 100,
+        "far_elbow": 100,
+        "near_hip": 90,
+        "far_hip": 90,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 10,
+        "far_ankle": 10,
+        "near_hand_x": 0,
+        "near_hand_y": 4,
+        "far_hand_x": 0,
+        "far_hand_y": 4
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands and toes on the floor with the hips high in an inverted V; the elbows bend to bring the head toward the floor between the hands and press back up; the hips stay high.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.nasm.org/resource-center/exercise-library/pike-push-up",
+      "https://www.hingehealth.com/resources/articles/pike-push-up"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

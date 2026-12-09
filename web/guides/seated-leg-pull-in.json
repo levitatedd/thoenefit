@@ -1,0 +1,90 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "seated-leg-pull-in",
+  "title": "Seated leg pull-in",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "seat",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "equipment": [],
+  "timing": {
+    "move_ms": 800,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "out",
+      "label": "Extend",
+      "description": "Sit leaning back on your hands with your legs extended just off the floor.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -38,
+        "x": 0,
+        "y": 3,
+        "near_hand_x": -34,
+        "near_hand_y": 4,
+        "far_hand_x": -34,
+        "far_hand_y": 4,
+        "near_shoulder": -40,
+        "far_shoulder": -40,
+        "near_ankle": 20,
+        "far_ankle": 20,
+        "near_hip": 62,
+        "far_hip": 62,
+        "near_knee": 10,
+        "far_knee": 10
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "in",
+      "label": "Pull in",
+      "description": "Pull your knees toward your chest as your chest comes forward.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": -28,
+        "x": 0,
+        "y": 3,
+        "near_hand_x": -34,
+        "near_hand_y": 4,
+        "far_hand_x": -34,
+        "far_hand_y": 4,
+        "near_shoulder": -40,
+        "far_shoulder": -40,
+        "near_ankle": 20,
+        "far_ankle": 20,
+        "near_hip": 125,
+        "far_hip": 125,
+        "near_knee": 105,
+        "far_knee": 105
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated on the floor leaning back on the hands; legs extend just off the floor and the knees pull in toward the chest without the feet touching down.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://bodysolid.com/exercises/article/192/Knee_Tucks",
+      "https://www.setforset.com/blogs/news/in-and-out-abs-exercise"
+    ],
+    "limitations": [
+      "Shown on the floor; the same move works from the edge of a bench."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

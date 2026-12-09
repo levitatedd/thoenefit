@@ -1,0 +1,21 @@
+{
+  "batch": "#346",
+  "slugs": [
+    "bodyweight-squat",
+    "back-extension",
+    "single-leg-rdl",
+    "bodyweight-step-up",
+    "reverse-lunge",
+    "glute-bridge",
+    "single-leg-calf-raise",
+    "standing-bodyweight-calf-raise",
+    "bodyweight-bulgarian-split-squat",
+    "pistol-squat",
+    "side-lunge",
+    "feet-elevated-glute-bridge",
+    "single-leg-glute-bridge",
+    "kneeling-squat",
+    "bodyweight-forward-lunge"
+  ],
+  "blocked": {}
+}
