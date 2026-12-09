@@ -273,6 +273,11 @@
     "kneeling-hip-flexor-stretch": "6a7737a477e68fa79c65e01a58e1c2bf4c0d8730f0a0c65f326824cd198d53f8",
     "seated-hamstring-stretch": "93d491d19f4d1e701735744f9a7fe4c45b644103679d8148ef3dc0c71282ed3f",
     "wall-calf-stretch": "07a65277a1a15826b764e11036e5a8c15b963212e6d23d0d5609d22bcb3d356d",
-    "cobra-stretch": "4a6e28567ec896995936f2ca06d605de2c861dd79aa4bc6513dfd17ed35b2cc3"
+    "cobra-stretch": "4a6e28567ec896995936f2ca06d605de2c861dd79aa4bc6513dfd17ed35b2cc3",
+    "stationary-bike": "fb996cfb77e3ad8bbb3f42c82552007f1fafd5b3819764ea3b325f2bcd0d37dc",
+    "elliptical": "6742cdabf9382fb339669a9d9e44b03eb49f934ad70c462ac631e323213fed0f",
+    "treadmill": "31d9a1976d994b5c377f7b55247125ca4a0c87a09375ab9fe7a807a0d6d5afbd",
+    "rowing-machine": "869549db7c34abdbb90729e829dcb568e646148b4f68007c3babaf30552eb6be",
+    "stair-climber": "61ad39b73bfc108f42e3731d679a547fa33a550fcb1493bd46641885eb194807"
   }
 }

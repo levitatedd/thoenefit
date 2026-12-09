@@ -1462,7 +1462,9 @@ function guidePlayer(g, { flag = true } = {}) {
   const held = g.play === 'hold';
   let i = held ? n - 1 : 0;
   let playing = false;
-  let userPaused = reduced || held; // reduced motion: still until Play is pressed
+  // A single pose (#350: how to set up a cardio machine) is a still picture with no controls.
+  const single = n === 1;
+  let userPaused = reduced || held || single; // reduced motion: still until Play is pressed
   let onScreen = false;
   let t0 = 0;
   let raf = 0;
@@ -1501,13 +1503,13 @@ function guidePlayer(g, { flag = true } = {}) {
   const card = h('section', { class: 'guide', 'aria-label': `Movement guide: ${g.title}` },
     h('div', { class: 'guide-head' }, h('h3', {}, 'Show movement'), h('p', { class: 'muted small' }, g.title)),
     stage,
-    h('div', { class: 'guide-controls' },
+    !single && h('div', { class: 'guide-controls' },
       h('button', { type: 'button', class: 'btn ghost guide-step', 'aria-label': 'Previous pose', onclick: () => go(i - 1) }, icon('back', 18), 'Previous'),
       play,
       h('button', { type: 'button', class: 'btn ghost guide-step guide-next', 'aria-label': 'Next pose', onclick: () => go(i + 1) }, 'Next', icon('back', 18))),
-    status,
+    !single && status,
     desc,
-    thumbRow,
+    !single && thumbRow,
     flag && g.exercise && flagGuide(g, () => poses[i].id));
   // Gone from the page (a sheet closed, another screen opened): stop for good.
   const gone = () => seen && !card.isConnected;

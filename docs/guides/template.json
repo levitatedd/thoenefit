@@ -720,7 +720,7 @@
         ]
       },
       "body-side-v1": {
-        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot). wall-v1 (#348): a wall with its face at x = place; \"wall\": \"side\" puts it beside the body on the far side, \"wall\": \"door\" draws the far side of a door frame.",
+        "use": "The whole body from the side (#346, #347): standing, kneeling, lying, sitting, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. twist turns the shoulders and arms about the spine, roll drops free legs to one side, *_leg_out and *_arm_out turn a free limb out from the midline. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1, decline-bench-v1, dip-bars-v1 (parallel bars, a hand on a bar at y 108), stability-ball-v1 (\"ball\": \"feet\" rolls it under a pinned near foot). wall-v1 (#348): a wall with its face at x = place; \"wall\": \"side\" puts it beside the body on the far side, \"wall\": \"door\" draws the far side of a door frame. Cardio machines (#350): stationary-bike-v1, elliptical-v1, treadmill-v1, stair-climber-v1 and rower-v1; cranks, pedals and the rowing handle are drawn to the pinned foot and hand targets.",
         "sample": "web/guides/glute-bridge.json",
         "camera": "side",
         "equipment": [
@@ -733,7 +733,12 @@
           "pullup-bar-v1",
           "rack-bar-v1",
           "captains-chair-v1",
-          "wall-v1"
+          "wall-v1",
+          "stationary-bike-v1",
+          "elliptical-v1",
+          "treadmill-v1",
+          "stair-climber-v1",
+          "rower-v1"
         ],
         "joints": {
           "trunk": [

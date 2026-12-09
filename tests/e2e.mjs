@@ -1680,9 +1680,17 @@ console.log('Squat, bench press and row guides in the real player (#261)');
     await page.reload();
     await page.waitForSelector('.guide .guide-figure');
     await page.evaluate(() => document.querySelector('.guide').scrollIntoView({ block: 'center' }));
-    const before = await page.textContent('.guide-status');
+    const spec = JSON.parse(samples[slug]);
+    if (spec.poses.length === 1) {
+      // A single pose (#350: setting up a cardio machine) is a still picture: no controls.
+      const still = await page.evaluate(() => ({ controls: document.querySelectorAll('.guide .guide-play, .guide .guide-step, .guide .guide-thumb, .guide .guide-status').length, desc: document.querySelector('.guide .guide-desc')?.textContent || '', label: document.querySelector('.guide-stage svg')?.getAttribute('aria-label') || '' }));
+      check(`${ex.name} shows a still picture with its description and no play controls`, still.controls === 0 && still.desc === spec.poses[0].description && still.label.includes(spec.poses[0].label), JSON.stringify(still));
+    }
+    const before = spec.poses.length === 1 ? '' : await page.textContent('.guide-status');
     const n = (await page.locator('.guide-thumb').count());
-    if (JSON.parse(samples[slug]).play === 'hold') {
+    if (spec.poses.length === 1) {
+      // nothing plays
+    } else if (spec.play === 'hold') {
       // A held stretch (#348) opens still on its held pose; Play moves into it once and stops.
       const last = `${n} / ${n}`;
       if (slug === 'childs-pose') await page.waitForTimeout(2500);

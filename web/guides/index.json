@@ -260,6 +260,11 @@
     "kneeling-hip-flexor-stretch": "kneeling-hip-flexor-stretch.json",
     "seated-hamstring-stretch": "seated-hamstring-stretch.json",
     "wall-calf-stretch": "wall-calf-stretch.json",
-    "cobra-stretch": "cobra-stretch.json"
+    "cobra-stretch": "cobra-stretch.json",
+    "stationary-bike": "stationary-bike.json",
+    "elliptical": "elliptical.json",
+    "treadmill": "treadmill.json",
+    "rowing-machine": "rowing-machine.json",
+    "stair-climber": "stair-climber.json"
   }
 }
