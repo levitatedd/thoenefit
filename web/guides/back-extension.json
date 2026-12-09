@@ -1,0 +1,117 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "back-extension",
+  "title": "Back extension",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_ankle",
+  "equipment": [
+    "hyperextension-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "top",
+      "label": "Line",
+      "description": "With the pad just below your hip crease, hold your body in one straight line.",
+      "hold_ms": 700,
+      "joints": {
+        "x": 0,
+        "y": 30,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_shoulder": 14,
+        "far_shoulder": 14,
+        "near_elbow": 160,
+        "far_elbow": 160,
+        "trunk": 45,
+        "near_hip": 0,
+        "far_hip": 0
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "lower",
+      "label": "Lower",
+      "description": "Hinge at your hips to lower your torso with a straight back.",
+      "joints": {
+        "x": 0,
+        "y": 30,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_shoulder": 14,
+        "far_shoulder": 14,
+        "near_elbow": 160,
+        "far_elbow": 160,
+        "trunk": 95,
+        "near_hip": 50,
+        "far_hip": 50
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "bottom",
+      "label": "Bottom",
+      "description": "Stop when you feel a stretch in your hamstrings, back still straight.",
+      "hold_ms": 500,
+      "joints": {
+        "x": 0,
+        "y": 30,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_shoulder": 14,
+        "far_shoulder": 14,
+        "near_elbow": 160,
+        "far_elbow": 160,
+        "trunk": 135,
+        "near_hip": 90,
+        "far_hip": 90
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "rise",
+      "label": "Rise",
+      "description": "Rise until your body forms a line again, squeezing your glutes at the top.",
+      "joints": {
+        "x": 0,
+        "y": 30,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_shoulder": 14,
+        "far_shoulder": 14,
+        "near_elbow": 160,
+        "far_elbow": 160,
+        "trunk": 85,
+        "near_hip": 40,
+        "far_hip": 40
+      },
+      "arrow": "up"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "45-degree bench with the ankles under the roller and the pad below the hip crease; the legs stay still while the torso hinges down with a flat back to a hamstring stretch and back up to a straight line, not past it; arms crossed on the chest.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, the bench and framing."
+    ],
+    "references": [
+      "https://www.healthline.com/health/back-extension-exercise",
+      "https://us.physitrack.com/home-exercise-video/45-degree-back-extension"
+    ],
+    "limitations": [
+      "Arms are crossed over the chest; the cue does not set them."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

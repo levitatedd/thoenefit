@@ -562,6 +562,10 @@
           "spread": [
             0,
             45
+          ],
+          "shift": [
+            -40,
+            40
           ]
         },
         "defaults": {
@@ -706,6 +710,110 @@
           "web/guides/leg-curl.json",
           "web/guides/machine-calf-raise.json"
         ]
+      },
+      "body-side-v1": {
+        "use": "The whole body from the side (#346): standing, kneeling, lying, hanging or braced on the hands, facing right. Every joint is posed; anchor (one body point) is held at x, y; hands and feet named in pins are solved to their *_x/_y targets. Props: step-box-v1, flat-bench-v1 (moved along x by place), hyperextension-v1.",
+        "sample": "web/guides/glute-bridge.json",
+        "camera": "side",
+        "equipment": [
+          "step-box-v1",
+          "flat-bench-v1",
+          "hyperextension-v1"
+        ],
+        "joints": {
+          "trunk": [
+            -180,
+            180
+          ],
+          "crunch": [
+            -45,
+            80
+          ],
+          "head": [
+            -60,
+            60
+          ],
+          "x": [
+            -200,
+            200
+          ],
+          "y": [
+            -20,
+            260
+          ],
+          "near_hip": [
+            -60,
+            170
+          ],
+          "far_hip": [
+            -60,
+            170
+          ],
+          "near_knee": [
+            0,
+            165
+          ],
+          "far_knee": [
+            0,
+            165
+          ],
+          "near_ankle": [
+            -40,
+            90
+          ],
+          "far_ankle": [
+            -40,
+            90
+          ],
+          "near_shoulder": [
+            -120,
+            230
+          ],
+          "far_shoulder": [
+            -120,
+            230
+          ],
+          "near_elbow": [
+            0,
+            160
+          ],
+          "far_elbow": [
+            0,
+            160
+          ],
+          "near_hand_x": [
+            -250,
+            250
+          ],
+          "near_hand_y": [
+            -20,
+            260
+          ],
+          "far_hand_x": [
+            -250,
+            250
+          ],
+          "far_hand_y": [
+            -20,
+            260
+          ],
+          "near_foot_x": [
+            -250,
+            250
+          ],
+          "near_foot_y": [
+            -20,
+            260
+          ],
+          "far_foot_x": [
+            -250,
+            250
+          ],
+          "far_foot_y": [
+            -20,
+            260
+          ]
+        }
       }
     },
     "check": [

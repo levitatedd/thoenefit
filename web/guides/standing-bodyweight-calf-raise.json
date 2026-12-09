@@ -1,0 +1,69 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "standing-bodyweight-calf-raise",
+  "title": "Standing bodyweight calf raise",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "near_ball",
+  "equipment": [],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "bottom",
+      "label": "Heels down",
+      "description": "Stand on the floor with your feet hip-width apart and your heels down.",
+      "hold_ms": 700,
+      "joints": {
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 6,
+        "far_elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "top",
+      "label": "Rise",
+      "description": "Rise onto your toes as high as you can and pause.",
+      "hold_ms": 800,
+      "joints": {
+        "x": 0,
+        "y": 0,
+        "near_ankle": 27,
+        "far_ankle": 27,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 6,
+        "far_elbow": 6
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Feet flat and hip-width apart on the floor; the balls of the feet stay planted while the heels rise; knees straight; slow lowering back to the floor.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/standing-calf-raise/",
+      "https://www.muscleandstrength.com/exercises/bodyweight-standing-calf-raise.html"
+    ],
+    "limitations": [
+      "Feet are drawn together from the side; the cue gives the stance width."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

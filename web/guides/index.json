@@ -190,6 +190,21 @@
     "band-side-step": "band-side-step.json",
     "glute-kickback-machine": "glute-kickback-machine.json",
     "cable-crunch": "cable-crunch.json",
-    "ab-crunch-machine": "ab-crunch-machine.json"
+    "ab-crunch-machine": "ab-crunch-machine.json",
+    "bodyweight-squat": "bodyweight-squat.json",
+    "back-extension": "back-extension.json",
+    "single-leg-rdl": "single-leg-rdl.json",
+    "bodyweight-step-up": "bodyweight-step-up.json",
+    "reverse-lunge": "reverse-lunge.json",
+    "glute-bridge": "glute-bridge.json",
+    "single-leg-calf-raise": "single-leg-calf-raise.json",
+    "standing-bodyweight-calf-raise": "standing-bodyweight-calf-raise.json",
+    "bodyweight-bulgarian-split-squat": "bodyweight-bulgarian-split-squat.json",
+    "pistol-squat": "pistol-squat.json",
+    "side-lunge": "side-lunge.json",
+    "feet-elevated-glute-bridge": "feet-elevated-glute-bridge.json",
+    "single-leg-glute-bridge": "single-leg-glute-bridge.json",
+    "kneeling-squat": "kneeling-squat.json",
+    "bodyweight-forward-lunge": "bodyweight-forward-lunge.json"
   }
 }

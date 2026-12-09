@@ -1,0 +1,112 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "bodyweight-forward-lunge",
+  "title": "Bodyweight forward lunge",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with your feet under your hips.",
+      "hold_ms": 700,
+      "joints": {
+        "drop": 1,
+        "torso": 2,
+        "shoulder": -2,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "step",
+      "label": "Step forward",
+      "description": "Take a long step forward and plant your front heel.",
+      "joints": {
+        "front": 36,
+        "lift": 8,
+        "drop": 6,
+        "hipx": 8,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Lower until both knees are bent to about 90 degrees.",
+      "joints": {
+        "front": 68,
+        "back": 0,
+        "toes": 52,
+        "drop": 33,
+        "hipx": 48,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 6
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "drive",
+      "label": "Push back",
+      "description": "Push through your front foot to rise and move back.",
+      "joints": {
+        "front": 68,
+        "toes": 40,
+        "drop": 10,
+        "hipx": 34,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Step back",
+      "description": "Bring the front foot back to stand, then switch sides.",
+      "joints": {
+        "front": 32,
+        "lift": 8,
+        "toes": 10,
+        "drop": 4,
+        "hipx": 6,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 6
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "The front foot steps forward and plants; both knees bend to about 90 degrees with the back heel up and the torso upright; the front foot pushes back to standing.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/body-weight-lunge/",
+      "https://www.masterclass.com/articles/forward-lunge-guide"
+    ],
+    "limitations": [
+      "One side is shown; switch legs as the cue says."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

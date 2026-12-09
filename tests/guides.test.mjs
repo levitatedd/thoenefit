@@ -453,7 +453,7 @@ console.log('Standing front rig: arms out of the side plane (#362)');
   const nm = sample('no-money-curl');
   check('no-money curl: elbows bent at the sides, the forearms rotate outward without curling', (() => { const i = at(nm, 'in'); const o = at(nm, 'out'); return dist3(i.nearElbow, o.nearElbow) < 1e-9 && i.nearHand[0] - o.nearHand[0] > 20 && Math.abs(i.nearHand[1] - o.nearHand[1]) < 1e-6 && o.farHand[0] - i.farHand[0] > 20; })());
   check('the front figure is drawn facing the camera, with its own body and no side-view parts', (() => { const svg = render(cuban, cuban.poses[0].joints, { id: 'f' }); return svg.startsWith('<svg') && !/style=|NaN/.test(svg) && (svg.match(/class="g-body"/g) || []).length >= 10; })());
-  check('the front rig holds exactly one load', problems({ ...lr, equipment: ['dumbbell-v1', 'barbell-v1'] }, { slugs }).some((e) => /exactly one load/.test(e)));
+  check('the front rig holds at most one load', problems({ ...lr, equipment: ['dumbbell-v1', 'barbell-v1'] }, { slugs }).some((e) => /at most one load/.test(e)));
 }
 
 console.log('Rows, pullovers and shrugs (#319)');
@@ -652,6 +652,43 @@ console.log('Torso twists, hip machines, band walks, kickbacks and crunches (#32
 }
 
 console.log('Format checks catch mistakes');
+// The whole body from the side (#346).
+{
+  const load = (slug) => JSON.parse(read(`web/guides/${slug}.json`));
+  const rig = RIGS3D['body-side-v1'];
+  const at = (g, joints) => pose3d(rig, joints, g);
+  const touch = (r) => r.contacts.every((c) => dist3(c.at, c.target) < 0.05);
+  const bridge = load('glute-bridge');
+  const b0 = at(bridge, bridge.poses[0].joints);
+  const b1 = at(bridge, bridge.poses[1].joints);
+  const mid = at(bridge, between(rig, bridge.poses[0].joints, bridge.poses[1].joints, 0.5));
+  check('glute bridge: the hips rise while the feet, hands and shoulders stay put, every frame', b1.P.hip[1] > b0.P.hip[1] + 20 && [b0, mid, b1].every(touch) && dist3(b0.P.nearAnkle, b1.P.nearAnkle) < 0.05);
+  check('glute bridge: at the top the knees, hips and shoulders are nearly in one line', (() => { const u = [b1.P.hip[0] - b1.P.shoulderC[0], b1.P.hip[1] - b1.P.shoulderC[1]]; const v = [b1.P.nearKnee[0] - b1.P.hip[0], b1.P.nearKnee[1] - b1.P.hip[1]]; return Math.abs(Math.atan2(u[1], u[0]) - Math.atan2(v[1], v[0])) < 0.3; })());
+  const calf = load('standing-bodyweight-calf-raise');
+  const c0 = at(calf, calf.poses[0].joints);
+  const c1 = at(calf, calf.poses[1].joints);
+  check('calf raise: the ball of the foot stays put and the whole body rises with the heel', touch(c0) && touch(c1) && c1.P.hip[1] > c0.P.hip[1] + 5 && c1.P.nearAnkle[1] > c0.P.nearAnkle[1] + 5);
+  const back = load('back-extension');
+  const e0 = at(back, back.poses[0].joints);
+  const e2 = at(back, back.poses[2].joints);
+  check('back extension: the legs stay on the pad while the torso lowers toward the floor', touch(e0) && touch(e2) && e2.P.head[1] < e0.P.head[1] - 60 && dist3(e0.P.nearKnee, e2.P.nearKnee) < 0.05);
+  const rdl = load('single-leg-rdl');
+  const r2 = at(rdl, rdl.poses[2].joints);
+  check('single-leg RDL: at the bottom the free leg reaches back in line with the torso', r2.P.farAnkle[0] < r2.P.hip[0] - 60 && Math.abs(r2.P.farAnkle[1] - r2.P.hip[1]) < 25);
+  // Pinned targets lift on the way when they move (a step), and are required in every pose.
+  const step = between(rig, { near_foot_x: 0, near_foot_y: 0 }, { near_foot_x: 40, near_foot_y: 0 }, 0.5);
+  check('a pinned foot that moves between poses lifts mid-way', step.near_foot_lift > 5);
+  const noTarget = structuredClone(bridge);
+  delete noTarget.poses[1].joints.near_foot_x;
+  check('a pinned foot without its target in a pose is reported', problems(noTarget, { slugs }).some((e) => /near_foot_x/.test(e)));
+  check('anchor and pins are validated', problems({ ...bridge, anchor: 'elbow' }, { slugs }).some((e) => /anchor/.test(e)) && problems({ ...bridge, pins: { near_hand: 'toe' } }, { slugs }).some((e) => /pins/.test(e)) && problems({ ...load('dumbbell-curl'), anchor: 'hip' }, { slugs }).some((e) => /body-side-v1/.test(e)));
+  const side = load('side-lunge');
+  const front = RIGS3D['standing-front-v1'];
+  const s0 = pose3d(front, side.poses[0].joints, side);
+  const s2 = pose3d(front, side.poses[2].joints, side);
+  check('side lunge: the hips shift over the stepping foot and lower, both feet planted', Math.abs(s2.P.hip[0] - s2.P.nearAnkle[0]) < 6 && s2.P.hip[1] < s0.P.hip[1] - 15 && s2.contacts.every((c) => dist3(c.at, c.target) < 0.05));
+}
+
 {
   const tpl = JSON.parse(read('docs/guides/template.json'));
   check('the template lists every rig, camera and equipment id the renderer supports', Object.keys(tpl._help.rigs).sort().join() === [...Object.keys(RIGS), ...Object.keys(RIGS3D)].sort().join()

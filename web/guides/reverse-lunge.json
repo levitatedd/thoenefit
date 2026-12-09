@@ -1,0 +1,112 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "reverse-lunge",
+  "title": "Bodyweight reverse lunge",
+  "rig": "grounded-side-v1",
+  "camera": "side",
+  "stance": "split",
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "stand",
+      "label": "Stand",
+      "description": "Stand tall with your feet under your hips.",
+      "hold_ms": 700,
+      "joints": {
+        "drop": 1,
+        "torso": 2,
+        "shoulder": -2,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "step",
+      "label": "Step back",
+      "description": "Step one foot back, landing on the ball of that foot.",
+      "joints": {
+        "back": -34,
+        "rearLift": 7,
+        "toes": 25,
+        "drop": 6,
+        "hipx": -4,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 6
+      },
+      "arrow": null
+    },
+    {
+      "id": "bottom",
+      "label": "Lower",
+      "description": "Lower until both knees are bent to about 90 degrees, torso tall.",
+      "joints": {
+        "back": -68,
+        "toes": 52,
+        "drop": 33,
+        "hipx": -20,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 6
+      },
+      "arrow": "down"
+    },
+    {
+      "id": "drive",
+      "label": "Push up",
+      "description": "Push through your front foot to rise.",
+      "joints": {
+        "back": -68,
+        "toes": 46,
+        "drop": 12,
+        "hipx": -12,
+        "torso": 4,
+        "shoulder": -4,
+        "elbow": 6
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "return",
+      "label": "Step in",
+      "description": "Bring the back foot forward to stand, then switch sides.",
+      "joints": {
+        "back": -30,
+        "rearLift": 8,
+        "toes": 20,
+        "drop": 4,
+        "hipx": -4,
+        "torso": 3,
+        "shoulder": -3,
+        "elbow": 6
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "The rear foot steps back onto the ball of the foot; both knees bend to about 90 degrees with the torso tall; the front foot drives back to standing.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.strengthlog.com/reverse-body-weight-lunges/",
+      "https://health.clevelandclinic.org/lunges-muscles-worked"
+    ],
+    "limitations": [
+      "One side is shown; switch legs as the cue says."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}
