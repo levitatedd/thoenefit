@@ -1,0 +1,98 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "figure-four-glute-stretch",
+  "title": "Figure-four glute stretch",
+  "rig": "body-side-v1",
+  "camera": "front-three-quarter",
+  "anchor": "hip",
+  "play": "hold",
+  "pins": {
+    "far_foot": "flat"
+  },
+  "equipment": [],
+  "timing": {
+    "move_ms": 900,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "cross",
+      "label": "Cross",
+      "description": "Lie on your back with one foot flat and cross the other ankle over that knee.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "head": 0.0,
+        "far_hip": 60.0,
+        "far_knee": 100.0,
+        "far_ankle": 0.0,
+        "near_hip": 91.75,
+        "near_knee": 110.5,
+        "near_ankle": 0,
+        "near_leg_turn": 56.5,
+        "near_leg_open": 31.5,
+        "near_shoulder": 8.0,
+        "far_shoulder": 8.0,
+        "near_elbow": 0,
+        "far_elbow": 0,
+        "near_arm_out": 20.0,
+        "far_arm_out": 20.0,
+        "far_foot_x": 44.0,
+        "far_foot_y": 0
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull in",
+      "description": "Hold behind the bottom thigh and draw it toward your chest until you feel the stretch in the crossed hip.",
+      "hold_ms": 1200,
+      "joints": {
+        "trunk": -90,
+        "x": 0,
+        "y": 11,
+        "head": 10.0,
+        "far_hip": 100.0,
+        "far_knee": 90.0,
+        "far_ankle": 0.0,
+        "near_hip": 121.0,
+        "near_knee": 104.75,
+        "near_ankle": 0,
+        "near_leg_turn": 80.0,
+        "near_leg_open": 37.5,
+        "near_shoulder": 4.5,
+        "far_shoulder": -4.25,
+        "near_elbow": 44.25,
+        "far_elbow": 59.25,
+        "near_arm_out": -17.5,
+        "far_arm_out": -2.25,
+        "far_foot_x": 29.75,
+        "far_foot_y": 41.0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Compared the crossed ankle and the pull toward the chest with the catalog cue and both references.",
+      "Checked the head and back stay on the floor and the crossed knee opens out."
+    ],
+    "references": [
+      "https://www.hingehealth.com/resources/articles/figure-four/",
+      "https://www.onepeloton.com/blog/figure-4-stretch"
+    ],
+    "limitations": [
+      "Shows one side; switch sides after the hold."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

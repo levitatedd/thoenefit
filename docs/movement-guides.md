@@ -40,7 +40,7 @@ becomes available to guides. Claude does both (#305).
 | `support-side-v1` | held up by the hands on fixed handles (#318) | `side` | `assisted-dip-v1`, `assisted-pullup-v1` (#321) | `web/guides/assisted-dip.json` |
 | `hip-thrust-side-v1` | upper back on a bench or the floor, feet planted, load across the hips | `side` | `flat-bench-v1` or `floor-v1`, plus `barbell-v1` or `dumbbell-v1` | `barbell-hip-thrust`, `barbell-glute-bridge` in `docs/guides/samples/` |
 | `legs-side-v1` | leg machines and calf raises (#325): leg presses, hack squat, leg curls, leg extensions, standing and seated calf raises; glute kickback machine (#327) | `side` | one of `leg-press-v1`, `leg-press-45-v1`, `hack-squat-v1`, `leg-curl-v1`, `lying-leg-curl-v1`, `band-leg-curl-v1`, `leg-extension-v1`, `bench-leg-extension-v1`, `calf-machine-v1`, `seated-calf-v1`, `calf-block-v1`, `glute-kickback-v1` | `leg-press`, `leg-curl`, `machine-calf-raise` in `web/guides/` |
-| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars, held stretches (#344 to #348) | `side` | `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, `wall-v1`, cardio machines (#350), or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
+| `body-side-v1` | bodyweight: standing on one or both feet, kneeling, lying or sitting on the floor, braced on a 45-degree bench, floor core work, push-ups and dips, bars, held stretches (#344 to #348); turned views, side planks, rotations and one-hand loads (#305) | `side`, `front-three-quarter`, `front`, `above` | `dumbbell-v1`, `kettlebell-v1`, `medicine-ball-v1`, `step-box-v1`, `flat-bench-v1`, `hyperextension-v1`, `decline-bench-v1`, `stability-ball-v1`, `dip-bars-v1`, `pullup-bar-v1`, `rack-bar-v1`, `captains-chair-v1`, `wall-v1`, cardio machines (#350), or none | `glute-bridge`, `pistol-squat`, `back-extension` in `web/guides/` |
 
 All four draw the same mint mannequin with the same limb lengths. The sample
 files are **rig samples, not final poses**: they prove contacts, grips and fit.
@@ -533,6 +533,16 @@ Guides are framed to fit their loop.
 | `near_leg_out`, `far_leg_out` | a free leg turned out from the midline (negative crosses it), about the front of the pelvis. Not with a pinned foot | -40 to 70 |
 | `near_arm_out`, `far_arm_out` | an arm turned out from the midline about the front of the chest | -40 to 180 |
 | `x`, `y` | where the anchor sits | |
+| `lie` | turns the whole body about the line of the trunk (#305); 90 puts a face-down body on its far side, chest to the camera (a side plank); -90 the other way | -180 to 180 |
+| `z` | moves the whole body toward (positive) or away from the viewer | -120 to 120 |
+| `near_leg_turn`, `far_leg_turn` | turns the shin about the line of the thigh, so a bent knee's shin swings across (figure four) | -90 to 90 |
+| `near_leg_open`, `far_leg_open` | lets a bent hip's knee fall out (positive) or in, about the line of the spine | -30 to 90 |
+| `near_arm_turn`, `far_arm_turn` | turns the forearm about the line of the upper arm, so a bent elbow's forearm swings out or in | -120 to 120 |
+| `near_hand_z`, `far_hand_z` | depth of a `"grip"`-pinned hand | -120 to 120 |
+| `near_hand_pin`, `far_hand_pin` | 1 holds a pinned hand on its target; lower lets it lift off toward its posed position (never below the target's height) and come back, as in a reach | 0 to 1 |
+| `near_foot_z`, `far_foot_z` | depth of a pinned foot when the guide sets `"feet_depth": true` | -120 to 120 |
+| `bell` | which hand holds `kettlebell-v1`: 0 near, 1 far; in between both hands share the handle | 0 to 1 |
+| `ball_x`, `ball_z` | where `medicine-ball-v1` sits on the floor | -200 to 200, -120 to 120 |
 
 - `anchor`: `hip`, `seat`, `shoulders`, `hands`, `elbows`, `knees`, `ankles`, or one side's
   `hand`, `knee`, `ankle`, `heel`, `ball` or `toe` (for example `near_ball`). Heel, ball and toe
@@ -575,6 +585,17 @@ Guides are framed to fit their loop.
 - Hands by the temples: pin the hands and set their targets just beside the head (about 30%
   of the way from the head toward the shoulders) in every pose, with the arms posed out
   wide (`near_shoulder` 40, `near_arm_out` 130) so the elbows bend out to the sides.
+- Turned views (#305): `"camera": "front-three-quarter"` (40 degrees round toward the
+  front), `"front"` (72 degrees, for a wide grip on a bar) or `"above"` (looking down on a
+  body lying on the floor) draw every part as a solid in depth order, with a floor shadow
+  under the whole body. Any pose with `lie` is drawn the same way. Pin a hand `"grip"` to
+  hold it at `*_hand_z` as well as x and y; `"feet_depth": true` holds pinned feet at
+  `*_foot_z` (otherwise a pinned foot stays under its hip).
+- Loads (#305): `dumbbell-v1` in the near hand (the far hand stays free; the checks keep the
+  dumbbell on or above the floor), `kettlebell-v1` hanging from the hand `bell` names
+  (between 0 and 1 the hands must meet on the handle, so pass it only where they do), and
+  `medicine-ball-v1`, a ball of radius 11 on the floor at (`ball_x`, `ball_z`): a hand on
+  top of it is at y 26.
 - `arrow_at` (`hip`, `shoulderC`, `nearHand`, `nearKnee` and so on) and `arrow_dx` move the arrow.
 - The checks report any heel, toe, knee, hand, elbow, the head, hips or shoulders going into
   the floor.
@@ -588,7 +609,7 @@ dips (#345): `push-up` (anchored at the toes, hands pinned), `pike-push-up`, `be
 (anchored at the hands, heels pinned), `chest-dip` (bars), `plank-surrender` (hands stepping
 between forearm and high plank); bars (#344): `pull-up` and `hanging-leg-raise` (anchored at
 the hands on `pullup-bar-v1`), `inverted-row` (anchored at the heel, hands on `rack-bar-v1`),
-`captain-s-chair-knee-raise` (anchored at the elbows).; mobility and floor transitions (#349): `cat-cow` and
+`captain-s-chair-knee-raise` (anchored at the elbows). Turned views and loads (#305): `side-plank-leg-lift` (`lie` 90, anchored at the far ankle), `rotation-push-up` (grip pins, `feet_depth`, turning to `lie` 85), `alternating-medicine-ball-push-up`, `prone-pulldown` (`above`, `arm_turn`), `archer-pull-up` (`front`), `figure-four-glute-stretch` (`leg_turn`, `leg_open`), `bird-dog-row` (`dumbbell-v1`) and `alternating-single-arm-kettlebell-swing` (`bell`).; mobility and floor transitions (#349): `cat-cow` and
 `single-leg-kickback` (anchored at the knees, hands pinned; the trunk tilts up so the
 arms stay vertical, and `crunch` with a matching trunk tilt rounds or arches the back),
 `superman`, `iron-cross` (roll), `mountain-climber` (anchored at the hands, ankles

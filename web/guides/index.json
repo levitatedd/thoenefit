@@ -265,6 +265,14 @@
     "elliptical": "elliptical.json",
     "treadmill": "treadmill.json",
     "rowing-machine": "rowing-machine.json",
-    "stair-climber": "stair-climber.json"
+    "stair-climber": "stair-climber.json",
+    "bird-dog-row": "bird-dog-row.json",
+    "alternating-single-arm-kettlebell-swing": "alternating-single-arm-kettlebell-swing.json",
+    "archer-pull-up": "archer-pull-up.json",
+    "prone-pulldown": "prone-pulldown.json",
+    "alternating-medicine-ball-push-up": "alternating-medicine-ball-push-up.json",
+    "rotation-push-up": "rotation-push-up.json",
+    "figure-four-glute-stretch": "figure-four-glute-stretch.json",
+    "side-plank-leg-lift": "side-plank-leg-lift.json"
   }
 }
