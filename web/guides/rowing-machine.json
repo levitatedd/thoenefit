@@ -1,0 +1,157 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "rowing-machine",
+  "title": "Rowing machine",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "seat",
+  "pins": {
+    "near_foot": "ankle",
+    "far_foot": "ankle",
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [
+    "rower-v1"
+  ],
+  "timing": {
+    "move_ms": 700,
+    "hold_ms": 200
+  },
+  "poses": [
+    {
+      "id": "catch",
+      "label": "Catch",
+      "description": "Sit with your feet strapped in, knees bent, arms straight and back steady, leaning slightly forward.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 22.0,
+        "x": 42.0,
+        "y": 35,
+        "near_shoulder": 80,
+        "far_shoulder": 80,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_knee": 60,
+        "far_knee": 60,
+        "near_foot_x": 86.0,
+        "near_foot_y": 36.0,
+        "far_foot_x": 86.0,
+        "far_foot_y": 36.0,
+        "near_hand_x": 114.0,
+        "near_hand_y": 48.0,
+        "far_hand_x": 114.0,
+        "far_hand_y": 48.0
+      },
+      "arrow": null
+    },
+    {
+      "id": "drive",
+      "label": "Drive",
+      "description": "Push with your legs first, keeping your arms straight.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 22.0,
+        "x": 6.0,
+        "y": 35,
+        "near_shoulder": 80,
+        "far_shoulder": 80,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_knee": 60,
+        "far_knee": 60,
+        "near_foot_x": 86.0,
+        "near_foot_y": 36.0,
+        "far_foot_x": 86.0,
+        "far_foot_y": 36.0,
+        "near_hand_x": 92.0,
+        "near_hand_y": 66.0,
+        "far_hand_x": 92.0,
+        "far_hand_y": 66.0
+      },
+      "arrow": null
+    },
+    {
+      "id": "finish",
+      "label": "Finish",
+      "description": "Lean back slightly and pull the handle to your lower ribs.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -22.0,
+        "x": 2.0,
+        "y": 35,
+        "near_shoulder": -40.0,
+        "far_shoulder": -40.0,
+        "near_elbow": 110.0,
+        "far_elbow": 110.0,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_knee": 60,
+        "far_knee": 60,
+        "near_foot_x": 86.0,
+        "near_foot_y": 36.0,
+        "far_foot_x": 86.0,
+        "far_foot_y": 36.0,
+        "near_hand_x": 8.0,
+        "near_hand_y": 72.0,
+        "far_hand_x": 8.0,
+        "far_hand_y": 72.0
+      },
+      "arrow": null
+    },
+    {
+      "id": "recover",
+      "label": "Recover",
+      "description": "Straighten your arms, lean forward from the hips, then bend your knees to slide back to the catch.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 22.0,
+        "x": 2.0,
+        "y": 35,
+        "near_shoulder": 80,
+        "far_shoulder": 80,
+        "near_elbow": 10,
+        "far_elbow": 10,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_knee": 60,
+        "far_knee": 60,
+        "near_foot_x": 86.0,
+        "near_foot_y": 36.0,
+        "far_foot_x": 86.0,
+        "far_foot_y": 36.0,
+        "near_hand_x": 88.0,
+        "near_hand_y": 66.0,
+        "far_hand_x": 88.0,
+        "far_hand_y": 66.0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Catch with shins vertical and arms straight; the legs drive first with the arms straight; at the finish the body leans back slightly and the handle comes to the lower ribs; the recovery straightens the arms, swings the body forward, then bends the knees; feet stay strapped and hands on the handle.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the frames between them for contacts, joint ranges, machine contact and framing."
+    ],
+    "references": [
+      "https://www.concept2.com/technique",
+      "https://www.onepeloton.com/en-CA/blog/proper-rowing-machine-form"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

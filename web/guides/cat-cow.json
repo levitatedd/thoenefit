@@ -1,0 +1,123 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "cat-cow",
+  "title": "Cat-cow",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "knees",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 1400,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "table",
+      "label": "Tabletop",
+      "description": "On hands and knees, hands under your shoulders and knees under your hips.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 70,
+        "x": 0,
+        "y": 5,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_hip": 70,
+        "far_hip": 70,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 75,
+        "far_ankle": 75,
+        "near_hand_x": 54,
+        "near_hand_y": 4,
+        "far_hand_x": 54,
+        "far_hand_y": 4
+      },
+      "arrow": null
+    },
+    {
+      "id": "cat",
+      "label": "Cat",
+      "description": "Round your back toward the ceiling and let your head drop.",
+      "hold_ms": 500,
+      "joints": {
+        "trunk": 50,
+        "x": 0,
+        "y": 5,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_hip": 50,
+        "far_hip": 50,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 75,
+        "far_ankle": 75,
+        "near_hand_x": 54,
+        "near_hand_y": 4,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "crunch": 40,
+        "head": -50
+      },
+      "arrow": null
+    },
+    {
+      "id": "cow",
+      "label": "Cow",
+      "description": "Let your belly drop and lift your chest and gaze.",
+      "hold_ms": 500,
+      "joints": {
+        "trunk": 87.5,
+        "x": 0,
+        "y": 5,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 6,
+        "far_elbow": 6,
+        "near_hip": 87.5,
+        "far_hip": 87.5,
+        "near_knee": 90,
+        "far_knee": 90,
+        "near_ankle": 75,
+        "far_ankle": 75,
+        "near_hand_x": 54,
+        "near_hand_y": 4,
+        "far_hand_x": 54,
+        "far_hand_y": 4,
+        "crunch": -35,
+        "head": 40
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hands under the shoulders and knees under the hips; the back rounds up with the head dropping (cat), then the belly drops and the chest and gaze lift (cow); hands and knees stay put.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/15/cat-cow/",
+      "https://health.clevelandclinic.org/cat-cow-stretch"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

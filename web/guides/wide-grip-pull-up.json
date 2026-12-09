@@ -1,0 +1,97 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "wide-grip-pull-up",
+  "title": "Wide-grip pull-up",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "neck",
+  "arrow_dx": 30,
+  "equipment": [
+    "pullup-bar-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hang",
+      "label": "Hang",
+      "description": "Hang with an overhand grip well outside your shoulders.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -4,
+        "x": 0,
+        "y": 228,
+        "near_shoulder": 176,
+        "far_shoulder": 176,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 25,
+        "far_knee": 25,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "far_hand_x": 0,
+        "far_hand_y": 228
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "pull",
+      "label": "Pull",
+      "description": "Pull your chest toward the bar, then lower all the way down.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -14,
+        "x": 0,
+        "y": 228,
+        "near_shoulder": 30,
+        "far_shoulder": 30,
+        "near_elbow": 150,
+        "far_elbow": 150,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 25,
+        "far_knee": 25,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "far_hand_x": 0,
+        "far_hand_y": 228
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hangs from a wide overhand grip; the chest pulls toward the bar; lowers all the way to a full hang.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, bar contact and framing."
+    ],
+    "references": [
+      "https://www.healthline.com/health/wide-grip-pull-ups",
+      "https://fitbod.me/exercises/wide-grip-pull-up"
+    ],
+    "limitations": [
+      "From the side the grip width is not visible."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

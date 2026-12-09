@@ -1,0 +1,96 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "hanging-leg-raise",
+  "title": "Hanging leg raise",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hands",
+  "pins": {
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearKnee",
+  "arrow_dx": 30,
+  "equipment": [
+    "pullup-bar-v1"
+  ],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "hang",
+      "label": "Hang",
+      "description": "Hang from the bar with straight legs and your body still.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -2,
+        "x": 0,
+        "y": 228,
+        "near_shoulder": 178,
+        "far_shoulder": 178,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "far_hand_x": 0,
+        "far_hand_y": 228
+      },
+      "arrow": "up"
+    },
+    {
+      "id": "raise",
+      "label": "Raise",
+      "description": "Raise your straight legs in front of you while curling your hips up, then lower without swinging.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -12,
+        "x": 0,
+        "y": 228,
+        "near_shoulder": 190,
+        "far_shoulder": 190,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "crunch": 18,
+        "near_hip": 95,
+        "far_hip": 95,
+        "near_knee": 0,
+        "far_knee": 0,
+        "near_ankle": 30,
+        "far_ankle": 30,
+        "near_hand_x": 0,
+        "near_hand_y": 228,
+        "far_hand_x": 0,
+        "far_hand_y": 228
+      },
+      "arrow": "down"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Hangs still from the bar; straight legs rise in front to about hip height as the pelvis curls up; lowers under control without swinging.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, bar contact and framing."
+    ],
+    "references": [
+      "https://www.masterclass.com/articles/hanging-leg-raises-guide",
+      "https://barbend.com/hanging-leg-raises/"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

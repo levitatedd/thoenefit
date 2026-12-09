@@ -1680,10 +1680,30 @@ console.log('Squat, bench press and row guides in the real player (#261)');
     await page.reload();
     await page.waitForSelector('.guide .guide-figure');
     await page.evaluate(() => document.querySelector('.guide').scrollIntoView({ block: 'center' }));
-    const before = await page.textContent('.guide-status');
+    const spec = JSON.parse(samples[slug]);
+    if (spec.poses.length === 1) {
+      // A single pose (#350: setting up a cardio machine) is a still picture: no controls.
+      const still = await page.evaluate(() => ({ controls: document.querySelectorAll('.guide .guide-play, .guide .guide-step, .guide .guide-thumb, .guide .guide-status').length, desc: document.querySelector('.guide .guide-desc')?.textContent || '', label: document.querySelector('.guide-stage svg')?.getAttribute('aria-label') || '' }));
+      check(`${ex.name} shows a still picture with its description and no play controls`, still.controls === 0 && still.desc === spec.poses[0].description && still.label.includes(spec.poses[0].label), JSON.stringify(still));
+    }
+    const before = spec.poses.length === 1 ? '' : await page.textContent('.guide-status');
     const n = (await page.locator('.guide-thumb').count());
-    await page.waitForFunction((b) => document.querySelector('.guide-status').textContent !== b, before, { timeout: 8000 });
-    check(`${ex.name} plays in the player (${n} poses)`, n === JSON.parse(samples[slug]).poses.length);
+    if (spec.poses.length === 1) {
+      // nothing plays
+    } else if (spec.play === 'hold') {
+      // A held stretch (#348) opens still on its held pose; Play moves into it once and stops.
+      const last = `${n} / ${n}`;
+      if (slug === 'childs-pose') await page.waitForTimeout(2500);
+      check(`${ex.name} opens still on its held pose, with Play`, before.startsWith(last) && (await page.textContent('.guide-status')) === before && (await page.getAttribute('.guide-play', 'aria-label')) === 'Play the movement', before);
+      await page.click('.guide-play');
+      const first = await page.textContent('.guide-status');
+      await page.waitForFunction((l) => document.querySelector('.guide-status').textContent.startsWith(l) && document.querySelector('.guide-play').getAttribute('aria-label') === 'Play the movement', last, { timeout: 15000 });
+      if (slug === 'childs-pose') await page.waitForTimeout(2500);
+      check(`${ex.name} plays from the setup into the hold and stops there (${n} poses)`, first.startsWith(`1 / ${n}`) && (await page.textContent('.guide-status')).startsWith(last) && n === JSON.parse(samples[slug]).poses.length, first);
+    } else {
+      await page.waitForFunction((b) => document.querySelector('.guide-status').textContent !== b, before, { timeout: 8000 });
+      check(`${ex.name} plays in the player (${n} poses)`, n === JSON.parse(samples[slug]).poses.length);
+    }
     for (const [w, h] of [[320, 640], [402, 874]]) {
       await page.setViewportSize({ width: w, height: h });
       await page.waitForTimeout(250);

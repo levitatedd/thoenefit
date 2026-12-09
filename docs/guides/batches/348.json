@@ -1,0 +1,19 @@
+{
+  "batch": "#348",
+  "slugs": [
+    "doorway-chest-stretch",
+    "cross-body-shoulder-stretch",
+    "overhead-triceps-stretch",
+    "wall-biceps-stretch",
+    "childs-pose",
+    "standing-quad-stretch",
+    "kneeling-hip-flexor-stretch",
+    "seated-hamstring-stretch",
+    "figure-four-glute-stretch",
+    "wall-calf-stretch",
+    "cobra-stretch"
+  ],
+  "blocked": {
+    "figure-four-glute-stretch": "The ankle rests across the other knee with the shin turned out about 90 degrees. The body rig turns a leg out at most 70 degrees (leg_out) and has no rotation about the thigh, so the shin cannot lie across the other thigh. The seated variant needs the same turn."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "batch": "#350",
+  "slugs": [
+    "stationary-bike",
+    "elliptical",
+    "treadmill",
+    "rowing-machine",
+    "stair-climber"
+  ],
+  "blocked": {}
+}

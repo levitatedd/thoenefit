@@ -1,0 +1,112 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "stability-ball-crunch",
+  "title": "Stability ball crunch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_foot": "flat",
+    "far_foot": "flat",
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "shoulderC",
+  "arrow_dx": 0,
+  "equipment": [
+    "stability-ball-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "down",
+      "label": "On the ball",
+      "description": "Lie back on the ball with it under your lower back, feet flat on the floor.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": -105,
+        "x": 6,
+        "y": 64,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_hip": -10,
+        "far_hip": -10,
+        "near_knee": 80,
+        "far_knee": 80,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_foot_x": 60,
+        "near_foot_y": 0,
+        "far_foot_x": 60,
+        "far_foot_y": 0,
+        "head": -10,
+        "near_hand_x": -60,
+        "near_hand_y": 45,
+        "far_hand_x": -60,
+        "far_hand_y": 45
+      },
+      "arrow": null
+    },
+    {
+      "id": "up",
+      "label": "Crunch",
+      "description": "Curl your ribs toward your hips, then lower back over the ball.",
+      "hold_ms": 400,
+      "joints": {
+        "trunk": -105,
+        "x": 6,
+        "y": 64,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_elbow": 120,
+        "far_elbow": 120,
+        "near_arm_out": 130,
+        "far_arm_out": 130,
+        "near_hip": -10,
+        "far_hip": -10,
+        "near_knee": 80,
+        "far_knee": 80,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_foot_x": 60,
+        "near_foot_y": 0,
+        "far_foot_x": 60,
+        "far_foot_y": 0,
+        "head": 15,
+        "near_hand_x": -60,
+        "near_hand_y": 72,
+        "far_hand_x": -60,
+        "far_hand_y": 72,
+        "crunch": 35
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Lower back on the ball with the feet flat; the ribs curl toward the hips, lifting the shoulders, then lower back over the ball.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges, ball contact and framing."
+    ],
+    "references": [
+      "https://www.acefitness.org/resources/everyone/exercise-library/68/stability-ball-sit-ups-crunches/",
+      "https://www.coachweb.com/exercises/3056/how-do-perfect-crunch"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

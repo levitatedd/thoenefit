@@ -1,0 +1,85 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "leg-swings",
+  "title": "Leg swings",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "far_ball",
+  "arrow_at": "nearAnkle",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 700,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "front",
+      "label": "Forward",
+      "description": "Hold a wall or rack for balance; swing one leg forward with a slight knee bend.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 0,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "near_arm_out": 35,
+        "far_arm_out": 35,
+        "far_knee": 0,
+        "far_ankle": 0,
+        "near_hip": 60,
+        "near_knee": 12,
+        "near_ankle": -20
+      },
+      "arrow": null
+    },
+    {
+      "id": "back",
+      "label": "Back",
+      "description": "Swing it back behind you, keeping your torso still.",
+      "hold_ms": 200,
+      "joints": {
+        "trunk": 4,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 4,
+        "far_shoulder": 4,
+        "near_elbow": 8,
+        "far_elbow": 8,
+        "near_arm_out": 35,
+        "far_arm_out": 35,
+        "far_knee": 0,
+        "far_ankle": 0,
+        "near_hip": -30,
+        "near_knee": 12,
+        "near_ankle": -20
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall on one leg; the other leg swings forward and back like a pendulum with a slight knee bend; the torso stays still.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://fitbod.me/exercises/leg-swing",
+      "https://www.jefit.com/exercises/1419/Front-to-Back-Leg-Swings"
+    ],
+    "limitations": [
+      "The wall or rack held for balance is not drawn."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

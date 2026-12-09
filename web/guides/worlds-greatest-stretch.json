@@ -1,0 +1,123 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "worlds-greatest-stretch",
+  "title": "World's greatest stretch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "far_toe",
+  "pins": {
+    "near_foot": "flat",
+    "far_hand": "hand"
+  },
+  "arrow_at": "nearHand",
+  "arrow_dx": 0,
+  "equipment": [],
+  "timing": {
+    "move_ms": 1100,
+    "hold_ms": 400
+  },
+  "poses": [
+    {
+      "id": "lunge",
+      "label": "Long lunge",
+      "description": "Step into a long lunge and put both hands on the floor inside your front foot.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 80,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 36,
+        "far_shoulder": 78,
+        "near_elbow": 40,
+        "far_elbow": 6,
+        "near_hip": 170,
+        "near_knee": 90,
+        "far_hip": 20,
+        "far_knee": 10,
+        "far_ankle": -40,
+        "near_foot_x": 120,
+        "near_foot_y": 0,
+        "far_hand_x": 118,
+        "far_hand_y": 4,
+        "near_arm_out": 30
+      },
+      "arrow": null
+    },
+    {
+      "id": "reach",
+      "label": "Reach up",
+      "description": "Rotate your inside arm up toward the ceiling, following it with your eyes.",
+      "hold_ms": 700,
+      "joints": {
+        "trunk": 80,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": -20,
+        "far_shoulder": 78,
+        "near_elbow": 0,
+        "far_elbow": 6,
+        "near_hip": 170,
+        "near_knee": 90,
+        "far_hip": 20,
+        "far_knee": 10,
+        "far_ankle": -40,
+        "near_foot_x": 120,
+        "near_foot_y": 0,
+        "far_hand_x": 118,
+        "far_hand_y": 4,
+        "near_arm_out": 110,
+        "twist": 55
+      },
+      "arrow": null
+    },
+    {
+      "id": "down",
+      "label": "Hand down",
+      "description": "Bring the hand back to the floor inside your front foot.",
+      "hold_ms": 300,
+      "joints": {
+        "trunk": 80,
+        "x": 0,
+        "y": 0,
+        "near_shoulder": 36,
+        "far_shoulder": 78,
+        "near_elbow": 40,
+        "far_elbow": 6,
+        "near_hip": 170,
+        "near_knee": 90,
+        "far_hip": 20,
+        "far_knee": 10,
+        "far_ankle": -40,
+        "near_foot_x": 120,
+        "near_foot_y": 0,
+        "far_hand_x": 118,
+        "far_hand_y": 4,
+        "near_arm_out": 30
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Long lunge with both hands on the floor inside the front foot; the arm on the front-leg side rotates up toward the ceiling as the chest opens, then returns.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the midpoint frames for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://www.onepeloton.com/blog/worlds-greatest-stretch",
+      "https://www.sweat.com/exercises/worlds-greatest-stretch"
+    ],
+    "limitations": [
+      "Shows one side; switch legs and repeat.",
+      "The back knee stays off the floor; drop it if you need to."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

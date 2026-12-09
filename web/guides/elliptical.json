@@ -1,0 +1,75 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "elliptical",
+  "title": "Elliptical",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "hip",
+  "pins": {
+    "near_foot": "flat",
+    "far_foot": "flat",
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [
+    "elliptical-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 1000
+  },
+  "poses": [
+    {
+      "id": "stride",
+      "label": "Stride",
+      "description": "Stand tall with your weight through your whole foot and hold the handles lightly.",
+      "hold_ms": 1000,
+      "joints": {
+        "trunk": 5.0,
+        "x": 0,
+        "y": 110.0,
+        "near_shoulder": 40,
+        "far_shoulder": 40,
+        "near_elbow": 60,
+        "far_elbow": 60,
+        "near_hip": 0,
+        "far_hip": 0,
+        "near_knee": 10,
+        "far_knee": 10,
+        "near_ankle": 0,
+        "far_ankle": 0,
+        "near_foot_x": 16.0,
+        "near_foot_y": 22.0,
+        "far_foot_x": -18.0,
+        "far_foot_y": 30.0,
+        "near_hand_x": 24.0,
+        "near_hand_y": 112.0,
+        "far_hand_x": 40.0,
+        "far_hand_y": 116.0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing tall over the pedals with both feet flat, one forward and one back, the hands lightly on the moving handles, not leaning on the console.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the frames between them for contacts, joint ranges, machine contact and framing."
+    ],
+    "references": [
+      "https://www.garagegymreviews.com/how-to-use-an-elliptical",
+      "https://www.livestrong.com/article/377498-proper-elliptical-posture/"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

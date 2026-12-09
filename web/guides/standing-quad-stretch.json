@@ -1,0 +1,98 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "standing-quad-stretch",
+  "title": "Standing quad stretch",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "play": "hold",
+  "anchor": "hip",
+  "pins": {
+    "far_foot": "flat",
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "place": {
+    "wall-v1": 52
+  },
+  "arrow_at": "nearKnee",
+  "arrow_dx": 0,
+  "equipment": [
+    "wall-v1"
+  ],
+  "timing": {
+    "move_ms": 1500,
+    "hold_ms": 600
+  },
+  "poses": [
+    {
+      "id": "setup",
+      "label": "Stand",
+      "description": "Stand tall beside the wall with one hand on it for balance.",
+      "hold_ms": 600,
+      "joints": {
+        "x": 0,
+        "y": 90,
+        "near_shoulder": 4,
+        "far_shoulder": 60,
+        "near_elbow": 8,
+        "far_elbow": 20,
+        "near_knee": 24.0,
+        "near_hip": 13.0,
+        "near_ankle": -12.0,
+        "far_foot_x": 0,
+        "far_foot_y": 0,
+        "far_hand_x": 50,
+        "far_hand_y": 130,
+        "near_hand_x": 8,
+        "near_hand_y": 83
+      },
+      "arrow": null
+    },
+    {
+      "id": "pull",
+      "label": "Pull back",
+      "description": "Bend one knee, hold the ankle and draw the heel toward your glute, knees together and hips pushed forward.",
+      "hold_ms": 3000,
+      "joints": {
+        "x": 0,
+        "y": 90,
+        "near_shoulder": 4,
+        "far_shoulder": 60,
+        "near_elbow": 8,
+        "far_elbow": 20,
+        "near_hip": 0.0,
+        "near_knee": 155.0,
+        "near_ankle": -10.0,
+        "far_foot_x": 0,
+        "far_foot_y": 0,
+        "far_hand_x": 50,
+        "far_hand_y": 130,
+        "near_hand_x": -19.0,
+        "near_hand_y": 90.0
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Standing on one leg with a hand on the wall; the other knee bends, the hand holds the ankle and draws the heel toward the glute, knees together.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected both poses and the move into the hold for contacts, joint ranges and framing."
+    ],
+    "references": [
+      "https://exrx.net/Stretches/Quadriceps/Standing",
+      "https://healthy.kaiserpermanente.org/health-wellness/health-encyclopedia/he.quad-stretch-standing.acl0236"
+    ],
+    "limitations": [
+      "Shows one side; switch legs."
+    ]
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

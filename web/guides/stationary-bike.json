@@ -1,0 +1,75 @@
+{
+  "format": "thoenefit-movement-guide",
+  "version": 1,
+  "exercise": "stationary-bike",
+  "title": "Stationary bike",
+  "rig": "body-side-v1",
+  "camera": "side",
+  "anchor": "seat",
+  "pins": {
+    "near_foot": "ball",
+    "far_foot": "ball",
+    "near_hand": "hand",
+    "far_hand": "hand"
+  },
+  "arrow_at": "hip",
+  "arrow_dx": 0,
+  "equipment": [
+    "stationary-bike-v1"
+  ],
+  "timing": {
+    "move_ms": 1000,
+    "hold_ms": 1000
+  },
+  "poses": [
+    {
+      "id": "ride",
+      "label": "Ride",
+      "description": "Saddle set so the knee stays slightly bent at the bottom of the pedal stroke; hold the bars lightly.",
+      "hold_ms": 1000,
+      "joints": {
+        "trunk": 40.0,
+        "x": 0,
+        "y": 99.0,
+        "near_shoulder": 70,
+        "far_shoulder": 70,
+        "near_elbow": 20,
+        "far_elbow": 20,
+        "near_hip": 100,
+        "far_hip": 100,
+        "near_knee": 40,
+        "far_knee": 40,
+        "near_ankle": -10.0,
+        "far_ankle": -25.0,
+        "near_foot_x": 22.95,
+        "near_foot_y": 13.26,
+        "far_foot_x": 17.05,
+        "far_foot_y": 46.74,
+        "near_hand_x": 52,
+        "near_hand_y": 112,
+        "far_hand_x": 52,
+        "far_hand_y": 112
+      },
+      "arrow": null
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "checked": "2026-12-09",
+    "checked_by": "Claude (agent)",
+    "checks": [
+      "Seated on the saddle with the hands on the bars; the near pedal at the bottom of the stroke with the ball of the foot on it and the knee still slightly bent, the far pedal at the top.",
+      "Compared pose captions with the exact built-in exercise cue.",
+      "Inspected every pose and the frames between them for contacts, joint ranges, machine contact and framing."
+    ],
+    "references": [
+      "https://www.hss.edu/health-library/move-better/set-up-exercise-bike",
+      "https://open.online.uga.edu/cycling/chapter/bikesetup"
+    ],
+    "limitations": []
+  },
+  "source": {
+    "artwork": "Original. Drawn in code from the shared rig in web/js/guides.js.",
+    "license": "Part of ThoeneFit"
+  }
+}

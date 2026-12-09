@@ -1,0 +1,23 @@
+{
+  "batch": "#349",
+  "slugs": [
+    "arm-circles",
+    "leg-swings",
+    "worlds-greatest-stretch",
+    "cat-cow",
+    "inchworm",
+    "torso-twists",
+    "walking-knee-hug",
+    "single-leg-kickback",
+    "superman",
+    "lunge-with-twist",
+    "side-plank-leg-lift",
+    "iron-cross",
+    "stability-ball-knee-tuck",
+    "mountain-climber",
+    "stability-ball-crunch"
+  ],
+  "blocked": {
+    "side-plank-leg-lift": "A side plank faces the camera side-on to the body: from the side view the body is seen from the front or back and the top leg lifts straight toward the camera. The body rig rolls the hips at most 60 degrees and has no front three-quarter camera yet."
+  }
+}
