@@ -22,8 +22,8 @@ const v3unit = (a) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0
 const v3mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
 
 // Built-in exercise slugs, straight from the catalog.
-const slugs = [...read('web/private/src/Catalog.php').matchAll(/^\s*\['([a-z0-9-]+)', '(?:[^'\\]|\\.)+', '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
-check(`the catalog has built-in exercises to map guides to (${slugs.length})`, slugs.length > 100 && slugs.includes('dumbbell-curl') && slugs.includes('captain-s-chair-knee-raise'));
+const slugs = [...read('web/private/src/Catalog.php').matchAll(/^\s*\['([a-z0-9-]+)', (?:'(?:[^'\\]|\\.)+'|"(?:[^"\\]|\\.)+"), '(?:barbell|dumbbell|kettlebell|cable|machine|band|bodyweight|cardio|stretch)'/gm)].map((m) => m[1]);
+check(`the catalog has built-in exercises to map guides to (${slugs.length})`, slugs.length > 100 && slugs.includes('dumbbell-curl') && slugs.includes('captain-s-chair-knee-raise') && slugs.includes('worlds-greatest-stretch'));
 
 const index = JSON.parse(read('web/guides/index.json'));
 check('the index has the expected format', index.format === 'thoenefit-movement-guides-index' && index.version === 1 && typeof index.guides === 'object');
