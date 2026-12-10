@@ -2172,7 +2172,7 @@ function viewWorkout() {
 
   return h(
     'main',
-    { class: `page workout ${doc.paused_at ? 'is-paused' : ''}` },
+    { class: `page workout ${doc.paused_at ? 'is-paused' : ''}`, onkeydown: setEntryKeys },
     head,
     paused,
     cards,
@@ -2188,6 +2188,32 @@ function viewWorkout() {
     // Styled like Quick Start, in red (#164).
     h('button', { class: 'btn block finish', type: 'button', onclick: () => finishSheet(doc) }, icon('check', 18), 'Finish workout'),
   );
+}
+
+/**
+ * Keyboard set entry (#27). With a keyboard and mouse, Enter in a set's box
+ * moves to the next box in the row; Enter in the last one completes the set
+ * and puts the cursor in the next set still to do. Touch screens keep their
+ * keyboard's own Done key.
+ */
+function setEntryKeys(ev) {
+  const input = ev.target;
+  if (ev.key !== 'Enter' || ev.isComposing || !input.matches('.set input.num') || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  ev.preventDefault();
+  const row = input.closest('.set');
+  const boxes = [...row.querySelectorAll('input.num')];
+  const at = boxes.indexOf(input);
+  if (at < boxes.length - 1) {
+    boxes[at + 1].focus();
+    return;
+  }
+  const done = row.querySelector('.plate');
+  if (!done || done.getAttribute('aria-pressed') === 'true') return;
+  done.click();
+  // A missing number keeps the cursor on that box; otherwise go on to the next set.
+  if (document.activeElement && document.activeElement !== document.body) return;
+  const next = document.querySelector('main.workout .set.next input.num');
+  if (next) next.focus();
 }
 
 function exerciseCard(doc, e, idx, nextSet, edit) {
@@ -3224,12 +3250,13 @@ function viewHistory() {
       if (e.target.value) location.hash = `#/people/${e.target.value}`;
     },
   }, h('option', { value: '', selected: true }, "View other trainer's history"), list.map((p) => h('option', { value: String(p.id) }, p.name)))), () => {});
-  return h('main', { class: 'page' }, topHead('History', { sub: 'Last 8 weeks.' }), people, calendarCard(),
-    workoutList(
+  // On a desktop-width window (#27) the calendar and the list sit side by side.
+  return h('main', { class: 'page wide' }, topHead('History', { sub: 'Last 8 weeks.' }), people, h('div', { class: 'history-cols' }, calendarCard(),
+    h('div', { class: 'history-list stack' }, workoutList(
       (offset, limit) => api.get('history', `&limit=${limit}&offset=${offset}`),
       (w) => `#/history/${w.id}`,
       h('section', { class: 'card' }, h('h2', {}, 'No workouts yet'), h('p', { class: 'muted' }, 'Finished workouts show up here, and you can correct any entry afterwards.'), h('a', { class: 'btn primary block', href: '#/today' }, 'Go to Today')),
-      { recentDays: 56 }));
+      { recentDays: 56 }))));
 }
 
 /**
@@ -3382,7 +3409,7 @@ function viewPersonWorkout(personId, id) {
 }
 
 function viewHistoryDetail(id) {
-  return h('main', { class: 'page' }, backOr('history', 'History'),
+  return h('main', { class: 'page wide' }, backOr('history', 'History'),
     asyncSection(
       () => api.get('workout', `&id=${encodeURIComponent(id)}`),
       ({ workout, calories, strava, strava_export: stravaExport, recap }) => {
@@ -3467,9 +3494,12 @@ function viewHistoryDetail(id) {
         }, save);
         return [
           h('header', { class: 'page-head' }, h('h1', {}, `${dayLabel(workout.day_type)} at ${workout.gym_name}`), h('p', { class: 'muted' }, `${fmtDate(workout.started_at, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}, ${fmtTime(workout.started_at)}. Weights in ${workout.unit}.`), workout.notes && h('p', { class: 'muted', 'data-notes': '' }, workout.notes)),
-          recap && h('section', { class: 'card stack' }, h('h2', {}, 'Recap'), recapBody(recap, `history/${id}`, 'Workout History'),
-            h('button', { class: 'btn block', type: 'button', onclick: () => shareWorkoutSheet(workout, recap) }, icon('share', 18), 'Share workout')),
-          h('section', { class: 'card stack' }, caloriesLine, effortBox),
+          // On a desktop-width window (#27) the recap sits beside the sets.
+          h('div', { class: 'detail-cols' }, h('div', { class: 'detail-side stack' },
+            recap && h('section', { class: 'card stack' }, h('h2', {}, 'Recap'), recapBody(recap, `history/${id}`, 'Workout History'),
+              h('button', { class: 'btn block', type: 'button', onclick: () => shareWorkoutSheet(workout, recap) }, icon('share', 18), 'Share workout')),
+            h('section', { class: 'card stack' }, caloriesLine, effortBox)),
+          h('div', { class: 'detail-main stack' },
           box,
           save,
           workout.status === 'completed' && workoutStrava(workout, strava, stravaExport, () => dirty),
@@ -3482,7 +3512,7 @@ function viewHistoryDetail(id) {
               toast('Workout deleted.');
               go('history');
             });
-          } }, 'Delete workout'),
+          } }, 'Delete workout'))),
         ];
       },
     ));
@@ -3600,7 +3630,7 @@ function viewExercises() {
     );
   };
   paint();
-  return h('main', { class: 'page' }, topHead('Exercises', { sub: count }), h('div', { class: 'filters' }, search, muscle), h('a', { class: 'btn block', href: '#/exercises/new' }, icon('plus', 18), 'Add your own exercise'), results);
+  return h('main', { class: 'page wide ex-page' }, topHead('Exercises', { sub: count }), h('div', { class: 'filters' }, search, muscle), h('a', { class: 'btn block', href: '#/exercises/new' }, icon('plus', 18), 'Add your own exercise'), results);
 }
 
 function equipLabel(key) {
