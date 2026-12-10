@@ -158,7 +158,17 @@ await page.waitForSelector('.plan-row');
 const names = () => page.$$eval('.plan-row h3', (els) => els.map((e) => e.textContent));
 const first = await names();
 check(`a workout is generated (${first.length} exercises)`, first.length >= 3);
-check('the first day of push/pull/legs is Push', (await page.$eval('select[aria-label="Workout type"]', (s) => s.value)) === 'push');
+// #357: the dropdown leads with the recommendation, with its reason under it.
+const recOption = () => page.$eval('select[aria-label="Workout type"]', (s) => ({ value: s.value, first: s.options[0].value, text: s.selectedOptions[0].textContent, day: s.selectedOptions[0].dataset.day }));
+{
+  const o = await recOption();
+  check('the first day of push/pull/legs is Push, shown as the recommendation', o.value === 'recommended' && o.first === 'recommended' && o.text === 'Recommended: Push' && o.day === 'push', JSON.stringify(o));
+  const why = await page.textContent('.rec-note');
+  check(`the reason is shown under the dropdown and says there is no history yet (${why})`, /^Recommended: Push\. No finished workouts yet/.test(why));
+  const [selBox, noteBox] = [await page.locator('select[aria-label="Workout type"]').boundingBox(), await page.locator('.rec-note').boundingBox()];
+  check('the reason sits below the dropdown, inside the screen', noteBox.y >= selBox.y + selBox.height && noteBox.x + noteBox.width <= 402 + 1);
+  check(`the Workout dropdown is wide enough to show "Recommended: Push" (${Math.round(selBox.width)}px)`, selBox.width >= 300);
+}
 check('nothing needs a cable or machine at a garage gym', !first.some((n) => /Cable|Machine|Pulldown|Pec Deck|Leg Press/.test(n)), first.join(', '));
 check('each exercise explains why', (await page.$$eval('.plan-row .why', (els) => els.every((e) => e.textContent.length > 20))) === true);
 check('no sideways scrolling at iPhone width', (await overflow()) <= 0);
@@ -450,7 +460,24 @@ await page.waitForSelector('button:has-text("Disconnect Strava")');
 await page.goto(`${URL}#/today`);
 check('the choice is remembered for next time', JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem('tf.stravaOnFinish')))) === '{"send":true,"summary":true,"calories":false}');
 await page.waitForSelector('.plan-row');
-check('after finishing, the next day in the split comes up (Pull)', (await page.$eval('select[aria-label="Workout type"]', (s) => s.value)) === 'pull');
+{
+  const o = await recOption();
+  check('after finishing, the next day in the split comes up as the recommendation (Pull)', o.value === 'recommended' && o.day === 'pull', JSON.stringify(o));
+  const why = await page.textContent('.rec-note');
+  check(`the reason names the rotation and recovery (${why})`, /Next in your rotation after Push today/.test(why) && /recovered/.test(why));
+  // Manual choice still works, and Recommended brings the recommended day back.
+  const settled = () => page.waitForFunction(() => !document.querySelector('.stack.loading') && document.querySelectorAll('.plan-row').length > 0);
+  await page.selectOption('select[aria-label="Workout type"]', 'legs');
+  await page.waitForTimeout(300);
+  await settled();
+  check('picking a workout type by hand keeps it', (await page.inputValue('select[aria-label="Workout type"]')) === 'legs' && (await page.locator('.rec-note').count()) === 1);
+  await page.selectOption('select[aria-label="Workout type"]', 'recommended');
+  await page.waitForTimeout(300);
+  await settled();
+  const back = await recOption();
+  check('picking Recommended builds the recommended workout again', back.value === 'recommended' && back.day === 'pull', JSON.stringify(back));
+  await shot('03b-recommended');
+}
 await page.selectOption('select[aria-label="Workout type"]', 'push');
 await page.waitForFunction((n) => [...document.querySelectorAll('.plan-row h3')].some((e) => e.textContent === n) && !document.querySelector('.stack.loading'), liftName);
 const row = page.locator('.plan-row', { hasText: liftName }).first();
@@ -2224,7 +2251,7 @@ console.log('Setup notes (#125)');
   await page.setViewportSize({ width: 402, height: 874 });
   await page.goto(`${URL}#/today`);
   await page.waitForSelector('button:has-text("Start workout")');
-  const day = await page.inputValue('select[aria-label="Workout type"]');
+  const day = await page.$eval('select[aria-label="Workout type"]', (s) => s.selectedOptions[0].dataset.day || s.value);
   await page.click('button:has-text("Start workout")');
   await page.waitForSelector('.lift');
   const card = page.locator('.lift', { has: page.locator('.set:not(.cardio):not(.stretch)') }).first();
