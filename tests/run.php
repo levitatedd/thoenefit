@@ -2011,6 +2011,51 @@ $m = $cal->month($cuser(), '2026-11', 'America/Chicago', $tue);
 check('a workout counts on the day it started where the person is (late evening in Chicago)', isset(((array) $m['days'])['2026-11-10']) && !isset(((array) $m['days'])['2026-11-11']));
 check('a bad month falls back to this month', $cal->month($cuser(), 'nope', 'UTC', $tue)['month'] === '2026-11');
 
+echo "Workout recommendation (#357)\n";
+$ru = $auth->createUser('rec-user', 'recommend password');
+$db->update('users', ['split_type' => 'ppl', 'goal' => 'muscle'], 'id=?', [$ru]);
+$rg = $mkGym($ru, 'Rec gym', Catalog::equipmentKeys());
+$ruser = fn() => $db->one('SELECT * FROM users WHERE id=?', [$ru]);
+$recAt = strtotime('today 12:00 UTC') - 86400; // noon yesterday, so "yesterday" is the same at any hour
+$fresh = $gen->recommend($ruser(), $recAt);
+check('with no history the recommendation starts the split and says why (' . $fresh['reason'] . ')',
+    $fresh['day_type'] === 'push' && $fresh['basis'] === 'start' && $fresh['label'] === 'Push' && strpos($fresh['reason'], 'No finished workouts yet') === 0);
+check('with no workout type picked, the plan is the recommended one', $gen->generate($ruser(), $rg, ['now' => $recAt])['day_type'] === 'push');
+check('the plan carries the recommendation', $gen->generate($ruser(), $rg, ['day_type' => 'legs', 'now' => $recAt])['recommendation']['day_type'] === 'push');
+check('a picked workout type is kept over the recommendation', $gen->generate($ruser(), $rg, ['day_type' => 'legs', 'now' => $recAt])['day_type'] === 'legs');
+// One lift per muscle, from the library.
+$liftFor = function (string $m) use ($exById): int {
+    foreach ($exById as $id => $e) {
+        if (!in_array($e['kind'], Catalog::TIMED_KINDS, true) && in_array($m, $e['muscles_main'], true)) {
+            return (int) $id;
+        }
+    }
+    throw new RuntimeException("no lift for $m");
+};
+$heavy = fn(array $muscles) => array_map(fn($m) => [$liftFor($m), 6, 10, array_fill(0, 6, [100, 8])], $muscles);
+$bigPush = $heavy(['chest', 'shoulders', 'triceps']);
+$bigLegs = $heavy(['quads', 'hamstrings', 'glutes']);
+$lightPull = [[$liftFor('lats'), 6, 10, [[95, 8]]]];
+$at = fn(int $secondsAgo) => gmdate('Y-m-d\TH:i:s\Z', $recAt - $secondsAgo);
+// Legs two days ago, then push yesterday: pull is next, and its muscles are fresh.
+$wk->save($ru, $doc($rg, 'legs', $bigLegs, $at(2 * 86400)));
+$wk->save($ru, $doc($rg, 'push', $bigPush, $at(86400 + 3600)));
+$r = $gen->recommend($ruser(), $recAt);
+check('the rotation\'s next day is recommended when its muscles are recovered (' . $r['reason'] . ')',
+    $r['day_type'] === 'pull' && $r['basis'] === 'rotation' && strpos($r['reason'], 'Next in your rotation after Push yesterday') === 0 && strpos($r['reason'], 'lats, upper back and biceps') !== false);
+// Then legs an hour ago: push is next, but chest and shoulders are still recovering from yesterday.
+$wk->save($ru, $doc($rg, 'legs', $bigLegs, $at(3600)));
+$r = $gen->recommend($ruser(), $recAt);
+check('when the next day\'s muscles are still tired, a fresher day is recommended (' . $r['reason'] . ')',
+    $r['day_type'] === 'pull' && $r['basis'] === 'recovery' && strpos($r['reason'], 'Push is next in your rotation, but') === 0 && strpos($r['reason'], '% recovered') !== false);
+check('a heavy goal says recovery matters more', strpos($gen->recommend(['goal' => 'strength'] + $ruser(), $recAt)['reason'], 'Heavy lifting') !== false);
+check('the default plan follows the recommendation', $gen->generate($ruser(), $rg, ['now' => $recAt])['day_type'] === 'pull');
+check('the recommendation only picks day types in the split', in_array($gen->recommend(['split_type' => 'upper_lower'] + $ruser(), $recAt)['day_type'], ['upper', 'lower'], true));
+$long = $gen->recommend($ruser(), $recAt + 10 * 86400);
+check('after a long break the reason says so (' . $long['reason'] . ')', strpos($long['reason'], '10 days ago') !== false && $long['basis'] === 'rotation');
+$full = $gen->recommend(['split_type' => 'full'] + $ruser(), $recAt);
+check('a full body split always recommends full body (' . $full['reason'] . ')', $full['day_type'] === 'full' && strpos($full['reason'], 'Nothing else') === false);
+
 unset($db);
 @unlink($file);
 @unlink($file . '-wal');

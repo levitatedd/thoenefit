@@ -594,6 +594,25 @@ textarea:focus {
   grid-column: 1 / -1;
 }
 
+/* With a recommendation (#357), Gym and Workout each take a row so the option name fits. */
+.controls .field.wide {
+  grid-column: 1 / -1;
+}
+
+/* Why today's workout is recommended (#357): a full-width line under the dropdowns. */
+.rec-note {
+  grid-column: 1 / -1;
+  margin-top: -2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.rec-note strong {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
 .summary {
   font: 700 19px/1.2 var(--display);
 }

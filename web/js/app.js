@@ -782,7 +782,10 @@ async function loadDraft({ regenerate = false } = {}) {
   const gym = activeGym();
   if (!gym) return;
   const body = { gym_id: gym.id, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', bodyweight_only: S.draftOpts.bodyweight_only, warm_up: S.draftOpts.warm_up ?? !!S.user.warm_up, stretches: S.draftOpts.stretches ?? !!S.user.stretches };
-  if (S.draftOpts.day_type) body.day_type = S.draftOpts.day_type;
+  // Following the recommendation (#357): a fresh plan asks the server again, so new history or
+  // settings can change it. A workout type picked by hand is always kept.
+  const followRec = S.draftOpts.recommended !== false && !S.draftOpts.routine_id;
+  if (S.draftOpts.day_type && !(followRec && !S.draft && S.draftOpts.day_type !== 'custom')) body.day_type = S.draftOpts.day_type;
   if (S.draftOpts.day_type === 'custom') body.muscles = S.draftOpts.muscles || []; // picked muscle groups (#154)
   if (S.draftOpts.minutes) body.minutes = S.draftOpts.minutes;
   if (S.draft && regenerate) {
@@ -828,6 +831,7 @@ async function loadDraft({ regenerate = false } = {}) {
     }
     if (!res) {
       res = await api.post('generate', body);
+      S.rec = res.workout.recommendation || null;
       // Lifts added by hand (#155) stay through Regenerate and option changes.
       const extra = (S.draftAdded || []).filter((b) => !res.workout.exercises.some((x) => x.exercise_id === b.exercise_id));
       if (extra.length) {
@@ -940,6 +944,7 @@ function startWorkout() {
     S.draftOpts.routine_id = null;
     S.draftOpts.day_type = null;
   }
+  S.draftOpts.recommended = true; // the next plan follows the recommendation again (#357)
   S.shareKey = null;
   S.draft = null;
   primeAudio();
@@ -1246,6 +1251,11 @@ function viewToday() {
   const days = [...new Set(Object.values(S.vocab.split_days).flat())];
   const preferred = S.vocab.split_days[S.user.split_type] || [];
   const ordered = [...preferred, ...days.filter((d) => !preferred.includes(d))];
+  // The recommendation (#357) leads the list. It shows as chosen while Today follows it.
+  const rec = S.rec && ordered.includes(S.rec.day_type) ? S.rec : null;
+  const onRec = !!rec && S.draftOpts.recommended !== false && !S.draftOpts.routine_id && (S.draft ? S.draft.day_type === rec.day_type : !S.draftOpts.day_type || S.draftOpts.day_type === rec.day_type);
+  const shownDay = S.draft ? S.draft.day_type : S.draftOpts.day_type;
+  const currentValue = S.draftOpts.routine_id ? `routine:${S.draftOpts.routine_id}` : onRec ? 'recommended' : S.draftOpts.day_type || '';
   const daySelect = h(
     'select',
     {
@@ -1253,36 +1263,50 @@ function viewToday() {
       onchange: (e) => {
         const v = e.target.value;
         if (v === 'pick-muscles') {
-          e.target.value = S.draftOpts.routine_id ? `routine:${S.draftOpts.routine_id}` : S.draftOpts.day_type || '';
+          e.target.value = currentValue;
           musclePicker();
           return;
         }
         S.draftAdded = [];
         S.draftRemoved = [];
         if (v === 'custom') return;
-        if (v.startsWith('routine:')) {
+        if (v === 'recommended') {
+          S.draftOpts.routine_id = null;
+          S.draftOpts.day_type = null; // asked afresh, so it is today's recommendation
+          S.draftOpts.recommended = true;
+        } else if (v.startsWith('routine:')) {
           S.draftOpts.routine_id = Number(v.slice(8));
+          S.draftOpts.recommended = false;
         } else {
           S.draftOpts.routine_id = null;
           S.draftOpts.day_type = v;
+          S.draftOpts.recommended = false;
         }
         S.draft = null;
         loadDraft();
       },
     },
-    h('optgroup', { label: 'Suggested' },
-      ordered.map((d) => h('option', { value: d, selected: !S.draftOpts.routine_id && d === (S.draft ? S.draft.day_type : S.draftOpts.day_type) }, dayLabel(d))),
+    rec && h('option', { value: 'recommended', 'data-day': rec.day_type, selected: onRec }, `Recommended: ${dayLabel(rec.day_type)}`),
+    h('optgroup', { label: 'Workout types' },
+      ordered.map((d) => h('option', { value: d, selected: !onRec && !S.draftOpts.routine_id && d === shownDay }, dayLabel(d))),
       // Picked muscle groups (#154).
       S.draftOpts.day_type === 'custom' && (S.draftOpts.muscles || []).length > 0 && h('option', { value: 'custom', selected: !S.draftOpts.routine_id }, `Custom: ${S.draftOpts.muscles.map((m) => S.vocab.muscles[m]).join(', ')}`),
       h('option', { value: 'pick-muscles' }, 'Pick muscle groups…')),
     (S.routines || []).length > 0 && h('optgroup', { label: 'Your routines' },
       S.routines.map((r) => h('option', { value: `routine:${r.id}`, selected: S.draftOpts.routine_id === r.id }, r.name))),
   );
+  // Why it is recommended (#357): readable under the dropdown, never only inside the option.
+  const recNote = rec && h('p', { class: 'rec-note' }, h('strong', {}, `Recommended: ${dayLabel(rec.day_type)}. `), rec.reason);
+  // "Recommended: Upper body" does not fit half a phone screen, so Gym and Workout take a row each.
+  const wide = (el) => {
+    if (rec) el.classList.add('wide');
+    return el;
+  };
   const routine = S.draft && S.draft.routine_id ? S.draft : null;
   const controls = routine && !shared
     ? h('section', { class: 'stack' },
         h('div', { class: 'notice routine-note' }, h('strong', {}, `Routine: ${routine.routine_name}. `), 'The same exercises and sets each time. Weights are suggested from your history, with your last numbers under each exercise.'),
-        h('div', { class: 'controls' }, field('Gym', gymSelect), field('Workout', daySelect)))
+        h('div', { class: 'controls' }, wide(field('Gym', gymSelect)), wide(field('Workout', daySelect)), recNote))
     : shared
     ? h('section', { class: 'stack' },
         h('div', { class: 'notice shared-note' }, h('strong', {}, `Shared by ${shared.shared_by}. `), 'Same exercises, order and sets as theirs. The weights below are suggested from your own history.'),
@@ -1290,8 +1314,9 @@ function viewToday() {
     : h(
     'section',
     { class: 'controls' },
-    field('Gym', gymSelect),
-    field('Workout', daySelect),
+    wide(field('Gym', gymSelect)),
+    wide(field('Workout', daySelect)),
+    recNote,
     h('label', { class: 'check' },
       h('input', {
         type: 'checkbox',
@@ -2571,6 +2596,7 @@ async function musclePicker() {
     if (!chosen.size) return;
     close();
     S.draftOpts.day_type = 'custom';
+    S.draftOpts.recommended = false;
     S.draftOpts.muscles = MUSCLE_ART.filter((m) => chosen.has(m));
     S.draftOpts.routine_id = null;
     S.draftAdded = [];
@@ -2732,6 +2758,7 @@ function finishSheet(doc) {
           stopRest();
           S.draft = null;
           S.draftOpts.day_type = null;
+          S.draftOpts.recommended = true; // the next plan follows the recommendation again (#357)
           if (toStrava) toast('Workout saved. It goes to Strava once it syncs.');
           go('today');
           recapSheet(doc.id, workingSets(sync.docs.get(doc.id) || doc));
