@@ -2816,6 +2816,121 @@ console.log('Sign out and clear local data');
   check('the synced history is still on the server', (await api('history')).workouts.length > 0);
 }
 
+console.log('Desktop and laptop browsers (#27)');
+{
+  const desk = await browser.newContext({ viewport: { width: 1024, height: 800 }, storageState: await context.storageState() });
+  try {
+    const dp = await desk.newPage();
+    dp.on('pageerror', (e) => errors.push(e.message));
+    const noSideScroll = () => dp.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    // Every visible control in the page sits fully between the rail and the right edge.
+    const unclipped = () => dp.evaluate(() => {
+      const rail = document.querySelector('.tabs').getBoundingClientRect().right;
+      return [...document.querySelectorAll('main button, main a, main input, main select')]
+        .filter((el) => el.offsetParent !== null)
+        .filter((el) => { const r = el.getBoundingClientRect(); return r.width && (r.left < rail - 0.5 || r.right > innerWidth + 0.5); })
+        .map((el) => el.textContent.trim() || el.getAttribute('aria-label') || el.tagName).slice(0, 5);
+    });
+    for (const width of [1024, 1440]) {
+      await dp.setViewportSize({ width, height: 800 });
+      await dp.goto(`${URL}#/history`);
+      await dp.waitForSelector('.cal-card .cal-day', { timeout: 15000 });
+      await dp.waitForSelector('.history-list .log a.log-row');
+      const rail = await dp.$eval('.tabs', (n) => { const r = n.getBoundingClientRect(); return [r.left, r.width, r.height]; });
+      check(`at ${width} px the tabs are a rail down the left side`, rail[0] === 0 && rail[1] < 140 && rail[2] > 600, JSON.stringify(rail));
+      const [cal, list] = await dp.$$eval('.cal-card, .history-list', (els) => els.map((n) => n.getBoundingClientRect().toJSON()));
+      check(`at ${width} px History shows the calendar beside the list of workouts`, cal.right <= list.left && Math.abs(cal.top - list.top) < 4, JSON.stringify({ cal, list }));
+      check(`at ${width} px History has no sideways scrolling or clipped controls`, (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+      // Open a finished workout that has lifting sets, with the keyboard.
+      const pick = await dp.$$eval('.history-list a.log-row', (rows) => rows.findIndex((r) => /\b[1-9]\d* sets\b/.test(r.textContent)));
+      await dp.locator('.history-list a.log-row').nth(Math.max(0, pick)).focus();
+      await dp.keyboard.press('Enter');
+      await dp.waitForSelector('.detail-cols .detail-main .lift');
+      const [side, main] = await dp.$$eval('.detail-side, .detail-main', (els) => els.map((n) => n.getBoundingClientRect().toJSON()));
+      check(`at ${width} px a finished workout shows its recap beside its sets`, side.right <= main.left && main.width > 400, JSON.stringify({ side, main }));
+      check(`at ${width} px a finished workout has no sideways scrolling or clipped controls`, (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+      // Edit a set with the keyboard, then save.
+      const reps = dp.locator('.detail-main .lift .set input[aria-label="Reps"]').first();
+      const before = await reps.inputValue();
+      await reps.focus();
+      await dp.keyboard.press('Control+A');
+      await dp.keyboard.type(String(Number(before) + 1));
+      await dp.keyboard.press('Tab');
+      const saveBtn = dp.locator('.detail-main button:has-text("Save changes")');
+      await saveBtn.focus();
+      await dp.keyboard.press('Enter');
+      await dp.waitForFunction(() => document.querySelector('.detail-main button.primary')?.disabled === true);
+      await dp.reload();
+      await dp.waitForSelector('.detail-main .lift');
+      check(`at ${width} px a set edited with the keyboard is saved`, (await dp.locator('.detail-main .lift .set input[aria-label="Reps"]').first().inputValue()) === String(Number(before) + 1));
+      await dp.locator('.detail-main .lift .set input[aria-label="Reps"]').first().fill(before);
+      await dp.locator('.detail-main button:has-text("Save changes")').click();
+      await dp.waitForFunction(() => document.querySelector('.detail-main button.primary')?.disabled === true);
+      await dp.goto(`${URL}#/exercises`);
+      await dp.waitForSelector('.ex-page .log li');
+      check(`at ${width} px Exercises has no sideways scrolling or clipped controls`, (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+    }
+
+    // Plan and log a workout with the keyboard.
+    await dp.setViewportSize({ width: 1024, height: 800 });
+    await dp.goto(`${URL}#/today`);
+    await dp.waitForSelector('button:has-text("Start workout")');
+    check('at 1024 px planning has no sideways scrolling or clipped controls', (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+    await dp.focus('button:has-text("Start workout")');
+    await dp.keyboard.press('Enter');
+    await dp.waitForSelector('main.workout .lift');
+    check('at 1024 px the workout has no sideways scrolling or clipped controls', (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+    const firstRow = dp.locator('main.workout .set:not(.cardio):not(.stretch)').first();
+    const card = firstRow.locator('xpath=ancestor::section[contains(@class,"lift")]');
+    const cardName = await card.locator('h2').first().textContent();
+    await firstRow.locator('input[aria-label^="Weight"]').focus();
+    await dp.keyboard.type('95');
+    await dp.keyboard.press('Enter');
+    check('Enter in the weight box moves to reps', await dp.evaluate(() => document.activeElement?.getAttribute('aria-label') === 'Reps'));
+    await dp.keyboard.type('8');
+    await dp.keyboard.press('Enter');
+    const logged = dp.locator('main.workout .lift', { hasText: cardName }).first().locator('.set .plate[aria-pressed="true"]');
+    check('Enter in the reps box completes the set', (await logged.count()) === 1);
+    check('the cursor moves on to the next set to do, with a visible focus', await dp.evaluate(() => {
+      const a = document.activeElement;
+      return !!a && a.matches('.set.next input.num') && getComputedStyle(a).borderColor === 'rgb(90, 162, 255)';
+    }));
+    // Keyboard focus is visible on the side rail too.
+    await dp.focus('.tabs a.tab[href="#/history"]');
+    check('a focused tab shows a visible outline', await dp.$eval('.tabs a.tab[href="#/history"]', (a) => a.matches(':focus-visible') && getComputedStyle(a).outlineStyle === 'solid'));
+    // Sheets open as a dialog, keep Tab inside, close on Escape and hand focus back.
+    const menuBtn = dp.locator('main.workout .lift button[aria-label^="Options for"]').first();
+    await menuBtn.focus();
+    await dp.keyboard.press('Enter');
+    await dp.waitForSelector('.sheet .sheet-panel');
+    check('opening a sheet moves focus into it', await dp.evaluate(() => document.querySelector('.sheet-panel').contains(document.activeElement)));
+    const box = await dp.$eval('.sheet-panel', (n) => n.getBoundingClientRect().toJSON());
+    check('on a wide window the sheet opens in the middle, not at the bottom', box.bottom < 800 - 10 && box.top > 10, JSON.stringify(box));
+    for (let i = 0; i < 25; i++) await dp.keyboard.press('Tab');
+    check('Tab stays inside the sheet', await dp.evaluate(() => document.querySelector('.sheet-panel').contains(document.activeElement)));
+    await dp.keyboard.press('Escape');
+    check('Escape closes the sheet and returns focus to the button that opened it', (await dp.locator('.sheet').count()) === 0 && (await menuBtn.evaluate((b) => b === document.activeElement)));
+    await dp.setViewportSize({ width: 1440, height: 900 });
+    check('at 1440 px the workout has no sideways scrolling or clipped controls', (await noSideScroll()) && (await unclipped()).length === 0, JSON.stringify(await unclipped()));
+    if (SHOTS) await dp.screenshot({ path: `${SHOTS}/27-desktop-workout.png` });
+
+    // The same pages at phone width keep the tab bar at the bottom and one column.
+    await dp.setViewportSize({ width: 390, height: 844 });
+    await dp.goto(`${URL}#/history`);
+    await dp.waitForSelector('.history-list .log a.log-row');
+    const tabs = await dp.$eval('.tabs', (n) => n.getBoundingClientRect().toJSON());
+    const [pc, pl] = await dp.$$eval('.cal-card, .history-list', (els) => els.map((n) => n.getBoundingClientRect().toJSON()));
+    check('at 390 px the tab bar stays along the bottom and History is one column', tabs.bottom === 844 && tabs.width === 390 && pl.top >= pc.bottom && (await noSideScroll()), JSON.stringify({ tabs, pc, pl }));
+
+    await dp.goto(`${URL}#/today`);
+    await dp.click('button:has-text("Discard workout")');
+    await dp.click('.sheet button:has-text("Discard workout")');
+    await dp.waitForSelector('button:has-text("Start workout")');
+  } finally {
+    await desk.close();
+  }
+}
+
 check('no script errors during the run', errors.length === 0, errors.slice(0, 3).join(' | '));
 
 await browser.close();

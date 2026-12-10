@@ -135,21 +135,41 @@ export function toast(message, kind = '', onTap = null) {
 
 /** Bottom sheet. Returns a close function. `actions` sit in the header, left of Close. */
 export function sheet(title, body, { onClose, actions = [] } = {}) {
+  // Keyboard use (#27): focus moves into the sheet, Tab stays inside it, and
+  // closing puts focus back where it was.
+  const opener = document.activeElement;
   const close = () => {
     wrap.remove();
     document.removeEventListener('keydown', onKey);
+    if (opener && opener.isConnected && document.activeElement === document.body) opener.focus({ preventScroll: true });
     if (onClose) onClose();
   };
-  const onKey = (e) => e.key === 'Escape' && close();
+  const onKey = (e) => {
+    if (!wrap.isConnected || wrap !== [...document.querySelectorAll('.sheet')].pop()) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'Tab') {
+      const stops = [...panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+      if (!stops.length) return;
+      const [first, last] = [stops[0], stops[stops.length - 1]];
+      if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  };
   const panel = h(
     'div',
-    { class: 'sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+    { class: 'sheet-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' },
     h('div', { class: 'sheet-head' }, h('h2', {}, title), h('div', { class: 'sheet-actions' }, ...actions, h('button', { class: 'btn ghost', type: 'button', onclick: close }, 'Close'))),
     h('div', { class: 'sheet-body' }, body),
   );
   const wrap = h('div', { class: 'sheet', onclick: (e) => e.target === wrap && close() }, panel);
   document.body.append(wrap);
   document.addEventListener('keydown', onKey);
+  if (!panel.contains(document.activeElement)) panel.focus({ preventScroll: true });
   return close;
 }
 
