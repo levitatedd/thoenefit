@@ -594,6 +594,25 @@ textarea:focus {
   grid-column: 1 / -1;
 }
 
+/* With a recommendation (#357), Gym and Workout each take a row so the option name fits. */
+.controls .field.wide {
+  grid-column: 1 / -1;
+}
+
+/* Why today's workout is recommended (#357): a full-width line under the dropdowns. */
+.rec-note {
+  grid-column: 1 / -1;
+  margin-top: -2px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.rec-note strong {
+  color: var(--chalk);
+  font-weight: 600;
+}
+
 .summary {
   font: 700 19px/1.2 var(--display);
 }
@@ -3020,4 +3039,162 @@ button.setup-note {
 [data-agent-check],
 .review-refs {
   overflow-wrap: anywhere;
+}
+
+/* ---- desktop and laptop browsers (#27) ---- */
+
+/* With a mouse, rows and tabs answer the pointer. */
+@media (hover: hover) and (pointer: fine) {
+  .log-row:hover .log-title,
+  .link-row:hover {
+    color: var(--mint);
+  }
+
+  .tab:not([aria-current="page"]):hover {
+    color: var(--chalk);
+  }
+
+  .tab:not([aria-current="page"]):hover .tab-icon {
+    background: var(--raised);
+  }
+}
+
+/* Keyboard focus stays visible on the dark cards and on inputs, which have
+   their own focus colour. */
+.tab:focus-visible,
+.log-row:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.sheet-panel:focus {
+  outline: none;
+}
+
+/* On phones the column wrappers just stack. */
+.history-cols,
+.detail-cols {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-cols {
+  gap: 14px;
+}
+
+.history-cols > .history-list {
+  gap: 18px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rail-w: 104px;
+  }
+
+  /* The tab bar becomes a rail down the left side, so the full height of the
+     window is left for the page. */
+  body:has(> #app > .tabs) {
+    --tabs-h: 0px;
+    padding-left: var(--rail-w);
+    padding-bottom: 0;
+  }
+
+  body.resting:has(> #app > .tabs) {
+    padding-bottom: 84px;
+  }
+
+  .tabs {
+    top: 0;
+    right: auto;
+    width: var(--rail-w);
+    height: auto;
+    grid-template-columns: none;
+    grid-auto-rows: 78px;
+    align-content: start;
+    gap: 6px;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 0 18px;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .rest,
+  .action-bar {
+    left: var(--rail-w);
+  }
+
+  /* The header's backdrop spans the window beside the rail, not under it. */
+  body:has(> #app > .tabs) .top-head::before {
+    width: calc(100vw - var(--rail-w));
+  }
+
+  .toast {
+    left: calc(var(--rail-w) + 16px);
+  }
+
+  /* Sheets open as a dialog in the middle of the window. */
+  .sheet {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .sheet-panel {
+    border-radius: 18px;
+    padding-bottom: 0;
+  }
+
+  /* Screens that use the extra width: History, a finished workout, Exercises. */
+  .page.wide {
+    max-width: 1080px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .page.wide .top-head {
+    margin-left: -32px;
+    margin-right: -32px;
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .page.workout {
+    max-width: 680px;
+  }
+
+  /* History: the calendar beside the list of workouts. */
+  .history-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* A finished workout: the recap beside its sets. */
+  .detail-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Exercises: two columns of rows. */
+  .ex-page .filters,
+  .ex-page > .btn.block {
+    max-width: 640px;
+  }
+
+  .ex-page .log {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .ex-page .log li {
+    border-top: 1px solid var(--line);
+  }
+
+  .ex-page .log li:nth-child(-n + 2) {
+    border-top: 0;
+  }
 }

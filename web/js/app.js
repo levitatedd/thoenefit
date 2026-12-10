@@ -782,7 +782,10 @@ async function loadDraft({ regenerate = false } = {}) {
   const gym = activeGym();
   if (!gym) return;
   const body = { gym_id: gym.id, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', bodyweight_only: S.draftOpts.bodyweight_only, warm_up: S.draftOpts.warm_up ?? !!S.user.warm_up, stretches: S.draftOpts.stretches ?? !!S.user.stretches };
-  if (S.draftOpts.day_type) body.day_type = S.draftOpts.day_type;
+  // Following the recommendation (#357): a fresh plan asks the server again, so new history or
+  // settings can change it. A workout type picked by hand is always kept.
+  const followRec = S.draftOpts.recommended !== false && !S.draftOpts.routine_id;
+  if (S.draftOpts.day_type && !(followRec && !S.draft && S.draftOpts.day_type !== 'custom')) body.day_type = S.draftOpts.day_type;
   if (S.draftOpts.day_type === 'custom') body.muscles = S.draftOpts.muscles || []; // picked muscle groups (#154)
   if (S.draftOpts.minutes) body.minutes = S.draftOpts.minutes;
   if (S.draft && regenerate) {
@@ -828,6 +831,7 @@ async function loadDraft({ regenerate = false } = {}) {
     }
     if (!res) {
       res = await api.post('generate', body);
+      S.rec = res.workout.recommendation || null;
       // Lifts added by hand (#155) stay through Regenerate and option changes.
       const extra = (S.draftAdded || []).filter((b) => !res.workout.exercises.some((x) => x.exercise_id === b.exercise_id));
       if (extra.length) {
@@ -940,6 +944,7 @@ function startWorkout() {
     S.draftOpts.routine_id = null;
     S.draftOpts.day_type = null;
   }
+  S.draftOpts.recommended = true; // the next plan follows the recommendation again (#357)
   S.shareKey = null;
   S.draft = null;
   primeAudio();
@@ -1246,6 +1251,11 @@ function viewToday() {
   const days = [...new Set(Object.values(S.vocab.split_days).flat())];
   const preferred = S.vocab.split_days[S.user.split_type] || [];
   const ordered = [...preferred, ...days.filter((d) => !preferred.includes(d))];
+  // The recommendation (#357) leads the list. It shows as chosen while Today follows it.
+  const rec = S.rec && ordered.includes(S.rec.day_type) ? S.rec : null;
+  const onRec = !!rec && S.draftOpts.recommended !== false && !S.draftOpts.routine_id && (S.draft ? S.draft.day_type === rec.day_type : !S.draftOpts.day_type || S.draftOpts.day_type === rec.day_type);
+  const shownDay = S.draft ? S.draft.day_type : S.draftOpts.day_type;
+  const currentValue = S.draftOpts.routine_id ? `routine:${S.draftOpts.routine_id}` : onRec ? 'recommended' : S.draftOpts.day_type || '';
   const daySelect = h(
     'select',
     {
@@ -1253,36 +1263,50 @@ function viewToday() {
       onchange: (e) => {
         const v = e.target.value;
         if (v === 'pick-muscles') {
-          e.target.value = S.draftOpts.routine_id ? `routine:${S.draftOpts.routine_id}` : S.draftOpts.day_type || '';
+          e.target.value = currentValue;
           musclePicker();
           return;
         }
         S.draftAdded = [];
         S.draftRemoved = [];
         if (v === 'custom') return;
-        if (v.startsWith('routine:')) {
+        if (v === 'recommended') {
+          S.draftOpts.routine_id = null;
+          S.draftOpts.day_type = null; // asked afresh, so it is today's recommendation
+          S.draftOpts.recommended = true;
+        } else if (v.startsWith('routine:')) {
           S.draftOpts.routine_id = Number(v.slice(8));
+          S.draftOpts.recommended = false;
         } else {
           S.draftOpts.routine_id = null;
           S.draftOpts.day_type = v;
+          S.draftOpts.recommended = false;
         }
         S.draft = null;
         loadDraft();
       },
     },
-    h('optgroup', { label: 'Suggested' },
-      ordered.map((d) => h('option', { value: d, selected: !S.draftOpts.routine_id && d === (S.draft ? S.draft.day_type : S.draftOpts.day_type) }, dayLabel(d))),
+    rec && h('option', { value: 'recommended', 'data-day': rec.day_type, selected: onRec }, `Recommended: ${dayLabel(rec.day_type)}`),
+    h('optgroup', { label: 'Workout types' },
+      ordered.map((d) => h('option', { value: d, selected: !onRec && !S.draftOpts.routine_id && d === shownDay }, dayLabel(d))),
       // Picked muscle groups (#154).
       S.draftOpts.day_type === 'custom' && (S.draftOpts.muscles || []).length > 0 && h('option', { value: 'custom', selected: !S.draftOpts.routine_id }, `Custom: ${S.draftOpts.muscles.map((m) => S.vocab.muscles[m]).join(', ')}`),
       h('option', { value: 'pick-muscles' }, 'Pick muscle groups…')),
     (S.routines || []).length > 0 && h('optgroup', { label: 'Your routines' },
       S.routines.map((r) => h('option', { value: `routine:${r.id}`, selected: S.draftOpts.routine_id === r.id }, r.name))),
   );
+  // Why it is recommended (#357): readable under the dropdown, never only inside the option.
+  const recNote = rec && h('p', { class: 'rec-note' }, h('strong', {}, `Recommended: ${dayLabel(rec.day_type)}. `), rec.reason);
+  // "Recommended: Upper body" does not fit half a phone screen, so Gym and Workout take a row each.
+  const wide = (el) => {
+    if (rec) el.classList.add('wide');
+    return el;
+  };
   const routine = S.draft && S.draft.routine_id ? S.draft : null;
   const controls = routine && !shared
     ? h('section', { class: 'stack' },
         h('div', { class: 'notice routine-note' }, h('strong', {}, `Routine: ${routine.routine_name}. `), 'The same exercises and sets each time. Weights are suggested from your history, with your last numbers under each exercise.'),
-        h('div', { class: 'controls' }, field('Gym', gymSelect), field('Workout', daySelect)))
+        h('div', { class: 'controls' }, wide(field('Gym', gymSelect)), wide(field('Workout', daySelect)), recNote))
     : shared
     ? h('section', { class: 'stack' },
         h('div', { class: 'notice shared-note' }, h('strong', {}, `Shared by ${shared.shared_by}. `), 'Same exercises, order and sets as theirs. The weights below are suggested from your own history.'),
@@ -1290,8 +1314,9 @@ function viewToday() {
     : h(
     'section',
     { class: 'controls' },
-    field('Gym', gymSelect),
-    field('Workout', daySelect),
+    wide(field('Gym', gymSelect)),
+    wide(field('Workout', daySelect)),
+    recNote,
     h('label', { class: 'check' },
       h('input', {
         type: 'checkbox',
@@ -2147,7 +2172,7 @@ function viewWorkout() {
 
   return h(
     'main',
-    { class: `page workout ${doc.paused_at ? 'is-paused' : ''}` },
+    { class: `page workout ${doc.paused_at ? 'is-paused' : ''}`, onkeydown: setEntryKeys },
     head,
     paused,
     cards,
@@ -2163,6 +2188,32 @@ function viewWorkout() {
     // Styled like Quick Start, in red (#164).
     h('button', { class: 'btn block finish', type: 'button', onclick: () => finishSheet(doc) }, icon('check', 18), 'Finish workout'),
   );
+}
+
+/**
+ * Keyboard set entry (#27). With a keyboard and mouse, Enter in a set's box
+ * moves to the next box in the row; Enter in the last one completes the set
+ * and puts the cursor in the next set still to do. Touch screens keep their
+ * keyboard's own Done key.
+ */
+function setEntryKeys(ev) {
+  const input = ev.target;
+  if (ev.key !== 'Enter' || ev.isComposing || !input.matches('.set input.num') || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  ev.preventDefault();
+  const row = input.closest('.set');
+  const boxes = [...row.querySelectorAll('input.num')];
+  const at = boxes.indexOf(input);
+  if (at < boxes.length - 1) {
+    boxes[at + 1].focus();
+    return;
+  }
+  const done = row.querySelector('.plate');
+  if (!done || done.getAttribute('aria-pressed') === 'true') return;
+  done.click();
+  // A missing number keeps the cursor on that box; otherwise go on to the next set.
+  if (document.activeElement && document.activeElement !== document.body) return;
+  const next = document.querySelector('main.workout .set.next input.num');
+  if (next) next.focus();
 }
 
 function exerciseCard(doc, e, idx, nextSet, edit) {
@@ -2571,6 +2622,7 @@ async function musclePicker() {
     if (!chosen.size) return;
     close();
     S.draftOpts.day_type = 'custom';
+    S.draftOpts.recommended = false;
     S.draftOpts.muscles = MUSCLE_ART.filter((m) => chosen.has(m));
     S.draftOpts.routine_id = null;
     S.draftAdded = [];
@@ -2732,6 +2784,7 @@ function finishSheet(doc) {
           stopRest();
           S.draft = null;
           S.draftOpts.day_type = null;
+          S.draftOpts.recommended = true; // the next plan follows the recommendation again (#357)
           if (toStrava) toast('Workout saved. It goes to Strava once it syncs.');
           go('today');
           recapSheet(doc.id, workingSets(sync.docs.get(doc.id) || doc));
@@ -3197,12 +3250,13 @@ function viewHistory() {
       if (e.target.value) location.hash = `#/people/${e.target.value}`;
     },
   }, h('option', { value: '', selected: true }, "View other trainer's history"), list.map((p) => h('option', { value: String(p.id) }, p.name)))), () => {});
-  return h('main', { class: 'page' }, topHead('History', { sub: 'Last 8 weeks.' }), people, calendarCard(),
-    workoutList(
+  // On a desktop-width window (#27) the calendar and the list sit side by side.
+  return h('main', { class: 'page wide' }, topHead('History', { sub: 'Last 8 weeks.' }), people, h('div', { class: 'history-cols' }, calendarCard(),
+    h('div', { class: 'history-list stack' }, workoutList(
       (offset, limit) => api.get('history', `&limit=${limit}&offset=${offset}`),
       (w) => `#/history/${w.id}`,
       h('section', { class: 'card' }, h('h2', {}, 'No workouts yet'), h('p', { class: 'muted' }, 'Finished workouts show up here, and you can correct any entry afterwards.'), h('a', { class: 'btn primary block', href: '#/today' }, 'Go to Today')),
-      { recentDays: 56 }));
+      { recentDays: 56 }))));
 }
 
 /**
@@ -3355,7 +3409,7 @@ function viewPersonWorkout(personId, id) {
 }
 
 function viewHistoryDetail(id) {
-  return h('main', { class: 'page' }, backOr('history', 'History'),
+  return h('main', { class: 'page wide' }, backOr('history', 'History'),
     asyncSection(
       () => api.get('workout', `&id=${encodeURIComponent(id)}`),
       ({ workout, calories, strava, strava_export: stravaExport, recap }) => {
@@ -3440,9 +3494,12 @@ function viewHistoryDetail(id) {
         }, save);
         return [
           h('header', { class: 'page-head' }, h('h1', {}, `${dayLabel(workout.day_type)} at ${workout.gym_name}`), h('p', { class: 'muted' }, `${fmtDate(workout.started_at, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}, ${fmtTime(workout.started_at)}. Weights in ${workout.unit}.`), workout.notes && h('p', { class: 'muted', 'data-notes': '' }, workout.notes)),
-          recap && h('section', { class: 'card stack' }, h('h2', {}, 'Recap'), recapBody(recap, `history/${id}`, 'Workout History'),
-            h('button', { class: 'btn block', type: 'button', onclick: () => shareWorkoutSheet(workout, recap) }, icon('share', 18), 'Share workout')),
-          h('section', { class: 'card stack' }, caloriesLine, effortBox),
+          // On a desktop-width window (#27) the recap sits beside the sets.
+          h('div', { class: 'detail-cols' }, h('div', { class: 'detail-side stack' },
+            recap && h('section', { class: 'card stack' }, h('h2', {}, 'Recap'), recapBody(recap, `history/${id}`, 'Workout History'),
+              h('button', { class: 'btn block', type: 'button', onclick: () => shareWorkoutSheet(workout, recap) }, icon('share', 18), 'Share workout')),
+            h('section', { class: 'card stack' }, caloriesLine, effortBox)),
+          h('div', { class: 'detail-main stack' },
           box,
           save,
           workout.status === 'completed' && workoutStrava(workout, strava, stravaExport, () => dirty),
@@ -3455,7 +3512,7 @@ function viewHistoryDetail(id) {
               toast('Workout deleted.');
               go('history');
             });
-          } }, 'Delete workout'),
+          } }, 'Delete workout'))),
         ];
       },
     ));
@@ -3573,7 +3630,7 @@ function viewExercises() {
     );
   };
   paint();
-  return h('main', { class: 'page' }, topHead('Exercises', { sub: count }), h('div', { class: 'filters' }, search, muscle), h('a', { class: 'btn block', href: '#/exercises/new' }, icon('plus', 18), 'Add your own exercise'), results);
+  return h('main', { class: 'page wide ex-page' }, topHead('Exercises', { sub: count }), h('div', { class: 'filters' }, search, muscle), h('a', { class: 'btn block', href: '#/exercises/new' }, icon('plus', 18), 'Add your own exercise'), results);
 }
 
 function equipLabel(key) {

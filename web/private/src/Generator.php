@@ -256,6 +256,125 @@ final class Generator
         return $days[0];
     }
 
+    /** Split names, for the recommendation's reason (#357). */
+    public const SPLIT_LABELS = ['full' => 'full body', 'upper_lower' => 'upper/lower', 'ppl' => 'push/pull/legs'];
+
+    /**
+     * How recovered a muscle must be (estimated, %) before the recommendation
+     * sends someone back to it (#357). Heavy goals and beginners wait longer.
+     */
+    public const READY = ['strength' => 80, 'powerlifting' => 80, 'starter' => 80, 'muscle' => 70];
+    public const READY_DEFAULT = 60;
+
+    /** The muscles a workout type is built around: its required slots, in order. */
+    public static function dayMuscles(string $dayType): array
+    {
+        $out = [];
+        foreach (self::TEMPLATES[$dayType] ?? [] as $slot) {
+            if ($slot[3] && !in_array($slot[2], $out, true)) {
+                $out[] = $slot[2];
+            }
+        }
+        return $out;
+    }
+
+    /** "a", "a and b", "a, b and c" */
+    private static function listText(array $items): string
+    {
+        if (count($items) < 2) {
+            return implode('', $items);
+        }
+        $last = array_pop($items);
+        return implode(', ', $items) . ' and ' . $last;
+    }
+
+    /**
+     * The recommended workout type for today (#357), from this person's split,
+     * their finished workouts and the estimated recovery of the muscles each
+     * day type is built around. Only the day types in their split are
+     * considered. The rotation's next day wins when its muscles are recovered
+     * enough for the person's goal; otherwise the freshest day in the split.
+     * With no finished workouts there is nothing to estimate, and the reason
+     * says so.
+     *
+     * @return array{day_type: string, label: string, reason: string, basis: string}
+     *         basis: start (no history), rotation, or recovery
+     */
+    public function recommend(array $user, ?int $now = null, ?\DateTimeZone $zone = null, ?array $stats = null): array
+    {
+        $uid = (int) $user['id'];
+        $now = $now ?? time();
+        $zone = $zone ?? new \DateTimeZone('UTC');
+        $split = isset(self::SPLIT_DAYS[$user['split_type'] ?? '']) ? $user['split_type'] : 'full';
+        $days = self::SPLIT_DAYS[$split];
+        $label = static fn(string $d): string => self::DAY_LABELS[$d];
+        $out = static fn(string $d, string $reason, string $basis): array => ['day_type' => $d, 'label' => self::DAY_LABELS[$d], 'reason' => $reason, 'basis' => $basis];
+
+        $recent = $this->db->all("SELECT day_type, started_at FROM workouts WHERE user_id=? AND status='completed' ORDER BY started_at DESC LIMIT 20", [$uid]);
+        if (!$recent) {
+            return $out($days[0], count($days) > 1
+                ? 'No finished workouts yet, so this starts your ' . self::SPLIT_LABELS[$split] . ' split at the beginning.'
+                : 'No finished workouts yet, so this starts with a balanced full body session.', 'start');
+        }
+        $lastSplit = null;
+        foreach ($recent as $r) {
+            if (in_array($r['day_type'], $days, true)) {
+                $lastSplit = $r;
+                break;
+            }
+        }
+        $next = $this->nextDayType($uid, $split);
+        $when = static function (string $at) use ($now, $zone): string {
+            $n = self::daysBetween(strtotime($at . ' UTC'), $now, $zone);
+            return $n <= 0 ? 'today' : ($n === 1 ? 'yesterday' : "$n days ago");
+        };
+        $gap = self::daysBetween(strtotime($recent[0]['started_at'] . ' UTC'), $now, $zone);
+        if ($gap >= 7) {
+            return $out($next, "Your last workout was $gap days ago, so you should be well rested. " . ($lastSplit && count($days) > 1
+                ? $label($next) . ' is next in your rotation.'
+                : $label($next) . ' picks up your ' . self::SPLIT_LABELS[$split] . ' split.'), 'rotation');
+        }
+
+        $stats = $stats ?? $this->muscleStats($uid, $now);
+        $ready = self::READY[$user['goal'] ?? 'muscle'] ?? self::READY_DEFAULT;
+        // How recovered each day's main muscles are: the least recovered one counts.
+        $score = [];
+        foreach ($days as $d) {
+            $muscles = self::dayMuscles($d);
+            $low = $muscles[0];
+            foreach ($muscles as $m) {
+                if ($stats[$m]['recovery'] < $stats[$low]['recovery']) {
+                    $low = $m;
+                }
+            }
+            $score[$d] = ['pct' => $stats[$low]['recovery'], 'low' => $low, 'names' => self::listText(array_map(fn($m) => strtolower(Catalog::MUSCLES[$m]), $muscles))];
+        }
+        $fresh = static fn(int $pct): string => $pct >= 100 ? 'fully recovered' : "an estimated $pct% recovered";
+        $after = $lastSplit && count($days) > 1 ? ' after ' . $label($lastSplit['day_type']) . ' ' . $when($lastSplit['started_at']) : '';
+
+        if ($score[$next]['pct'] >= $ready) {
+            $lead = count($days) > 1
+                ? ($lastSplit ? "Next in your rotation$after" : $label($next) . ' starts your ' . self::SPLIT_LABELS[$split] . ' split')
+                : 'Your split is full body';
+            return $out($next, "$lead, and your {$score[$next]['names']} are " . $fresh($score[$next]['pct']) . '.', 'rotation');
+        }
+        $best = $next;
+        foreach ($days as $d) {
+            if ($score[$d]['pct'] > $score[$best]['pct']) {
+                $best = $d;
+            }
+        }
+        $tired = strtolower(Catalog::MUSCLES[$score[$next]['low']]) . ' ' . (in_array($score[$next]['low'], ['chest', 'upper_back', 'lower_back'], true) ? 'is' : 'are');
+        $tiredText = "your $tired an estimated {$score[$next]['pct']}% recovered";
+        $heavy = ($user['goal'] ?? '') === 'strength' || ($user['goal'] ?? '') === 'powerlifting' ? ' Heavy lifting needs fuller recovery.' : '';
+        if ($best !== $next && $score[$best]['pct'] - $score[$next]['pct'] >= 15) {
+            return $out($best, $label($next) . " is next in your rotation, but $tiredText. Your {$score[$best]['names']} are " . $fresh($score[$best]['pct']) . ".$heavy", 'recovery');
+        }
+        // Nothing in the split is much fresher: stay on the rotation and say so.
+        return $out($next, (count($days) > 1 ? ($lastSplit ? "Next in your rotation$after" : $label($next) . ' starts your ' . self::SPLIT_LABELS[$split] . ' split') : 'Your split is full body')
+            . ", though $tiredText." . (count($days) > 1 ? ' Nothing else in your split is much fresher.' : '') . ($score[$next]['pct'] < 50 ? ' Lifts for tired muscles get a set fewer.' : ''), 'rotation');
+    }
+
     /**
      * Weekly working sets and an estimated recovery percentage per muscle.
      * A set counts fully toward primary muscles and half toward secondary
@@ -973,12 +1092,15 @@ final class Generator
         $template = null;
         if ($dayType === 'custom' && $muscles) {
             $template = self::customSlots($muscles);
-        } elseif (!is_string($dayType) || !isset(self::TEMPLATES[$dayType])) {
-            $dayType = $this->nextDayType($uid, $user['split_type']);
+        }
+        $stats = $this->muscleStats($uid, $now);
+        // What today calls for (#357): the default when no workout type was picked.
+        $recommendation = $this->recommend($user, $now, $zone, $stats);
+        if ($template === null && (!is_string($dayType) || !isset(self::TEMPLATES[$dayType]))) {
+            $dayType = $recommendation['day_type'];
         }
         $locked = is_array($opts['locked'] ?? null) ? $opts['locked'] : [];
         $avoid = array_flip(array_map('intval', is_array($opts['avoid'] ?? null) ? $opts['avoid'] : []));
-        $stats = $this->muscleStats($uid, $now);
         $recent = $this->recentUse($uid, $now);
         $bodyweightOnly = ($opts['bodyweight_only'] ?? false) === true;
         // How the last comparable workouts felt (#198) nudges the number of sets, never weights or reps.
@@ -1245,6 +1367,7 @@ final class Generator
             'exercises' => $blocks,
             'skipped' => $skipped,
             'recovery' => $stats,
+            'recommendation' => $recommendation,
             // Said once for the whole workout when effort ratings changed it (#198).
             'effort_note' => $effortChanged
                 ? ($effort === 'hard'
